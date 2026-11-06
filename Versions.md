@@ -2,7 +2,7 @@
 
 ## v0.9.0 : liens entre notes (7 nov. 2026)
 
-- `[[Titre]]` (ou `[[/Dossier/Titre]]`) relie deux notes ; renommer une note réécrit les liens qui y mènent.
+- `[[Titre]]` (ou `[[/Dossier/Titre]]`) relie deux notes. Dès qu'il désigne une seule note, le lien devient `[Titre](note:<id>)` et suit cette note par son id.
 - Liens et rétroliens sous chaque note, liens dans le graphe.
 - Dans l'éditeur, taper `[[` propose les notes, un clic sur un lien l'ouvre.
 - Nouvelle commande `notes sync-links` pour une base existante.

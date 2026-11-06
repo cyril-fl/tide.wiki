@@ -30,11 +30,17 @@ Un tag contient des lettres, chiffres, `_` ou `-`, avec au moins une lettre : `#
 
 ## Les liens
 
-`[[Titre]]` dans le texte relie la note à la note de ce titre, majuscules ou non, hors code.
+Écris `[[Titre]]` pour relier une note à la note de ce titre (majuscules ou non, hors code). Dans l'app, taper `[[` propose les notes.
 
-- Si plusieurs notes ont ce titre, le lien ne mène nulle part : écris son chemin, `[[/Projets/Idées]]`.
-- Un lien écrit avant que sa note existe se rattache dès qu'elle est créée ou prend ce titre.
-- Quand une note change de titre, les `[[liens]]` qui y mènent sont réécrits dans les autres notes : un lien ne casse pas.
+Un lien a deux formes dans le texte :
+
+| Forme | Quand | Effet |
+|---|---|---|
+| `[[Courses]]` | tant qu'aucune note, ou plusieurs, ne s'appellent « Courses » | **en attente** : affiché en gris pointillé, relié dès qu'une seule note porte ce titre |
+| `[Courses](note:3f2a…)` | dès qu'une seule note s'appelle « Courses » | **relié par id** : suit cette note même si une autre prend son titre ; le texte entre crochets suit son titre |
+
+- À l'enregistrement, un `[[Titre]]` qui désigne une seule note devient la forme par id. Choisir une note dans le menu `[[` donne directement cette forme.
+- Pour départager deux notes du même titre, écris le chemin : `[[/Projets/Idées]]`.
 - Sous chaque note, l'app liste ses **liens** et ses **rétroliens** (les notes qui la citent). Le graphe relie les notes liées en trait plein.
 
 ## Mettre à niveau une ancienne base
@@ -44,7 +50,7 @@ Ces deux règles sont arrivées après coup. Pour une base créée avant, une co
 ```sh
 notes sync-tags     # v0.4.0 : aligne les tags liés et les #tags du texte
 notes sync-titles   # v0.8.0 : écrit « # Titre » en tête des notes dont le titre n'est pas dans le texte
-notes sync-links    # v0.9.0 : relie les notes d'après leurs [[liens]]
+notes sync-links    # v0.9.0 : relie par id les [[liens]] qui désignent une seule note
 ```
 
 `sync-titles` ne perd aucun titre : une note qui s'appelait « Courses » sans que ce mot soit dans son texte reçoit `# Courses` en première ligne. Les notes sans titre prennent leurs premiers mots. Pense à `make backup` (dans `notes-go`) avant.
