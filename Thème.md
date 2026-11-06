@@ -17,13 +17,13 @@ Chaque clé prend une palette Tailwind (`blue`, `emerald`, `zinc`…) ou une pal
 
 ### Ajouter une palette
 
-Déclare ses 11 nuances dans le bloc `@theme static` de `notes-app/app/assets/css/main.css`, comme la palette `plain` (les gris de l'ancienne version) :
+Déclare ses 11 nuances dans le bloc `@theme static` de `notes-app/app/assets/css/main.css`, comme la palette `plain` (des gris chauds, proches de ceux de Notion) :
 
 ```css
 @theme static {
-  --color-plain-50: #f6f6f6;
+  --color-plain-50: #f7f7f5;
   /* … 100 à 900 … */
-  --color-plain-950: #232323;
+  --color-plain-950: #0f0f0f;
 }
 ```
 

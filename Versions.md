@@ -1,5 +1,11 @@
 # Versions
 
+## v0.8.1 : style plus léger (7 nov. 2026)
+
+- Gris chauds façon Notion, mode sombre plus profond et mieux contrasté.
+- Listes sans traits entre les lignes, icônes de dossier grises, tags en petites étiquettes plates.
+- Marges et arrondis réduits, titres de page en semi-gras.
+
 ## v0.8.0 : titres tirés du contenu (6 nov. 2026)
 
 - Le titre d'une note est son premier titre markdown, sinon ses premiers mots. Voir [Titres et tags](Titres-et-tags).
