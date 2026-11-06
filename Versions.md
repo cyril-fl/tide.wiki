@@ -1,5 +1,16 @@
 # Versions
 
+## v0.10.0 : clavier et accès rapide (7 nov. 2026)
+
+- Palette ⌘K : récentes, recherche, actions, thème. Raccourcis `/`, `N`, `⇧N`.
+- Notes épinglées (menu, page de la note, `notes edit note --pin`) et récentes dans la barre latérale.
+- Bouton thème clair / sombre, interface en français.
+- Tests de bout en bout dans Chrome (Playwright) : `make e2e`.
+
+## v0.9.1 (7 nov. 2026)
+
+- Correction : un clic sur un `[[lien]]` ouvre bien la note.
+
 ## v0.9.0 : liens entre notes (7 nov. 2026)
 
 - `[[Titre]]` (ou `[[/Dossier/Titre]]`) relie deux notes. Dès qu'il désigne une seule note, le lien devient `[Titre](note:<id>)` et suit cette note par son id.

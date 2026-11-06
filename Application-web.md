@@ -1,18 +1,23 @@
 # Application web
 
+## Palette et raccourcis
+
+- **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, graphe, corbeille) et choix du thème.
+- **N** crée une note dans le dossier affiché, **⇧N** un dossier. Ces touches seules ne réagissent pas pendant la saisie.
+
 ## Barre latérale
 
-- **Rechercher** : cherche dans les titres et le contenu des notes.
+- **Épinglées** et **Récentes** (les 5 dernières modifiées), en haut.
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
 - **Graphe** : les notes reliées par leurs tags communs.
 - **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag.
-- **Corbeille** et **Nouveau dossier**, tout en bas.
+- **Corbeille**, **Thème clair / sombre** et **Nouveau dossier**, tout en bas.
 
 ## Dossiers
 
 - Le bouton en haut à droite bascule entre **liste** et **mosaïque**. Le choix vaut pour toutes les vues et reste après un rechargement.
 - **Glisser-déposer** un élément sur un dossier (dans la vue ou dans la barre latérale) l'y déplace.
-- **Clic droit** sur un dossier : nouvelle note, nouveau dossier, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : supprimer.
+- **Clic droit** sur un dossier : nouvelle note, nouveau dossier, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : épingler, supprimer.
 - Un dossier vide propose directement de créer une note ou un dossier.
 
 ## Éditeur
@@ -23,6 +28,7 @@
 - Taper `[[` propose les notes : choisir l'une d'elles insère un lien `[[Titre]]`. Un clic sur un lien ouvre la note. Voir [Titres et tags](Titres-et-tags).
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
 - Une note vidée de son texte part à la corbeille.
+- L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
 - Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**.
 
 ## Tags
