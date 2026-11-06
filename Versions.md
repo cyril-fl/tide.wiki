@@ -1,5 +1,12 @@
 # Versions
 
+## v0.9.0 : liens entre notes (7 nov. 2026)
+
+- `[[Titre]]` (ou `[[/Dossier/Titre]]`) relie deux notes ; renommer une note réécrit les liens qui y mènent.
+- Liens et rétroliens sous chaque note, liens dans le graphe.
+- Dans l'éditeur, taper `[[` propose les notes, un clic sur un lien l'ouvre.
+- Nouvelle commande `notes sync-links` pour une base existante.
+
 ## v0.8.1 : style plus léger (7 nov. 2026)
 
 - Gris chauds façon Notion, mode sombre plus profond et mieux contrasté.

@@ -20,9 +20,10 @@
 - Le texte est en markdown, avec une barre d'outils (titres, listes, cases à cocher, liens…).
 - **Pas de champ titre** : le titre vient du contenu, voir [Titres et tags](Titres-et-tags). Commencer la note par un titre (`# Courses`) suffit.
 - Écrire `#idée` dans le texte crée le tag et le lie à la note.
+- Taper `[[` propose les notes : choisir l'une d'elles insère un lien `[[Titre]]`. Un clic sur un lien ouvre la note. Voir [Titres et tags](Titres-et-tags).
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
 - Une note vidée de son texte part à la corbeille.
-- Sous la note, **Notes liées** liste celles qui partagent ses tags.
+- Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**.
 
 ## Tags
 
@@ -30,7 +31,7 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 
 ## Graphe
 
-- Chaque note est un point, chaque lien relie deux notes qui partagent au moins un tag. Plus elles en partagent, plus le trait est épais.
+- Chaque note est un point. Un trait plein relie deux notes liées par un `[[lien]]`, un pointillé deux notes qui partagent seulement des tags. Plus elles en partagent, plus le trait est épais.
 - Survoler une note met en avant ses liens et affiche les tags qui les créent.
 - **Glisser** le fond pour se déplacer. Un clic sur une note l'ouvre.
 
