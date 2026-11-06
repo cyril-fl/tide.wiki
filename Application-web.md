@@ -3,9 +3,11 @@
 ## Palette et raccourcis
 
 - **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, graphe, corbeille) et choix du thème.
-- **N** crée une note dans le dossier affiché, **⇧N** un dossier. Ces touches seules ne réagissent pas pendant la saisie.
+- **N** crée une note dans le dossier affiché, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie.
 
 ## Barre latérale
+
+Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à l'autre), se replie avec le bouton en bas à droite ou ⌘\\, et devient un tiroir sur petit écran.
 
 - **Épinglées** et **Récentes** (les 5 dernières modifiées), en haut.
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
@@ -19,6 +21,7 @@
 - **Glisser-déposer** un élément sur un dossier (dans la vue ou dans la barre latérale) l'y déplace.
 - **Clic droit** sur un dossier : nouvelle note, nouveau dossier, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : épingler, supprimer.
 - Un dossier vide propose directement de créer une note ou un dossier.
+- Deux dossiers d'un même dossier ne peuvent pas porter le même nom (majuscules comprises) ; les notes, si.
 
 ## Éditeur
 

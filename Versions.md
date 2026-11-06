@@ -1,5 +1,10 @@
 # Versions
 
+## v0.11.0 : barre latérale adaptable, noms de dossier uniques (7 nov. 2026)
+
+- Barre latérale redimensionnable, repliable (⌘\\) et en tiroir sur mobile.
+- Deux dossiers d'un même dossier ne peuvent plus porter le même nom : l'API répond 409, l'app l'explique. Les doublons existants sont renommés `Nom (2)` au démarrage.
+
 ## v0.10.0 : clavier et accès rapide (7 nov. 2026)
 
 - Palette ⌘K : récentes, recherche, actions, thème. Raccourcis `/`, `N`, `⇧N`.
