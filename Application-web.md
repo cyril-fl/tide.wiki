@@ -1,0 +1,39 @@
+# Application web
+
+## Barre latérale
+
+- **Rechercher** : cherche dans les titres et le contenu des notes.
+- **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
+- **Graphe** : les notes reliées par leurs tags communs.
+- **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag.
+- **Corbeille** et **Nouveau dossier**, tout en bas.
+
+## Dossiers
+
+- Le bouton en haut à droite bascule entre **liste** et **mosaïque**. Le choix vaut pour toutes les vues et reste après un rechargement.
+- **Glisser-déposer** un élément sur un dossier (dans la vue ou dans la barre latérale) l'y déplace.
+- **Clic droit** sur un dossier : nouvelle note, nouveau dossier, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : supprimer.
+- Un dossier vide propose directement de créer une note ou un dossier.
+
+## Éditeur
+
+- Le texte est en markdown, avec une barre d'outils (titres, listes, cases à cocher, liens…).
+- **Pas de champ titre** : le titre vient du contenu, voir [Titres et tags](Titres-et-tags). Commencer la note par un titre (`# Courses`) suffit.
+- Écrire `#idée` dans le texte crée le tag et le lie à la note.
+- L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
+- Une note vidée de son texte part à la corbeille.
+- Sous la note, **Notes liées** liste celles qui partagent ses tags.
+
+## Tags
+
+La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces notes. On peut y renommer le tag ou le supprimer : le texte de toutes ses notes est corrigé.
+
+## Graphe
+
+- Chaque note est un point, chaque lien relie deux notes qui partagent au moins un tag. Plus elles en partagent, plus le trait est épais.
+- Survoler une note met en avant ses liens et affiche les tags qui les créent.
+- **Glisser** le fond pour se déplacer. Un clic sur une note l'ouvre.
+
+## Corbeille
+
+Les notes et dossiers supprimés y restent 30 jours (réglable avec `trash.retention-days` côté `notes-go`), puis sont effacés. **Restaurer** remet un élément à sa place, **Vider** efface tout immédiatement.

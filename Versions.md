@@ -1,0 +1,45 @@
+# Versions
+
+## v0.8.0 : titres tirés du contenu (6 nov. 2026)
+
+- Le titre d'une note est son premier titre markdown, sinon ses premiers mots. Voir [Titres et tags](Titres-et-tags).
+- L'éditeur n'a plus de champ titre.
+- **Incompatible** : l'API refuse `title` pour une note, la CLI n'a plus `--title` ni `--no-title` pour les notes.
+- Nouvelle commande `notes sync-titles` pour mettre à niveau une base existante.
+
+## v0.7.0 : nouveau design (6 nov. 2026)
+
+- Design repris de la version précédente : panneaux flottants, gris neutres, bleu, polices Reddit Sans et Geist Mono servies par l'app.
+- Vue **mosaïque** en plus de la liste, dans les dossiers, la recherche et les tags.
+- Tags en pastilles en bas de la barre latérale, nombre de notes sur la page du tag.
+- Écrans vides expliqués, avec une action proposée.
+- Graphe : déplacement au glisser, sans barre de défilement.
+- Couleurs réglables par clé (voir [Thème](Thème)), pages en pleine largeur.
+- Renommer et supprimer un dossier passent par le clic droit.
+
+## v0.6.0 : graphe des notes (5 nov. 2026)
+
+- Les notes reliées par leurs tags communs, dans l'app et par l'API.
+
+## v0.5.0 : web app (5 nov. 2026)
+
+- Dossiers avec glisser-déposer, éditeur avec enregistrement automatique, notes liées, pages tag, recherche et corbeille.
+- `make up` / `make down` lancent et arrêtent toute la stack depuis la racine.
+
+## v0.4.0 : tags tirés du texte (5 nov. 2026)
+
+- Les `#mots` du texte sont les tags de la note ; renommer ou supprimer un tag corrige le texte.
+- Commande `notes sync-tags`.
+
+## v0.3.0 : contrat OpenAPI (4 nov. 2026)
+
+- Contrat OpenAPI généré depuis les routes, route pour vider la corbeille.
+
+## v0.2.0 : API (2 nov. 2026)
+
+- `notes serve` : API HTTP limitée à la machine et à l'origine de l'app, lancée dans Docker.
+- CLI complète : notes, dossiers, tags, déplacement, finder, graphe, recherche, récents, corbeille, chemins à la place des UUID, sortie `--json`.
+
+## v0.0.1 et v0.0.0 (oct. 2026)
+
+- Nouvelle architecture du projet, base de données et tables.
