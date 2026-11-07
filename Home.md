@@ -2,7 +2,7 @@
 
 Prise de notes en markdown, un peu à la manière d'Obsidian : des notes rangées dans des dossiers, reliées entre elles par leurs `#tags`.
 
-Version actuelle : **v0.17.0**.
+Version actuelle : **v0.20.1**.
 
 ## Les pièces
 
@@ -19,7 +19,8 @@ Toute la stack se lance depuis la racine du repo avec `make up` et s'arrête ave
 
 - [Application web](Application-web) : ce que fait l'app et comment s'en servir
 - [Titres et tags](Titres-et-tags) : comment une note reçoit son titre, ses tags et ses liens
-- [Thème](Thème) : changer les couleurs et les polices de l'app
+- [Thème](Thème) : choisir un thème, en ajouter un, les polices
+- [Données](Données) : les tables de la base
 - [Versions](Versions) : ce que chaque version a apporté
 
 L'installation, les commandes de la CLI et les routes de l'API sont dans les README, tenus à jour avec le code.

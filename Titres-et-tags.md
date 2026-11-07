@@ -24,7 +24,7 @@ Le chemin d'une note (`/Projets/Idées`), qui sert à la viser dans la CLI, suit
 
 ## Les tags
 
-Les tags d'une note sont les `#mots` de son texte, hors code et liens. Écrire `#idée` crée le tag et le lie à la note, l'effacer l'en retire. Renommer ou supprimer un tag corrige le texte de toutes ses notes. Un tag sans plus aucune note disparaît.
+Les tags d'une note sont les `#mots` de son texte, hors code et liens. Écrire `#idée` crée le tag et le lie à la note, l'effacer l'en retire. Renommer ou supprimer un tag corrige le texte de toutes ses notes. Un tag retiré du texte de sa dernière note disparaît, mais pas encore celui dont la dernière note est effacée de la corbeille ([#15](https://github.com/cyril-fl/notes/issues/15)).
 
 Un tag contient des lettres, chiffres, `_` ou `-`, avec au moins une lettre : `#go-lang` est un tag, `#123` et `C#` n'en sont pas.
 

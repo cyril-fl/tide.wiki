@@ -2,6 +2,27 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.20.1 : liens tapés à la main (7 nov. 2026)
+
+- Correction : un `[[lien]]` tapé à la main s'affiche relié dès que l'API l'a résolu, sans recharger la page.
+
+## v0.20.0 : favoris depuis la CLI (7 nov. 2026)
+
+- `notes edit folder <dossier> --pin` met un dossier en favori, `--unpin` l'en retire.
+
+## v0.19.0 : thèmes, mode clair ou sombre, corbeille par compte (7 nov. 2026)
+
+- Six thèmes de couleurs, choisis d'un clic sur leur miniature dans les Réglages : Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest. Voir [Thème](Thème).
+- Le mode clair, sombre ou celui du système devient un réglage à part.
+- Durée de conservation de la corbeille par compte : 7, 30, 90, 365 jours ou jamais. Le serveur purge chaque compte selon la sienne.
+- Le thème, le mode, la vue (liste ou mosaïque) et la corbeille sont rangés sur le compte (`PATCH /api/me`) : ils suivent d'un appareil à l'autre.
+- La CLI prend ses couleurs dans une seule palette, et affiche le markdown d'une note avec.
+
+## v0.18.0 : français et anglais (7 nov. 2026)
+
+- L'app existe en français et en anglais. La langue se choisit dans les Réglages et se range sur le compte (`PATCH /api/me`, `locale`).
+- Icônes Reicon, celles de Lucide là où Reicon n'en a pas.
+
 ## v0.17.0 : comptes et connexion (7 nov. 2026)
 
 - Chaque note, dossier et tag appartient à un compte ; un compte ne voit jamais ceux des autres.

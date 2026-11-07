@@ -1,33 +1,25 @@
 # Thème
 
-## Couleurs
+## Choisir un thème
 
-Les couleurs de l'app se règlent par clé, à un seul endroit : `notes-app/app/app.config.ts`.
+Chaque compte choisit son thème et son mode dans Réglages > Apparence (depuis la v0.19.0). Les deux sont rangés sur le compte (`theme` et `color_mode` dans `PATCH /api/me`) et suivent d'un appareil à l'autre.
 
-```ts
-colors: { primary: 'blue', secondary: 'slate', neutral: 'plain' },
-```
+- **Thèmes** : Notes (par défaut), Dracula, Catppuccin, Nord, Gruvbox, Everforest, choisis d'un clic sur leur miniature.
+- **Mode** : système (par défaut), clair ou sombre. Le bouton en bas de la barre latérale et la palette le changent aussi.
 
-- `primary` : boutons, liens, élément actif.
-- `secondary` : couleur d'appoint.
-- `neutral` : les gris, d'où Nuxt UI tire les fonds, les textes et les bordures, en clair comme en sombre.
-- Il existe aussi `success`, `info`, `warning` et `error`.
+![Le choix du thème dans les réglages](images/app-reglages-dracula.png)
 
-Chaque clé prend une palette Tailwind (`blue`, `emerald`, `zinc`…) ou une palette déclarée dans le projet. Dans les composants, on écrit `color="primary"`, `text-primary`, `bg-muted`… jamais une couleur en dur : tout suit le thème.
+## Ajouter un thème
 
-### Ajouter une palette
+Un thème, c'est deux palettes : une couleur d'accent (`primary` : boutons, liens, élément actif) et une échelle de gris (`neutral` : fonds, textes, bordures). Les gris servent le mode clair vers 50 et le mode sombre vers 900.
 
-Déclare ses 11 nuances dans le bloc `@theme static` de `notes-app/app/assets/css/main.css`, comme la palette `plain` (des gris chauds, proches de ceux de Notion) :
+1. Déclarer ses deux palettes de 11 nuances (50 à 950) dans un bloc `@theme static` de `notes-app/app/assets/css/main.css`, par exemple `--color-nord-500` et `--color-nord-gray-50`.
+2. L'ajouter à la liste de `notes-app/app/utils/themes.ts` : `{ id: 'nord', primary: 'nord', neutral: 'nord-gray' }`.
+3. Répéter son id dans `domain.Themes` (`notes-go/app/shared/domain/users.go`) : l'API refuse les thèmes qu'elle ne connaît pas, et un test vérifie que les deux listes concordent.
+4. Lui donner un nom dans les messages de l'app, `settings.themes` en français et en anglais.
+5. Le vérifier en clair et en sombre.
 
-```css
-@theme static {
-  --color-plain-50: #f7f7f5;
-  /* … 100 à 900 … */
-  --color-plain-950: #0f0f0f;
-}
-```
-
-puis mets son nom en face d'une clé dans `app.config.ts`.
+Dans les composants, on écrit `color="primary"`, `text-muted`, `bg-elevated`… jamais une couleur en dur : tout suit le thème.
 
 ## Polices
 
