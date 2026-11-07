@@ -7,19 +7,20 @@
 
 ## Barre latérale
 
-Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à l'autre), se replie avec le bouton en bas à droite ou ⌘\\, et devient un tiroir sur petit écran.
+Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à l'autre), se replie avec le bouton en bas à droite ou ⌘\\, et devient un tiroir sur petit écran. Repliée, elle reste visible sous forme de barre d'icônes : recherche, notes, graphe, corbeille, réglages, thème, et le bouton pour la déployer.
 
 - **Épinglées** et **Récentes** (les 5 dernières modifiées), en haut.
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
 - **Graphe** : les notes reliées par leurs tags communs.
-- **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag.
+- **Favoris** : les dossiers mis en favori, en haut.
+- **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag ; un clic droit propose de le renommer ou de le supprimer (après confirmation, car le tag est aussi effacé du texte de ses notes).
 - **Corbeille**, **Thème clair / sombre** et **Nouveau dossier**, tout en bas.
 
 ## Dossiers
 
 - Le bouton en haut à droite bascule entre **liste** et **mosaïque**. Le choix vaut pour toutes les vues et reste après un rechargement.
 - **Glisser-déposer** un élément sur un dossier (dans la vue ou dans la barre latérale) l'y déplace.
-- **Clic droit** sur un dossier : nouvelle note, nouveau dossier, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : épingler, supprimer.
+- **Clic droit** sur un dossier : nouvelle note, nouveau dossier, ajouter aux favoris, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : épingler, supprimer.
 - Un dossier vide propose directement de créer une note ou un dossier.
 - Deux dossiers d'un même dossier ne peuvent pas porter le même nom (majuscules comprises) ; les notes, si.
 
@@ -53,4 +54,4 @@ Les notes et dossiers supprimés y restent 30 jours (réglable avec `trash.reten
 La roue dentée en bas de la barre latérale (ou « Réglages » dans la palette) ouvre la page des réglages de l'app. Elle s'étoffera au fil des versions. Pour l'instant :
 
 - **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note. Les liens redeviennent `[[Titre]]`.
-- **Importer** ajoute à la racine les `.md` d'un zip (un export, un vault Obsidian…), tout ou rien : si un dossier du zip existe déjà à la racine, rien n'est importé. Un texte sans titre prend le nom de son fichier.
+- **Importer** ajoute les `.md` d'un zip (un export, un vault Obsidian…) au dossier choisi dans la liste à côté (la racine par défaut), tout ou rien : si un dossier du zip existe déjà à cet endroit, rien n'est importé. Un texte sans titre prend le nom de son fichier.

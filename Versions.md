@@ -1,5 +1,12 @@
 # Versions
 
+## v0.14.0 : favoris, menu des tags, barre réduite (7 nov. 2026)
+
+- Un dossier se met en favori par clic droit et apparaît sous « Favoris » dans la barre latérale.
+- Clic droit sur un tag de la barre latérale : renommer, supprimer (avec confirmation).
+- Repliée, la barre latérale reste à l'écran sous forme de barre d'icônes.
+- Réglages : l'import se fait dans le dossier choisi (`POST /api/import?parent=`).
+
 ## v0.13.0 : page Réglages, export et import depuis l'app (7 nov. 2026)
 
 - Nouvelle page Réglages, avec Exporter (zip de `.md`) et Importer (zip).
