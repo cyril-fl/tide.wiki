@@ -1,5 +1,10 @@
 # Versions
 
+## v0.12.0 : export et import en markdown (7 nov. 2026)
+
+- `notes export <répertoire> [dossier]` écrit les notes en fichiers `<titre>.md`, un répertoire par dossier. Les liens redeviennent `[[Titre]]`.
+- `notes import <répertoire> [--parent dossier]` ajoute un répertoire de `.md` (un export, un vault Obsidian…), tout ou rien. Un texte sans titre prend le nom de son fichier.
+
 ## v0.11.0 : barre latérale adaptable, noms de dossier uniques (7 nov. 2026)
 
 - Barre latérale redimensionnable, repliable (⌘\\) et en tiroir sur mobile.
