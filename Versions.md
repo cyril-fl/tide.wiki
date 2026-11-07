@@ -1,5 +1,7 @@
 # Versions
 
+Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
+
 ## v0.17.0 : comptes et connexion (7 nov. 2026)
 
 - Chaque note, dossier et tag appartient à un compte ; un compte ne voit jamais ceux des autres.
