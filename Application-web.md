@@ -1,5 +1,7 @@
 # Application web
 
+L'app demande de se connecter avec un compte créé sur le serveur (`notes user add <nom>`). La session dure 30 jours, prolongés à chaque usage. Réglages > Compte affiche le compte et permet de se déconnecter.
+
 ## Palette et raccourcis
 
 - **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, graphe, corbeille) et choix du thème.

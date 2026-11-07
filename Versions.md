@@ -1,5 +1,12 @@
 # Versions
 
+## v0.17.0 : comptes et connexion (7 nov. 2026)
+
+- Chaque note, dossier et tag appartient à un compte ; un compte ne voit jamais ceux des autres.
+- Comptes créés par la CLI (`notes user add`), connexion dans l'app (page de connexion, déconnexion dans Réglages) et dans la CLI (`notes login`).
+- Mot de passe oublié : `notes reset-password <nom>` sur le serveur.
+- Sur une base existante, le premier compte créé reprend toutes les notes.
+
 ## v0.16.0 : < > & enregistrés tels quels (7 nov. 2026)
 
 - Correction ([#1](https://github.com/cyril-fl/notes/issues/1)) : l'éditeur enregistrait `<`, `>` et `&` sous forme d'entités HTML (`&lt;`, `&gt;`, `&amp;`), ce qui abîmait le texte, le titre et la recherche.
