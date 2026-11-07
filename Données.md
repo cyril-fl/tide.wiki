@@ -44,7 +44,8 @@ erDiagram
         uuid user_id FK
         uuid parent_id FK "NULL = racine"
         text kind "note | folder"
-        text title "NULL = note sans titre"
+        text title "chiffré, NULL = note sans titre"
+        text title_hash "empreinte HMAC du titre"
         timestamp created_at
         timestamp updated_at
         timestamp deleted_at "NULL = hors corbeille"
@@ -62,7 +63,8 @@ erDiagram
     tags {
         uuid id PK
         uuid user_id FK
-        text value "unique par compte, sans casse"
+        text value "chiffré"
+        text value_hash "empreinte HMAC, unique par compte"
     }
     notes_on_tags {
         uuid tag_id PK
@@ -111,4 +113,6 @@ erDiagram
 
 ## Chiffrement
 
-Depuis la v0.25.0, le texte des notes (`metadata_notes.content`) et les snippets (`users.snippets`) sont chiffrés en AES-256-GCM, par une clé propre à chaque compte. Cette clé est rangée dans `users.data_key`, chiffrée à son tour par le secret du serveur `NOTES_SECRET`. Les titres, les tags, les noms de dossiers et les images restent en clair pour l'instant.
+Depuis la v0.25.0, le texte des notes (`metadata_notes.content`) et les snippets (`users.snippets`) sont chiffrés en AES-256-GCM, par une clé propre à chaque compte. Cette clé est rangée dans `users.data_key`, chiffrée à son tour par le secret du serveur `NOTES_SECRET`. Depuis la v0.26.0, les titres (`items.title`, qui portent aussi les noms des dossiers), les tags (`tags.value`) et les images dans Silo le sont aussi.
+
+Un nom chiffré ne se compare pas en SQL. La base garde donc une empreinte HMAC du nom en minuscules (`items.title_hash`, `tags.value_hash`), calculée avec une clé tirée de celle du compte. Les index uniques des tags et des noms de dossiers portent sur elle, et c'est par elle qu'on retrouve un tag ou la note d'un `[[lien]]`. Les chemins, les tris et la recherche se font dans l'API, après déchiffrement. Restent en clair : les noms des images, les dates et l'arborescence.

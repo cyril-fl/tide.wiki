@@ -2,6 +2,14 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.26.0 : tout est chiffré, titres et tags compris (7 nov. 2026)
+
+- Les titres des notes, les noms des dossiers et les tags sont chiffrés dans la base, et les images dans Silo, chacun par la clé de son compte.
+- Pour retrouver un nom et le garder unique, la base garde une empreinte HMAC du nom en minuscules. Les chemins, les tris et la recherche se font dans l'API.
+- Restent en clair : les noms des images, les dates et l'arborescence.
+- Dans une note, la barre d'outils et le pied restent en place : seul le texte défile.
+- La CI vérifie `swagger.yaml` et `api.d.ts`, puis lance les tests e2e. L'app passe de Node et pnpm à Bun.
+
 ## v0.25.0 : notes chiffrées (7 nov. 2026)
 
 - Le texte des notes et les snippets sont chiffrés dans la base (AES-256-GCM). Chaque compte a sa propre clé, elle-même chiffrée par le secret du serveur `NOTES_SECRET`. Une base, une sauvegarde ou un disque volés restent illisibles sans ce secret.
