@@ -1,5 +1,12 @@
 # Versions
 
+## v0.15.0 : zoom du graphe, sélection multiple (7 nov. 2026)
+
+- Graphe : zoom à la molette, au pincement ou par boutons, et « Recentrer ».
+- Dossiers : sélection multiple (⌘-clic, ⇧-clic) pour déplacer ou supprimer plusieurs éléments.
+- Corbeille : suppression définitive d'un seul élément (`DELETE /api/trash/{id}`).
+- Les tests de bout en bout ne laissent plus rien derrière eux ; nouveaux parcours glisser-déposer et corbeille.
+
 ## v0.14.0 : favoris, menu des tags, barre réduite (7 nov. 2026)
 
 - Un dossier se met en favori par clic droit et apparaît sous « Favoris » dans la barre latérale.

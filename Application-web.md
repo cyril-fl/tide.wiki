@@ -20,6 +20,7 @@ Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à
 
 - Le bouton en haut à droite bascule entre **liste** et **mosaïque**. Le choix vaut pour toutes les vues et reste après un rechargement.
 - **Glisser-déposer** un élément sur un dossier (dans la vue ou dans la barre latérale) l'y déplace.
+- **Sélection multiple** : ⌘-clic (Ctrl hors macOS) ajoute ou retire un élément, ⇧-clic sélectionne une plage. Une barre propose alors **Déplacer vers…** et **Supprimer** ; glisser un élément sélectionné emmène toute la sélection. Échap annule.
 - **Clic droit** sur un dossier : nouvelle note, nouveau dossier, ajouter aux favoris, renommer, supprimer. Renommer et supprimer un dossier ne se font que par ce menu. Sur une note : épingler, supprimer.
 - Un dossier vide propose directement de créer une note ou un dossier.
 - Deux dossiers d'un même dossier ne peuvent pas porter le même nom (majuscules comprises) ; les notes, si.
@@ -44,10 +45,11 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 - Chaque note est un point. Un trait plein relie deux notes liées par un `[[lien]]`, un pointillé deux notes qui partagent seulement des tags. Plus elles en partagent, plus le trait est épais.
 - Survoler une note met en avant ses liens et affiche les tags qui les créent.
 - **Glisser** le fond pour se déplacer. Un clic sur une note l'ouvre.
+- **Zoomer** à la molette, en pinçant le trackpad ou avec les boutons + et − en bas à droite : les notes s'écartent, les titres gardent leur taille. **Recentrer** remet la vue de départ.
 
 ## Corbeille
 
-Les notes et dossiers supprimés y restent 30 jours (réglable avec `trash.retention-days` côté `notes-go`), puis sont effacés. **Restaurer** remet un élément à sa place, **Vider** efface tout immédiatement.
+Les notes et dossiers supprimés y restent 30 jours (réglable avec `trash.retention-days` côté `notes-go`), puis sont effacés. **Restaurer** remet un élément à sa place, la croix le supprime définitivement (avec ce qui est parti avec lui, après confirmation), **Vider** efface tout immédiatement.
 
 ## Réglages
 
