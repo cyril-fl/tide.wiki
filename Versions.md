@@ -2,6 +2,38 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.25.0 : notes chiffrées (7 nov. 2026)
+
+- Le texte des notes et les snippets sont chiffrés dans la base (AES-256-GCM). Chaque compte a sa propre clé, elle-même chiffrée par le secret du serveur `NOTES_SECRET`. Une base, une sauvegarde ou un disque volés restent illisibles sans ce secret.
+- `notes rotate-secret` rechiffre les clés des comptes par un nouveau secret, sans toucher aux notes.
+- Ne sont pas encore chiffrés : les titres, les tags, les noms de dossiers et les images. Voir le README de `notes-go` (Chiffrement).
+
+## v0.24.0 : snippets (7 nov. 2026)
+
+- Les **snippets** se créent dans les Réglages : du markdown nommé, dont les `#tags` deviennent ceux de la note où il arrive.
+- `;;` dans une note propose les snippets et insère celui choisi au curseur.
+- **T**, ou « Nouvelle note depuis un snippet » dans la palette, commence une note avec un snippet. Elle n'est créée qu'une fois qu'on y tape.
+
+## v0.23.0 : attente après un mauvais mot de passe, avatar carré (7 nov. 2026)
+
+- Après plusieurs mauvais mots de passe d'affilée, la connexion et le changement de mot de passe font attendre de plus en plus longtemps, comme un iPhone : rien jusqu'à 3 échecs, puis 30 s, 1 min, 5 min, 15 min, et 1 h dès 8.
+- L'avatar est recadré en carré et réduit à 256 px avant l'envoi.
+- `notes account purge` vide le compte connecté, une fois son nom tapé.
+
+## v0.22.0 : page Compte, zone de danger (7 nov. 2026)
+
+- L'avatar en bas de la barre latérale ouvre un menu : Compte, Réglages, Se déconnecter.
+- Page **Compte** : l'avatar (une image, les initiales sans elle), le nom et le mot de passe. Changer le mot de passe déconnecte les autres appareils.
+- **Zone de danger** dans les Réglages : supprime toutes les notes, dossiers, tags et images du compte, corbeille comprise. Le compte et ses réglages restent.
+- `make purge` vide tous les comptes après une sauvegarde.
+
+## v0.21.0 : images dans les notes, thèmes lisibles (7 nov. 2026)
+
+- Coller ou glisser une image (PNG, JPEG, GIF, WebP, 20 Mo au plus) dans une note l'y insère. Elle est rangée dans Silo, un stockage S3 lancé par `make up`.
+- Une image suit sa note dans la corbeille, et part avec elle quand la note est effacée pour de bon.
+- L'export met les images dans `_files/`, l'import reprend celles qu'une note cite par un chemin relatif. `make backup` les sauvegarde aussi.
+- Chaque thème atteint le contraste WCAG AA, en clair comme en sombre, et sa couleur se voit sur la ligne active et les dossiers. En mode clair, les pages restent blanches.
+
 ## v0.20.1 : liens tapés à la main (7 nov. 2026)
 
 - Correction : un `[[lien]]` tapé à la main s'affiche relié dès que l'API l'a résolu, sans recharger la page.

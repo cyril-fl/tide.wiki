@@ -1,8 +1,18 @@
 # Application web
 
-L'app demande de se connecter avec un compte créé sur le serveur (`notes user add <nom>`). La session dure 30 jours, prolongés à chaque usage. Réglages > Compte affiche le compte et permet de se déconnecter.
+L'app demande de se connecter avec un compte créé sur le serveur (`notes user add <nom>`). La session dure 30 jours, prolongés à chaque usage. Après plusieurs mauvais mots de passe d'affilée, la connexion fait attendre de plus en plus longtemps (30 s, puis 1 min, 5 min, 15 min, jusqu'à 1 h).
 
 ![Page de connexion](images/app-connexion.png)
+
+## Compte
+
+L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte**, **Réglages**, **Se déconnecter**. La page Compte change :
+
+- l'**avatar** : une image PNG, JPEG, GIF ou WebP, recadrée en carré ; sans elle, les initiales ;
+- le **nom** qui sert à se connecter ;
+- le **mot de passe**, en donnant l'actuel. Les autres appareils sont déconnectés, celui-ci reste connecté.
+
+![La page Compte, avec un avatar](images/app-compte.png)
 
 ![Les notes à la racine, un dossier en favori](images/app-notes.png)
 
@@ -11,7 +21,7 @@ L'app demande de se connecter avec un compte créé sur le serveur (`notes user 
 - **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, graphe, corbeille) et choix du mode clair ou sombre.
 
 ![Palette de commandes](images/app-palette.png)
-- **N** crée une note dans le dossier affiché, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie.
+- **N** crée une note dans le dossier affiché, **T** une note qui commence par un snippet, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie.
 
 ## Barre latérale
 
@@ -39,12 +49,16 @@ Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à
 - **Pas de champ titre** : le titre vient du contenu, voir [Titres et tags](Titres-et-tags). Commencer la note par un titre (`# Courses`) suffit.
 - Écrire `#idée` dans le texte crée le tag et le lie à la note.
 - Taper `[[` propose les notes : choisir l'une d'elles insère un lien `[[Titre]]`. Un clic sur un lien ouvre la note. Voir [Titres et tags](Titres-et-tags).
+- **Coller ou glisser une image** (PNG, JPEG, GIF, WebP, 20 Mo au plus) l'insère à cet endroit. Elle suit la note dans la corbeille ; retirée du texte, elle reste le temps de la corbeille, au cas où on annule.
+- Taper `;;` propose les **snippets** (voir Réglages) : celui choisi s'insère au curseur, et ses `#tags` s'ajoutent à la note.
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
 - Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**.
 
 ![Une note ouverte, avec un lien et ses tags](images/app-note.png)
+
+![Une image dans une note, et les snippets proposés après ;;](images/app-note-image.png)
 
 ## Tags
 
@@ -65,16 +79,20 @@ Les notes et dossiers supprimés y restent le temps choisi dans Réglages > Corb
 
 ## Réglages
 
-La roue dentée en bas de la barre latérale (ou « Réglages » dans la palette) ouvre la page des réglages. Ils sont rangés sur le compte (`PATCH /api/me`) : ils suivent d'un appareil à l'autre.
+Le menu de l'avatar en bas de la barre latérale (ou « Réglages » dans la palette) ouvre la page des réglages. Ils sont rangés sur le compte (`PATCH /api/me`) : ils suivent d'un appareil à l'autre.
 
-- **Compte** : le compte connecté, et la déconnexion.
+- **Compte** : le compte connecté, et un lien vers la page Compte.
 - **Langue** : français ou anglais.
 - **Apparence** : le thème, choisi d'un clic sur sa miniature (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest), et le mode (système, clair, sombre). Voir [Thème](Thème).
+- **Snippets** : du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
 - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
-- **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note. Les liens redeviennent `[[Titre]]`.
-- **Importer** ajoute les `.md` d'un zip (un export, un vault Obsidian…) au dossier choisi dans la liste à côté (la racine par défaut), tout ou rien : si un dossier du zip existe déjà à cet endroit, rien n'est importé. Un texte sans titre prend le nom de son fichier.
+- **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note, les images dans `_files/`. Les liens redeviennent `[[Titre]]`.
+- **Importer** ajoute les `.md` d'un zip (un export, un vault Obsidian…) au dossier choisi dans la liste à côté (la racine par défaut), tout ou rien : si un dossier du zip existe déjà à cet endroit, rien n'est importé. Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
+- **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
 
 ![Les réglages, thème Dracula en mode sombre](images/app-reglages-dracula.png)
+
+![Les snippets, la corbeille, les données et la zone de danger](images/app-reglages-snippets.png)
 
 ## Sur téléphone
 
