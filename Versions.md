@@ -1,5 +1,10 @@
 # Versions
 
+## v0.13.0 : page Réglages, export et import depuis l'app (7 nov. 2026)
+
+- Nouvelle page Réglages, avec Exporter (zip de `.md`) et Importer (zip).
+- API : `GET /api/export` et `POST /api/import`.
+
 ## v0.12.0 : export et import en markdown (7 nov. 2026)
 
 - `notes export <répertoire> [dossier]` écrit les notes en fichiers `<titre>.md`, un répertoire par dossier. Les liens redeviennent `[[Titre]]`.

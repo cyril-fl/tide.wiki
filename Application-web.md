@@ -47,3 +47,10 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 ## Corbeille
 
 Les notes et dossiers supprimés y restent 30 jours (réglable avec `trash.retention-days` côté `notes-go`), puis sont effacés. **Restaurer** remet un élément à sa place, **Vider** efface tout immédiatement.
+
+## Réglages
+
+La roue dentée en bas de la barre latérale (ou « Réglages » dans la palette) ouvre la page des réglages de l'app. Elle s'étoffera au fil des versions. Pour l'instant :
+
+- **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note. Les liens redeviennent `[[Titre]]`.
+- **Importer** ajoute à la racine les `.md` d'un zip (un export, un vault Obsidian…), tout ou rien : si un dossier du zip existe déjà à la racine, rien n'est importé. Un texte sans titre prend le nom de son fichier.
