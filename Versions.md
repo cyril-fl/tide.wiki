@@ -1,5 +1,10 @@
 # Versions
 
+## v0.16.0 : < > & enregistrés tels quels (7 nov. 2026)
+
+- Correction ([#1](https://github.com/cyril-fl/notes/issues/1)) : l'éditeur enregistrait `<`, `>` et `&` sous forme d'entités HTML (`&lt;`, `&gt;`, `&amp;`), ce qui abîmait le texte, le titre et la recherche.
+- `notes sync-entities` répare les notes enregistrées avant la correction.
+
 ## v0.15.0 : zoom du graphe, sélection multiple (7 nov. 2026)
 
 - Graphe : zoom à la molette, au pincement ou par boutons, et « Recentrer ».
