@@ -2,6 +2,14 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.42.1 : menu / au clavier (8 nov. 2026)
+
+- Dans le menu `/`, **Retour arrière** efface le `/` et ferme le menu, comme dans le texte.
+- Un deuxième `/` tapé dans le menu s'écrit (`//`) et ferme le menu.
+- Les flèches gardent le focus dans le menu sous Safari, sous-menus compris : il ne retombe plus dans l'éditeur.
+- Les lettres tapées dans le menu `/` ou celui du clic droit ne déclenchent plus les raccourcis de la page (`/` la palette, `N` une note, `T` les snippets).
+- Inclus aussi : en mode Pro, la palette (⌘K) déplace la note ou le dossier ouvert, renomme le dossier ou le tag, change de thème.
+
 ## v0.42.0 : menu / en sous-menus (8 nov. 2026)
 
 - En mode Pro, taper `/` ouvre un menu sous le curseur, rangé en sous-menus : **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés** (note, astuce, attention, danger), à côté de texte, citation, bloc de code, séparateur et tableau. Le clic droit ouvre exactement le même menu.

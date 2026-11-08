@@ -21,7 +21,7 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 - **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, graphe, corbeille) et choix du mode clair ou sombre.
 
 ![Palette de commandes](images/app-palette.png)
-- **N** crée une note dans le dossier affiché, **T** une note qui commence par un snippet, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie.
+- **N** crée une note dans le dossier affiché, **T** une note qui commence par un snippet, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie, ni dans un menu ouvert (menu `/`, clic droit).
 
 ## Barre latérale
 
@@ -109,7 +109,7 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
   - ses **notes liées** : liens, rétroliens et mêmes tags, qui quittent alors le pied de la note ; « Voir le graphe » ouvre la page Graphe ;
   - en bas, le **graphe** de la note et de ses voisines (les notes qui partagent avec elle un `[[lien]]` ou un tag). Chaque note y est une icône ; la survoler ouvre sa fiche, comme sur la page Graphe. La molette fait défiler le panneau, ⌘ (ou Ctrl) + molette zoome. Un lien ajouté ou retiré, ou une note renommée, s'y voit sans recharger.
 - **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
-- **Menu `/`** : taper `/` au début d'un mot ouvre un menu sous le curseur pour changer la ligne en texte, citation, bloc de code, séparateur ou tableau, avec des sous-menus **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés**. On s'y déplace à la souris, aux flèches ou en tapant la première lettre d'une entrée ; le choix efface le `/`, **Échap** le laisse dans le texte. Dans un bloc de code, `/` reste du texte.
+- **Menu `/`** : taper `/` au début d'un mot ouvre un menu sous le curseur pour changer la ligne en texte, citation, bloc de code, séparateur ou tableau, avec des sous-menus **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés**. On s'y déplace à la souris, aux flèches ou en tapant la première lettre d'une entrée ; le choix efface le `/`, **Retour arrière** l'efface et ferme le menu, un deuxième `/` s'écrit (`//`), **Échap** le laisse dans le texte. Dans un bloc de code, `/` reste du texte.
 - **Tableaux** : « Tableau » dans le menu `/` insère un tableau avec sa ligne d'en-tête ; **Tab** passe à la cellule suivante. Dans le tableau, une barre au-dessus ajoute une ligne ou une colonne, ou supprime la ligne, la colonne ou le tableau. Il s'enregistre en tableau Markdown.
 - **Blocs de code colorés** : un bloc de code est coloré selon le langage écrit après ses trois accents graves (` ```go `), ou deviné s'il n'y en a pas, avec les couleurs du thème.
 - **Encadrés** : une citation qui commence par `[!type]` (`> [!note]`, la syntaxe d'Obsidian et GitHub) devient un encadré coloré, avec son type au-dessus, écrit dans la langue du compte (NOTE, ASTUCE, ATTENTION, DANGER) : note en bleu, astuce (`tip`) en vert, attention (`warning`) en orange, danger en rouge, les autres types en bleu. Un titre sur la même ligne (`> [!tip] Bagages`) est gardé. Le sous-menu « Encadrés » du menu `/` en insère un.
