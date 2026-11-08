@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.35.5 : fonctions Pro de l'éditeur dès l'ouverture (8 nov. 2026)
+
+- Une note ouverte directement (rechargement, lien) attend que le compte soit chargé avant d'afficher l'éditeur : les fonctions de l'éditeur réservées au mode Pro y sont présentes dès le départ.
+
 ## v0.35.4 : panneau de contexte plus rapide (8 nov. 2026)
 
 - En mode Pro, le panneau de contexte d'une note (voisins, liens, rétroliens) se charge plus vite : les chemins des dossiers ne sont plus lus qu'une fois par ouverture.
