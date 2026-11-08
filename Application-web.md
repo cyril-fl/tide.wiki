@@ -55,7 +55,9 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 - **Coller ou glisser une image** (PNG, JPEG, GIF, WebP, 20 Mo au plus) l'insère à cet endroit. Elle suit la note dans la corbeille ; retirée du texte, elle reste le temps de la corbeille, au cas où on annule.
 - Taper `;;` propose les **snippets** (voir Réglages) : celui choisi s'insère au curseur, et ses `#tags` s'ajoutent à la note.
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
-- Si la note a été modifiée sur un autre appareil depuis son ouverture, elle n'est pas écrasée : l'app prévient (« La note a changé sur un autre appareil… ») et n'enregistre plus rien. Copier son texte, recharger la page pour voir la version de l'autre appareil, puis y recoller ce qui manque.
+- Si la note a été modifiée sur un autre appareil depuis son ouverture, elle n'est pas écrasée : l'app prévient (« La note a changé sur un autre appareil… ») et n'enregistre plus rien. **Recharger**, dans ce message, copie ton texte dans le presse-papier puis relit la note telle qu'enregistrée ailleurs : il reste à y recoller ce qui manque.
+- Quand le texte change, l'ancien est gardé comme version de la note, au plus une fois toutes les 5 minutes (les 50 dernières). L'historique se consulte en mode Pro.
+- Le bouton **Mode source**, en bas de la note, montre son markdown en texte brut. Ce qu'on y tape s'enregistre comme dans l'éditeur ; rappuyer sur le bouton revient à l'éditeur, qui repart de ce texte. Le plan du panneau et le compteur de mots n'y sont pas affichés.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
 - Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence. La note verrouillée porte un petit cadenas dans son dossier (carte ou liste), dans **Épinglées**, dans **Récentes** et dans la palette de recherche.
@@ -67,6 +69,8 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 
 ![Une image dans une note, et les snippets proposés après ;;](images/app-note-image.png)
 
+![Une note en mode source : son markdown en texte brut](images/app-pro-source.png)
+
 ## Tags
 
 La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces notes. On peut y renommer le tag ou le supprimer : le texte de toutes ses notes est corrigé.
@@ -77,7 +81,7 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 - Survoler une note met en avant ses liens et affiche les tags qui les créent.
 - **Glisser** le fond pour se déplacer. Un clic sur une note l'ouvre.
 - **Zoomer** à la molette, en pinçant le trackpad ou avec les boutons + et − en bas à droite : les notes s'écartent, les titres gardent leur taille. **Recentrer** remet la vue de départ.
-- Depuis les notes liées ou le mini-graphe du panneau de contexte, **Voir le graphe** ouvre le graphe complet en mettant la note en avant. Le chemin en bas du graphe permet de revenir à son dossier.
+- Depuis les notes liées sous la note ou le mini-graphe du panneau de contexte, **Voir le graphe** ouvre le graphe complet en mettant la note en avant. Le chemin en bas du graphe permet de revenir à son dossier.
 
 ![Le graphe en mode sombre](images/app-graphe.png)
 
@@ -102,7 +106,7 @@ Ils se répartissent en sections :
 
     ![La fenêtre d'import : le dossier de destination, la zone où déposer les fichiers, le bouton Choisir un dossier et deux notes prêtes à importer](images/app-import.png)
 
-    Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
+    Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note, comme une image d'Obsidian écrite `![[image.png]]`, retrouvée par son nom où qu'elle soit dans le vault.
   - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
   - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
 - **Mode Pro** : l'interrupteur du [mode Pro](#mode-pro), et un tableau qui compare Standard et Pro fonctionnalité par fonctionnalité, rangées en Affichage, Édition et Navigation ; le badge « Actuel » marque le mode du compte.
@@ -117,7 +121,8 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 
 - **Panneau de contexte** : sur grand écran (1024 px et plus), un panneau à droite de la note affiche :
   - son **plan**, les titres de la note ; un clic sur l'un d'eux y mène ;
-  - ses **notes liées** : liens, rétroliens et mêmes tags, qui quittent alors le pied de la note ; « Voir le graphe » ouvre la page Graphe ;
+  - ses **notes liées** : liens, rétroliens et mêmes tags, qui quittent alors le pied de la note ;
+  - son **historique** : les anciennes versions de la note, repliable comme les notes liées. Un clic sur une version l'affiche, **Restaurer cette version** remet son texte dans la note, comme une frappe (enregistré, annulable par **⌘Z**). Sur téléphone, sans panneau, l'historique est sous le texte ;
   - en bas, le **graphe** de la note et de ses voisines (les notes qui partagent avec elle un `[[lien]]` ou un tag). Chaque note y est une icône ; la survoler ouvre sa fiche, comme sur la page Graphe. La molette fait défiler le panneau, ⌘ (ou Ctrl) + molette zoome. Un lien ajouté ou retiré, ou une note renommée, s'y voit sans recharger.
 - **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
 - **Menu `/`** : taper `/` au début d'un mot ouvre un menu sous le curseur pour changer la ligne en texte, citation, bloc de code, séparateur ou tableau, avec des sous-menus **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés**. On s'y déplace à la souris, aux flèches ou en tapant la première lettre d'une entrée ; le choix efface le `/`, **Retour arrière** l'efface et ferme le menu, un deuxième `/` s'écrit (`//`), **Échap** le laisse dans le texte. Dans un bloc de code, `/` reste du texte.
@@ -126,7 +131,6 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 - **Encadrés** : une citation qui commence par `[!type]` (`> [!note]`, la syntaxe d'Obsidian et GitHub) devient un encadré coloré, avec son type au-dessus, écrit dans la langue du compte (NOTE, ASTUCE, ATTENTION, DANGER) : note en bleu, astuce (`tip`) en vert, attention (`warning`) en orange, danger en rouge, les autres types en bleu. Un titre sur la même ligne (`> [!tip] Bagages`) est gardé. Le sous-menu « Encadrés » du menu `/` en insère un. Sans le mode Pro, les encadrés déjà écrits s'affichent de même et gardent leur `[!type]` à l'enregistrement.
 - **Clic droit** : dans une note, le clic droit (ou l'appui long) ouvre le même menu que `/`, avec ses sous-menus, appliqué à la ligne cliquée.
 - **Palette étendue** : la palette **⌘K** ajoute **Déplacer vers…** pour la note ou le dossier affiché (le dossier d'arrivée se cherche par son chemin), **Renommer** pour la note, le dossier ou le tag affiché (le nouveau nom d'une note s'écrit dans son premier titre, ou dans un titre ajouté en haut si elle n'en a pas ; l'éditeur et le mode source le montrent aussitôt) et **Changer de thème**, le thème actuel coché.
-- **Mode source** : le bouton à gauche du mode focus, en bas de la note, montre son markdown en texte brut. Ce qu'on y tape s'enregistre comme dans l'éditeur ; rappuyer sur le bouton revient à l'éditeur, qui repart de ce texte. Le plan du panneau et le compteur de mots n'y sont pas affichés.
 - **Compteur de mots** : le pied de la note affiche son nombre de mots, mis à jour à la frappe ; la ponctuation et les emoji ne comptent pas.
 - **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
 
@@ -143,8 +147,6 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 ![Le menu du clic droit dans une note, et son sous-menu Titres](images/app-pro-clic-droit.png)
 
 ![La palette ⌘K et ses thèmes, le thème actuel coché](images/app-pro-palette-theme.png)
-
-![Une note en mode source : son markdown en texte brut](images/app-pro-source.png)
 
 ![La même note en mode focus](images/app-pro-focus.png)
 

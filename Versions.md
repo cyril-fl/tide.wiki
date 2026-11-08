@@ -2,6 +2,22 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.51.0 : historique des versions, mode source pour tous (8 nov. 2026)
+
+- Chaque note garde ses anciennes versions : quand son texte change, l'ancien est conservé, au plus une fois toutes les 5 minutes (les 50 dernières). La table `note_versions` est créée au démarrage du serveur.
+- En mode Pro, l'**historique** s'affiche dans le panneau de contexte, repliable comme les notes liées (sur téléphone, sous le texte) : un clic sur une version l'affiche, **Restaurer cette version** remet son texte dans la note.
+- Le **mode source** n'est plus réservé au Pro : le bouton en bas de la note montre son markdown en texte brut pour tous.
+- Les notes liées du panneau perdent leur lien « Voir le graphe », déjà offert par le mini-graphe en dessous.
+
+## v0.50.0 : recharger après un conflit entre appareils (8 nov. 2026)
+
+- Quand une note a changé sur un autre appareil, le message propose **Recharger** : ton texte est copié dans le presse-papier, puis la note est relue telle qu'enregistrée ailleurs. Si la copie échoue, rien n'est rechargé.
+
+## v0.49.0 : images d'un vault Obsidian importées (8 nov. 2026)
+
+- Un vault Obsidian importé garde ses images écrites `![[image.png]]` : l'image est retrouvée par son nom, où qu'elle soit dans le vault.
+- Le cadenas d'une note verrouillée s'affiche aussi après son titre dans la recherche et sur la page Rechercher.
+
 ## v0.48.15 : enregistrement vérifié en quittant la page (8 nov. 2026)
 
 - Rien ne change à l'usage : les scénarios où l'on quitte une note après avoir écrit sont maintenant vérifiés, y compris la création d'une nouvelle note et la mise à la corbeille d'une note vidée.

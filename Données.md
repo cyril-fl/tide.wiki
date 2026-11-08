@@ -16,6 +16,7 @@ erDiagram
     metadata_notes ||--o{ notes_on_links : "source_id"
     metadata_notes ||--o{ notes_on_links : "target_id"
     metadata_notes ||--o{ notes_on_files : ""
+    metadata_notes ||--o{ note_versions : "versions"
     files ||--o{ notes_on_files : ""
 
     users {
@@ -88,6 +89,12 @@ erDiagram
         uuid note_id PK
         uuid file_id PK
     }
+    note_versions {
+        uuid id PK
+        uuid item_id FK
+        text content "markdown remplacé, chiffré"
+        timestamp created_at
+    }
 ```
 
 ## Tables
@@ -103,6 +110,7 @@ erDiagram
 | `notes_on_tags` | Quelle note porte quel tag. |
 | `notes_on_links` | Les `[[liens]]` résolus : la note `source_id` pointe vers la note `target_id`. |
 | `files` | Les images d'un compte (v0.21.0). Le fichier lui-même est dans Silo, sous `<user_id>/<id>` ; l'app le lit par `GET /api/files/{id}`. |
+| `note_versions` | Les anciens textes d'une note (v0.51.0), gardés au plus une fois toutes les 5 minutes, les 50 derniers, chiffrés comme le contenu. Supprimés avec la note. |
 | `notes_on_files` | Quelle note cite quelle image. Une image que plus aucune note ne cite reçoit `orphaned_at`, et part après le délai de corbeille du compte. |
 
 ## Règles tenues par la base
