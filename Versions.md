@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.45.1 : tableaux et encadrés gardés sans le mode Pro (8 nov. 2026)
+
+- Sans le mode Pro, modifier une note n'abîme plus ses tableaux ni ses encadrés (`> [!note]` restait écrit `> \[!note\]`) : ceux écrits avec la CLI, importés ou créés en mode Pro s'affichent et se gardent pour tous. Seule leur insertion (menu `/`, barre du tableau) reste réservée au mode Pro.
+
 ## v0.45.0 : renommer la note depuis la palette (8 nov. 2026)
 
 - Mode Pro : la palette **⌘K** propose **Renommer** pour la note affichée. Le nouveau nom s'écrit dans son premier titre, ou dans un titre ajouté en haut si elle n'en a pas, et l'éditeur comme le mode source le montrent aussitôt.
