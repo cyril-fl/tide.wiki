@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.48.3 : un dossier qui contient un zip s'importe (8 nov. 2026)
+
+- Un dossier choisi avec **Choisir un dossier** qui contient un zip (`attachments/backup.zip` dans un vault) ne grise plus le bouton **Importer** : le zip est laissé hors de la liste, comme le serveur l'aurait ignoré, et les notes et images du dossier s'importent.
+
 ## v0.48.2 : les zips du Finder s'importent proprement (8 nov. 2026)
 
 - Un zip fait avec « Compresser » dans le Finder s'importe sans son dossier caché `__MACOSX` : il ne crée plus de dossier `__MACOSX` vide, et un deuxième zip du Finder importé au même endroit n'est plus refusé à cause de lui.
