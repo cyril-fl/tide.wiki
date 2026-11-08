@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.48.1 : deux fichiers de même nom à l'import (8 nov. 2026)
+
+- Deux fichiers de même nom ajoutés un par un à l'import (deux `README.md` venus de dossiers différents) ne donnent plus une seule note sans prévenir : la fenêtre affiche « Deux fichiers s'appellent README.md : retirez-en un ou importez leurs dossiers. » et le bouton **Importer** reste grisé. Avec **Choisir un dossier**, leurs chemins diffèrent et tout s'importe.
+
 ## v0.48.0 : le cadenas dans le dossier, le comparatif du mode Pro (8 nov. 2026)
 
 - Une note verrouillée se voit dans son dossier : un petit cadenas sur sa carte en grille, et à côté de son titre en liste.
