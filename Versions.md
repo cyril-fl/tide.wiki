@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.36.0 : commandes / dans l'éditeur (8 nov. 2026)
+
+- En mode Pro, taper `/` dans une note ouvre un menu pour changer la ligne en titre, liste, tâches, citation, bloc de code ou séparateur.
+
 ## v0.35.6 : sauvegarde en une requête (8 nov. 2026)
 
 - Chaque sauvegarde d'une note ne fait plus qu'un aller-retour avec le serveur au lieu de deux : la réponse de l'enregistrement suffit à mettre à jour les tags, les liens et le titre.

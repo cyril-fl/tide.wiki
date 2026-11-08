@@ -109,6 +109,7 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
   - ses **notes liées** : liens, rétroliens et mêmes tags, qui quittent alors le pied de la note ; « Voir le graphe » ouvre la page Graphe ;
   - en bas, le **graphe** de la note et de ses voisines (les notes qui partagent avec elle un `[[lien]]` ou un tag). Chaque note y est une icône ; la survoler ouvre sa fiche, comme sur la page Graphe. La molette fait défiler le panneau, ⌘ (ou Ctrl) + molette zoome. Un lien ajouté ou retiré, ou une note renommée, s'y voit sans recharger.
 - **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
+- **Commandes `/`** : taper `/` dans une note propose de changer la ligne en texte, titre 1 à 3, liste, liste numérotée, tâches, citation, bloc de code ou séparateur ; taper la suite (`/titre`) filtre le menu.
 - **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
 
 ![Une note en mode Pro : le plan, les notes liées et le graphe dans le panneau de contexte ; des cartes de lien dans le texte](images/app-pro-panneau.png)
