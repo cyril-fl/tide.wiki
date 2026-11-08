@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.47.0 : verrouiller une note en lecture seule (8 nov. 2026)
+
+- Le **cadenas** en bas d'une note la verrouille en lecture seule : l'éditeur et le mode source ne font plus que lire, et le serveur refuse toute modification de son texte tant qu'elle n'est pas déverrouillée. Pour tous les comptes, sans le mode Pro.
+
 ## v0.46.0 : importer des fichiers .md ou un dossier (8 nov. 2026)
 
 - **Réglages > Données > Importer** ouvre une fenêtre : le dossier de destination, puis un zip comme avant, ou des fichiers `.md` et leurs images déposés ou choisis, ou un dossier entier (**Choisir un dossier**), dont les sous-dossiers deviennent des dossiers. Plus besoin de zipper ses notes avant de les importer.

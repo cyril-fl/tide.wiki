@@ -57,6 +57,7 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
+- Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence.
 - Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**. En mode Pro, sur grand écran, elles passent dans le panneau de contexte.
 
 ![Une note ouverte, avec un lien et ses tags](images/app-note.png)
