@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.41.1 : tests du mot de passe, du changement de secret et de Silo (8 nov. 2026)
+
+- Rien ne change dans l'application : de nouveaux tests vérifient qu'après une réinitialisation l'ancien mot de passe est refusé, qu'un changement de `NOTES_SECRET` laisse les notes, les images et les tags lisibles (ou ne change rien s'il échoue en route), et que les fichiers passent bien par Silo.
+
 ## v0.41.0 : menu du clic droit (8 nov. 2026)
 
 - En mode Pro, le clic droit (ou l'appui long) dans une note ouvre les commandes du menu `/` sur la ligne cliquée ; les quatre encadrés y sont rangés dans un sous-menu « Encadré ».
