@@ -55,6 +55,7 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 - **Coller ou glisser une image** (PNG, JPEG, GIF, WebP, 20 Mo au plus) l'insère à cet endroit. Elle suit la note dans la corbeille ; retirée du texte, elle reste le temps de la corbeille, au cas où on annule.
 - Taper `;;` propose les **snippets** (voir Réglages) : celui choisi s'insère au curseur, et ses `#tags` s'ajoutent à la note.
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
+- Si la note a été modifiée sur un autre appareil depuis son ouverture, elle n'est pas écrasée : l'app prévient (« La note a changé sur un autre appareil… ») et n'enregistre plus rien. Copier son texte, recharger la page pour voir la version de l'autre appareil, puis y recoller ce qui manque.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
 - Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence.

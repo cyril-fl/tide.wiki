@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.47.1 : une note restée ouverte n'écrase plus l'autre appareil (8 nov. 2026)
+
+- Une note restée ouverte sur un appareil (la tablette depuis le matin) n'efface plus ce qui a été écrit depuis sur un autre (le téléphone) : le serveur refuse son texte, et l'app affiche « La note a changé sur un autre appareil : copie ton texte puis recharge la page, il n'est plus enregistré. ». Elle n'enregistre plus rien ensuite : copier ce qu'on venait de taper, recharger, puis le recoller.
+
 ## v0.47.0 : verrouiller une note en lecture seule (8 nov. 2026)
 
 - Le **cadenas** en bas d'une note la verrouille en lecture seule : l'éditeur et le mode source ne font plus que lire, et le serveur refuse toute modification de son texte tant qu'elle n'est pas déverrouillée. Pour tous les comptes, sans le mode Pro.
