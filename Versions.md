@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.35.6 : sauvegarde en une requête (8 nov. 2026)
+
+- Chaque sauvegarde d'une note ne fait plus qu'un aller-retour avec le serveur au lieu de deux : la réponse de l'enregistrement suffit à mettre à jour les tags, les liens et le titre.
+
 ## v0.35.5 : fonctions Pro de l'éditeur dès l'ouverture (8 nov. 2026)
 
 - Une note ouverte directement (rechargement, lien) attend que le compte soit chargé avant d'afficher l'éditeur : les fonctions de l'éditeur réservées au mode Pro y sont présentes dès le départ.
