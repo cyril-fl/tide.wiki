@@ -4,7 +4,7 @@ Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `s
 
 ## v0.41.2 : tests des commandes de compte (8 nov. 2026)
 
-- Rien ne change dans l'application : de nouveaux tests vérifient que les commandes de compte de la ligne de commande (création de compte, réinitialisation du mot de passe, changement de secret, déconnexion) lisent bien leurs arguments et le mot de passe, et affichent leur message ou leur erreur.
+- Rien ne change dans l'application : de nouveaux tests vérifient que les commandes de compte de la ligne de commande (connexion, création de compte, réinitialisation du mot de passe, changement de secret, déconnexion, vidage du compte) lisent bien leurs arguments et le mot de passe, saisi deux fois ou passé sur l'entrée standard, et affichent leur message ou leur erreur ; le vidage ne touche à rien tant que le nom tapé n'est pas exactement celui du compte.
 
 ## v0.41.1 : tests du mot de passe, du changement de secret et de Silo (8 nov. 2026)
 
