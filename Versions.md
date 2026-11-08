@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.48.2 : les zips du Finder s'importent proprement (8 nov. 2026)
+
+- Un zip fait avec « Compresser » dans le Finder s'importe sans son dossier caché `__MACOSX` : il ne crée plus de dossier `__MACOSX` vide, et un deuxième zip du Finder importé au même endroit n'est plus refusé à cause de lui.
+
 ## v0.48.1 : deux fichiers de même nom à l'import (8 nov. 2026)
 
 - Deux fichiers de même nom ajoutés un par un à l'import (deux `README.md` venus de dossiers différents) ne donnent plus une seule note sans prévenir : la fenêtre affiche « Deux fichiers s'appellent README.md : retirez-en un ou importez leurs dossiers. » et le bouton **Importer** reste grisé. Avec **Choisir un dossier**, leurs chemins diffèrent et tout s'importe.
