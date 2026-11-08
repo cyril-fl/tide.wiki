@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.39.0 : encadrés (8 nov. 2026)
+
+- En mode Pro, les encadrés d'Obsidian et GitHub (`> [!note]`, `> [!tip]`, `> [!warning]`, `> [!danger]`…) s'affichent en blocs colorés, et `/encadré` en insère un. Ils restent enregistrés tels quels, titre compris.
+
 ## v0.38.1 : épinglage et modification d'une note d'un seul coup en ligne de commande (8 nov. 2026)
 
 - En ligne de commande, épingler une note en la modifiant suit la même règle que l'application : tout est enregistré, ou rien. Rien ne change dans l'application.
