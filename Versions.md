@@ -2,6 +2,16 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.54.2 : tailles d'images (8 nov. 2026)
+
+Regroupe les versions v0.52.0 à v0.54.2.
+
+- Un clic sur une image dans une note propose sa taille : **Taille d'origine**, **Petite**, **Moyenne** ou **Grande**, qui prend toute la largeur de la note. La taille est écrite dans le markdown (`![image](… "small")`).
+- Le menu au-dessus d'une image ou d'un lien suit le défilement de la note et reste visible le long d'une grande image.
+- Un vault Obsidian importé garde la largeur de ses images `![[image.png|300]]` : jusqu'à 300 px elles deviennent petites, jusqu'à 600 px moyennes, au-delà elles gardent leur taille d'origine.
+- L'import accepte un dossier **déposé** dans la zone, avec son arborescence, et plus seulement choisi.
+- Connexion : des essais envoyés en même temps attendent eux aussi après de mauvais mots de passe.
+
 ## v0.51.0 : historique des versions, mode source pour tous (8 nov. 2026)
 
 - Chaque note garde ses anciennes versions : quand son texte change, l'ancien est conservé, au plus une fois toutes les 5 minutes (les 50 dernières). La table `note_versions` est créée au démarrage du serveur.
