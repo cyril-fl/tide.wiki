@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.37.1 : épinglage annulé si l'enregistrement échoue (8 nov. 2026)
+
+- Un enregistrement refusé (tag ou titre invalide) n'épingle plus la note ou le dossier au passage : tout est enregistré, ou rien.
+
 ## v0.37.0 : tableaux (8 nov. 2026)
 
 - En mode Pro, `/tableau` insère un tableau dans une note ; une barre au-dessus ajoute ou supprime lignes et colonnes. Il s'enregistre en tableau Markdown, lisible hors de l'application.
