@@ -2,13 +2,9 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
-## v0.42.1 : menu / au clavier (8 nov. 2026)
+## v0.44.1 : tests du panneau de contexte (8 nov. 2026)
 
-- Dans le menu `/`, **Retour arrière** efface le `/` et ferme le menu, comme dans le texte.
-- Un deuxième `/` tapé dans le menu s'écrit (`//`) et ferme le menu.
-- Les flèches gardent le focus dans le menu sous Safari, sous-menus compris : il ne retombe plus dans l'éditeur.
-- Les lettres tapées dans le menu `/` ou celui du clic droit ne déclenchent plus les raccourcis de la page (`/` la palette, `N` une note, `T` les snippets).
-- Inclus aussi : en mode Pro, la palette (⌘K) déplace la note ou le dossier ouvert, renomme le dossier ou le tag, change de thème.
+- Rien ne change à l'usage : le panneau de contexte du mode Pro (plan, notes liées et rétroliens, mini-graphe, mode focus) est maintenant vérifié par un test de bout en bout.
 
 ## v0.44.0 : mode source (8 nov. 2026)
 
@@ -19,6 +15,14 @@ Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `s
 
 - En mode Pro, la palette **⌘K** propose **Déplacer vers…** pour la note ou le dossier affiché (on cherche le dossier d'arrivée par son chemin), **Renommer** pour le dossier ou le tag affiché, et **Changer de thème**, le thème actuel coché. Une note se renomme toujours par sa première ligne.
 - Un second `/` tapé dans le menu `/` s'écrit (`//`) et ferme le menu.
+
+## v0.42.1 : menu / au clavier (8 nov. 2026)
+
+- Dans le menu `/`, **Retour arrière** efface le `/` et ferme le menu, comme dans le texte.
+- Un deuxième `/` tapé dans le menu s'écrit (`//`) et ferme le menu.
+- Les flèches gardent le focus dans le menu sous Safari, sous-menus compris : il ne retombe plus dans l'éditeur.
+- Les lettres tapées dans le menu `/` ou celui du clic droit ne déclenchent plus les raccourcis de la page (`/` la palette, `N` une note, `T` les snippets).
+- Inclus aussi : en mode Pro, la palette (⌘K) déplace la note ou le dossier ouvert, renomme le dossier ou le tag, change de thème.
 
 ## v0.42.0 : menu / en sous-menus (8 nov. 2026)
 
