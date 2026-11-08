@@ -28,7 +28,7 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à l'autre), se replie avec le bouton en bas à droite ou ⌘\\, et devient un tiroir sur petit écran. Repliée, elle reste visible sous forme de barre d'icônes : recherche, notes, graphe, corbeille, réglages, thème, et le bouton pour la déployer.
 
 - **Graphe**, sous la recherche : les notes reliées par leurs liens et leurs tags communs.
-- **Épinglées** et **Récentes** (les 5 dernières modifiées).
+- **Épinglées** et **Récentes** (les 5 dernières modifiées, hors notes déjà épinglées). Une note verrouillée y porte aussi son cadenas ; la palette **Rechercher** le montre de la même façon.
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
 - **Favoris** : les dossiers mis en favori, en haut.
 - **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag ; un clic droit propose de le renommer ou de le supprimer (après confirmation, car le tag est aussi effacé du texte de ses notes).
@@ -58,7 +58,7 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 - Si la note a été modifiée sur un autre appareil depuis son ouverture, elle n'est pas écrasée : l'app prévient (« La note a changé sur un autre appareil… ») et n'enregistre plus rien. Copier son texte, recharger la page pour voir la version de l'autre appareil, puis y recoller ce qui manque.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
-- Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence. Dans son dossier, la note verrouillée porte un petit cadenas, sur sa carte comme dans la liste.
+- Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence. La note verrouillée porte un petit cadenas dans son dossier (carte ou liste), dans **Épinglées**, dans **Récentes** et dans la palette de recherche.
 
 ![Un dossier en grille : la note verrouillée porte un cadenas sur sa carte](images/app-note-verrouillee.png)
 - Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**. En mode Pro, sur grand écran, elles passent dans le panneau de contexte.
@@ -77,8 +77,11 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 - Survoler une note met en avant ses liens et affiche les tags qui les créent.
 - **Glisser** le fond pour se déplacer. Un clic sur une note l'ouvre.
 - **Zoomer** à la molette, en pinçant le trackpad ou avec les boutons + et − en bas à droite : les notes s'écartent, les titres gardent leur taille. **Recentrer** remet la vue de départ.
+- Depuis les notes liées ou le mini-graphe du panneau de contexte, **Voir le graphe** ouvre le graphe complet en mettant la note en avant. Le chemin en bas du graphe permet de revenir à son dossier.
 
 ![Le graphe en mode sombre](images/app-graphe.png)
+
+![Le graphe ouvert depuis une note, avec le chemin de retour vers son dossier](images/app-graphe-retour.png)
 
 ## Corbeille
 

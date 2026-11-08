@@ -2,6 +2,55 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.48.15 : enregistrement vérifié en quittant la page (8 nov. 2026)
+
+- Rien ne change à l'usage : les scénarios où l'on quitte une note après avoir écrit sont maintenant vérifiés, y compris la création d'une nouvelle note et la mise à la corbeille d'une note vidée.
+
+## v0.48.14 : le cadenas suit la note dans la navigation (8 nov. 2026)
+
+- Une note verrouillée montre désormais son cadenas dans **Épinglées**, **Récentes** et les résultats de **Rechercher**, pas seulement dans son dossier.
+
+## v0.48.13 : édition en ligne de commande plus sûre (8 nov. 2026)
+
+- Rien ne change dans l'application web.
+
+## v0.48.12 : les dernières frappes d'une grande note vérifiées (8 nov. 2026)
+
+- Rien ne change à l'usage : l'envoi des derniers mots d'une note de plus de 64 Ko quand l'app passe en arrière-plan est maintenant vérifié.
+
+## v0.48.11 : dossier supprimé, message clair (8 nov. 2026)
+
+- Créer ou déplacer une note ou un dossier vers un dossier déjà dans la corbeille est refusé avec une explication en français, au lieu de laisser l'élément partir avec ce dossier supprimé.
+
+## v0.48.10 : rien ne se crée dans la corbeille (8 nov. 2026)
+
+- Une note ou un dossier ne peut plus être créé dans un dossier déjà dans la corbeille : il n'est plus perdu avec son parent.
+
+## v0.48.9 : verrouiller le téléphone après avoir écrit (8 nov. 2026)
+
+- Rien ne change à l'usage : l'enregistrement des derniers mots juste avant que l'iPhone se verrouille est maintenant vérifié.
+
+## v0.48.8 : limite de taille des notes expliquée (8 nov. 2026)
+
+- Une note trop longue affiche maintenant « La note est trop longue (10 Mo au plus) » en français, au lieu d'un message technique.
+
+## v0.48.7 : limite d'import expliquée (8 nov. 2026)
+
+- Un import trop gros donne son explication dans la langue du compte : 200 Mo au plus, ou 400 Mo une fois le zip décompressé.
+
+## v0.48.6 : grandes photos depuis le téléphone (8 nov. 2026)
+
+- Une grande photo envoyée depuis le téléphone ne tombe plus en échec après 30 secondes.
+
+## v0.48.5 : une note ne se montre qu'une fois dans la barre latérale (8 nov. 2026)
+
+- Une note épinglée ne se répète plus dans **Récentes** : elle apparaît une seule fois, et son état ouvert ne s'allume qu'à cet endroit.
+
+## v0.48.4 : navigation plus sûre dans le graphe (8 nov. 2026)
+
+- Depuis une note ou son panneau de contexte, **Voir le graphe** ouvre le graphe complet sur cette note. Son chemin reste visible en bas pour revenir à son dossier.
+- Quitter une note du mini-graphe pendant que sa fiche se ferme ne provoque plus d'erreur.
+
 ## v0.48.3 : un dossier qui contient un zip s'importe (8 nov. 2026)
 
 - Un dossier choisi avec **Choisir un dossier** qui contient un zip (`attachments/backup.zip` dans un vault) ne grise plus le bouton **Importer** : le zip est laissé hors de la liste, comme le serveur l'aurait ignoré, et les notes et images du dossier s'importent.
