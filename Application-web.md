@@ -113,6 +113,7 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 - **Tableaux** : `/tableau` insère un tableau avec sa ligne d'en-tête ; **Tab** passe à la cellule suivante. Dans le tableau, une barre au-dessus ajoute une ligne ou une colonne, ou supprime la ligne, la colonne ou le tableau. Il s'enregistre en tableau Markdown.
 - **Blocs de code colorés** : un bloc de code est coloré selon le langage écrit après ses trois accents graves (` ```go `), ou deviné s'il n'y en a pas, avec les couleurs du thème.
 - **Encadrés** : une citation qui commence par `[!type]` (`> [!note]`, la syntaxe d'Obsidian et GitHub) devient un encadré coloré, avec son type au-dessus : note en bleu, astuce (`tip`) en vert, attention (`warning`) en orange, danger en rouge, les autres types en bleu. Un titre sur la même ligne (`> [!tip] Bagages`) est gardé. `/encadré` en insère un.
+- **Compteur de mots** : le pied de la note affiche son nombre de mots, mis à jour à la frappe ; la ponctuation et les emoji ne comptent pas.
 - **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
 
 ![Une note en mode Pro : le plan, les notes liées et le graphe dans le panneau de contexte ; des cartes de lien dans le texte](images/app-pro-panneau.png)

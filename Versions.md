@@ -2,6 +2,11 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.40.0 : compteur de mots, thèmes Tokyo Night et Vue (8 nov. 2026)
+
+- En mode Pro, le pied de la note affiche son nombre de mots, mis à jour à la frappe.
+- Deux thèmes de plus dans Réglages > Apparence : Tokyo Night (accent rouge) et Vue (accent menthe sur sarcelle foncé).
+
 ## v0.39.0 : encadrés (8 nov. 2026)
 
 - En mode Pro, les encadrés d'Obsidian et GitHub (`> [!note]`, `> [!tip]`, `> [!warning]`, `> [!danger]`…) s'affichent en blocs colorés, et `/encadré` en insère un. Ils restent enregistrés tels quels, titre compris.

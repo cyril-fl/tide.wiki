@@ -4,7 +4,7 @@
 
 Chaque compte choisit son thème et son mode dans Réglages > Apparence (depuis la v0.19.0). Les deux sont rangés sur le compte (`theme` et `color_mode` dans `PATCH /api/me`) et suivent d'un appareil à l'autre.
 
-- **Thèmes** : Notes (par défaut), Dracula, Catppuccin, Nord, Gruvbox, Everforest, choisis d'un clic sur leur miniature.
+- **Thèmes** : Notes (par défaut), Dracula, Catppuccin, Nord, Gruvbox, Everforest, Tokyo Night, Vue, choisis d'un clic sur leur miniature.
 - **Mode** : système (par défaut), clair ou sombre. Le bouton en bas de la barre latérale et la palette le changent aussi.
 
 ![Le choix du thème dans les réglages](images/app-reglages-dracula.png)
