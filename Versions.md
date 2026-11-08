@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.41.0 : menu du clic droit (8 nov. 2026)
+
+- En mode Pro, le clic droit (ou l'appui long) dans une note ouvre les commandes du menu `/` sur la ligne cliquée ; les quatre encadrés y sont rangés dans un sous-menu « Encadré ».
+
 ## v0.40.0 : compteur de mots, thèmes Tokyo Night et Vue (8 nov. 2026)
 
 - En mode Pro, le pied de la note affiche son nombre de mots, mis à jour à la frappe.
