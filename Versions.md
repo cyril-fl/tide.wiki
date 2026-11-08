@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.35.3 : éditeur en modules (8 nov. 2026)
+
+- Rien ne change à l'usage : l'éditeur des notes est réorganisé en modules (mise en forme, liens, suggestions), pour accueillir plus simplement les prochaines fonctions du mode Pro (commandes slash, tableaux).
+
 ## v0.35.2 : réglages Données, mode système (8 nov. 2026)
 
 - La durée de la corbeille et la suppression de toutes les données rejoignent la section **Données** des réglages, à côté de l'export et de l'import.
