@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.35.4 : panneau de contexte plus rapide (8 nov. 2026)
+
+- En mode Pro, le panneau de contexte d'une note (voisins, liens, rétroliens) se charge plus vite : les chemins des dossiers ne sont plus lus qu'une fois par ouverture.
+
 ## v0.35.3 : éditeur en modules (8 nov. 2026)
 
 - Rien ne change à l'usage : l'éditeur des notes est réorganisé en modules (mise en forme, liens, suggestions), pour accueillir plus simplement les prochaines fonctions du mode Pro (commandes slash, tableaux).
