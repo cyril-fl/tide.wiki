@@ -2,6 +2,11 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.45.0 : renommer la note depuis la palette (8 nov. 2026)
+
+- Mode Pro : la palette **⌘K** propose **Renommer** pour la note affichée. Le nouveau nom s'écrit dans son premier titre, ou dans un titre ajouté en haut si elle n'en a pas, et l'éditeur comme le mode source le montrent aussitôt.
+- Mode Pro : en mode source, le plan du panneau de contexte et le compteur de mots ne sont plus affichés (ils restaient figés sur le texte d'avant).
+
 ## v0.44.1 : tests du panneau de contexte (8 nov. 2026)
 
 - Rien ne change à l'usage : le panneau de contexte du mode Pro (plan, notes liées et rétroliens, mini-graphe, mode focus) est maintenant vérifié par un test de bout en bout.
