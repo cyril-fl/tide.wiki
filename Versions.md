@@ -2,6 +2,116 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.35.2 : réglages Données, mode système (8 nov. 2026)
+
+- La durée de la corbeille et la suppression de toutes les données rejoignent la section **Données** des réglages, à côté de l'export et de l'import.
+- En mode système, la barre latérale n'a plus de bouton clair / sombre : c'est le système qui décide.
+- La page d'une section des réglages est réservée au mode Pro ; activer ou couper le mode Pro passe d'une présentation à l'autre.
+
+## v0.35.1 : réglages Pro sans clignotement (8 nov. 2026)
+
+- Correction : en mode Pro, les réglages s'ouvrent directement sur leur section et leur barre latérale, sans afficher d'abord la page simple.
+
+## v0.35.0 : réglages en sections (8 nov. 2026)
+
+- Les réglages sont rangés en sections : **Général**, **Apparence**, **Éditeur**, **Données**, **Mode Pro**.
+- En mode Pro, la barre latérale devient le menu des réglages, avec une page par section.
+
+## v0.34.0 (8 nov. 2026)
+
+- Même commit que la v0.33.5, rien de plus. Les réglages en sections arrivent en v0.35.0.
+
+## v0.33.5 : titre renommé partout (8 nov. 2026)
+
+- Correction : une note renommée affiche son nouveau titre dans le graphe, les notes liées et les suggestions de `[[`, sans recharger la page.
+
+## v0.33.4 : défilement au-dessus du mini-graphe (8 nov. 2026)
+
+- La molette au-dessus du graphe du panneau fait défiler le panneau ; ⌘ (ou Ctrl) + molette zoome.
+
+## v0.33.3 : icônes du mini-graphe (8 nov. 2026)
+
+- Les icônes du graphe du panneau cachent les traits qui passent dessous.
+
+## v0.33.2 : mini-graphe en bas du panneau (8 nov. 2026)
+
+- Le graphe du panneau de contexte passe en bas. Chaque note y est une icône ; la survoler ouvre la même fiche que sur la page Graphe.
+
+## v0.33.1 : mini-graphe à jour (8 nov. 2026)
+
+- Correction : un `[[lien]]` ajouté ou retiré met à jour le graphe et les notes liées de la note.
+
+## v0.33.0 : graphe des voisins (8 nov. 2026)
+
+- Le panneau de contexte dessine le graphe de la note et de ses voisines : les notes qui partagent avec elle un `[[lien]]` ou un tag, et les liens entre elles.
+
+## v0.32.0 : panneau de contexte (8 nov. 2026)
+
+- En mode Pro, sur grand écran, un panneau à droite de la note affiche son **plan** (un clic sur un titre y mène) et ses **notes liées** : liens, rétroliens, mêmes tags. Elles quittent alors le pied de la note.
+- Le mode focus cache le panneau.
+
+## v0.31.0 : mode Pro, mode focus (8 nov. 2026)
+
+- Un **mode Pro** s'active dans les Réglages. Il est rangé sur le compte (`PATCH /api/me`, `pro`) et suit d'un appareil à l'autre.
+- Première fonction Pro : le **mode focus** ne laisse que la note à l'écran (bouton sous la note, ou ⌘.).
+- Pour une base existante : `ALTER TABLE users ADD COLUMN IF NOT EXISTS pro boolean NOT NULL DEFAULT false`.
+
+## v0.30.0 : cartes de lien (8 nov. 2026)
+
+- Un lien web ou une adresse mail s'affiche en **hyperlien**, en **mini** carte ou en **large** carte, comme dans Apple Notes. Un clic sur le lien propose les trois tailles et « Ouvrir le lien ».
+- Un nouveau lien, collé ou ajouté, est une mini carte. Une adresse mail tapée, collée ou donnée au bouton de lien devient un lien `mailto:`.
+- La taille est le titre du lien markdown (`[Texte](https://… "mini")`) : la note reste du markdown lisible ailleurs. Aucun appel réseau : la carte montre le texte, le domaine et l'icône du site.
+
+## v0.29.0 : titre de l'onglet (8 nov. 2026)
+
+- L'onglet du navigateur affiche « Notes - <titre> » de la note, du dossier ou du tag ouvert.
+
+## v0.28.8 : lien Graphe en haut (8 nov. 2026)
+
+- Le lien **Graphe** est sous la recherche, en haut de la barre latérale, toujours visible.
+
+## v0.28.7 : gros imports et exports (8 nov. 2026)
+
+- Correction : un gros import ou export n'est plus coupé au bout de 30 s.
+
+## v0.28.6 : purge des sessions (8 nov. 2026)
+
+- Le serveur efface les sessions expirées à sa purge de chaque heure.
+
+## v0.28.5 : attente par appareil derrière `tailscale serve` (8 nov. 2026)
+
+- Quand l'API n'est publiée que sur la boucle locale, `notes serve` se fie à `X-Forwarded-For` sans réglage à penser.
+
+## v0.28.4 : tests de déconnexion (8 nov. 2026)
+
+- Tests : un appareil perdu reste déconnecté après l'expiration de sa session ou un changement de mot de passe.
+
+## v0.28.3 : un mauvais mot de passe ne bloque que son appareil (8 nov. 2026)
+
+- Correction : l'attente après plusieurs mauvais mots de passe ne bloque plus que l'appareil qui s'est trompé.
+
+## v0.28.2 : la CI construit l'image (8 nov. 2026)
+
+- La CI construit l'image du serveur et la lance : un Dockerfile cassé échoue avant la version.
+
+## v0.28.1 : `go install` (8 nov. 2026)
+
+- La CLI s'installe avec `go install github.com/cyril-fl/notes/notes-go@latest`. Voir le README de `notes-go`.
+
+## v0.28.0 : noms des images chiffrés (8 nov. 2026)
+
+- Les noms des images sont chiffrés à leur tour. Restent en clair : les dates et l'arborescence.
+
+## v0.27.1 : tri des accents (8 nov. 2026)
+
+- Les listes, la recherche et les tags trient les noms accentués à côté de leur lettre de base (`École` près de `Ecole`), et plus vite sur les gros comptes.
+
+## v0.27.0 : image Docker, suggestions de tags (7 nov. 2026)
+
+- Chaque version publie une image du serveur sur ghcr.io, lancée par `compose.prod.yaml`. Voir le README.
+- `notes serve --web` sert aussi l'app web, sur la même origine que l'API.
+- Taper `#` dans une note propose les tags existants.
+
 ## v0.26.0 : tout est chiffré, titres et tags compris (7 nov. 2026)
 
 - Les titres des notes, les noms des dossiers et les tags sont chiffrés dans la base, et les images dans Silo, chacun par la clé de son compte.

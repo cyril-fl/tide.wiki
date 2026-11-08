@@ -27,6 +27,7 @@ erDiagram
         text theme "notes, dracula..."
         text color_mode "system | light | dark"
         text view "list | grid"
+        bool pro "mode Pro"
         int trash_retention_days "0 = jamais"
         uuid avatar "id d'un fichier, NULL = initiales"
         jsonb snippets "chiffrés"
@@ -77,7 +78,7 @@ erDiagram
     files {
         uuid id PK
         uuid user_id FK
-        text name
+        text name "chiffré, NULL pour les plus anciennes"
         text content_type "image/png, jpeg, gif, webp"
         bigint size
         timestamp created_at
@@ -93,7 +94,7 @@ erDiagram
 
 | Table | Rôle |
 |---|---|
-| `users` | Les comptes et leurs réglages (v0.17.0 ; langue en v0.18.0, autres réglages en v0.19.0, avatar en v0.22.0, snippets en v0.24.0, clé de chiffrement en v0.25.0). |
+| `users` | Les comptes et leurs réglages (v0.17.0 ; langue en v0.18.0, autres réglages en v0.19.0, avatar en v0.22.0, snippets en v0.24.0, clé de chiffrement en v0.25.0, mode Pro en v0.31.0). |
 | `sessions` | Une connexion par appareil. Le client garde le jeton, la base seulement son empreinte. |
 | `items` | Notes et dossiers dans un même arbre, par `parent_id`. Une suppression remplit `deleted_at` : l'élément est dans la corbeille. |
 | `metadata_notes` | Le contenu d'une note, chiffré, et son épinglage. Le titre, lui, est dans `items` et se lit dans le contenu. |
@@ -115,4 +116,4 @@ erDiagram
 
 Depuis la v0.25.0, le texte des notes (`metadata_notes.content`) et les snippets (`users.snippets`) sont chiffrés en AES-256-GCM, par une clé propre à chaque compte. Cette clé est rangée dans `users.data_key`, chiffrée à son tour par le secret du serveur `NOTES_SECRET`. Depuis la v0.26.0, les titres (`items.title`, qui portent aussi les noms des dossiers), les tags (`tags.value`) et les images dans Silo le sont aussi.
 
-Un nom chiffré ne se compare pas en SQL. La base garde donc une empreinte HMAC du nom en minuscules (`items.title_hash`, `tags.value_hash`), calculée avec une clé tirée de celle du compte. Les index uniques des tags et des noms de dossiers portent sur elle, et c'est par elle qu'on retrouve un tag ou la note d'un `[[lien]]`. Les chemins, les tris et la recherche se font dans l'API, après déchiffrement. Restent en clair : les noms des images, les dates et l'arborescence.
+Un nom chiffré ne se compare pas en SQL. La base garde donc une empreinte HMAC du nom en minuscules (`items.title_hash`, `tags.value_hash`), calculée avec une clé tirée de celle du compte. Les index uniques des tags et des noms de dossiers portent sur elle, et c'est par elle qu'on retrouve un tag ou la note d'un `[[lien]]`. Les chemins, les tris et la recherche se font dans l'API, après déchiffrement. Depuis la v0.28.0, les noms des images (`files.name`) aussi. Restent en clair : les dates et l'arborescence.

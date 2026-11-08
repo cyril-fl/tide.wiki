@@ -27,12 +27,14 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 
 Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à l'autre), se replie avec le bouton en bas à droite ou ⌘\\, et devient un tiroir sur petit écran. Repliée, elle reste visible sous forme de barre d'icônes : recherche, notes, graphe, corbeille, réglages, thème, et le bouton pour la déployer.
 
-- **Épinglées** et **Récentes** (les 5 dernières modifiées), en haut.
+- **Graphe**, sous la recherche : les notes reliées par leurs liens et leurs tags communs.
+- **Épinglées** et **Récentes** (les 5 dernières modifiées).
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
-- **Graphe** : les notes reliées par leurs liens et leurs tags communs.
 - **Favoris** : les dossiers mis en favori, en haut.
 - **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag ; un clic droit propose de le renommer ou de le supprimer (après confirmation, car le tag est aussi effacé du texte de ses notes).
-- **Corbeille**, **Réglages**, **Mode clair / sombre** et **Nouveau dossier**, tout en bas.
+- **Corbeille**, **Réglages**, **Mode clair / sombre** et **Nouveau dossier**, tout en bas. En mode système, pas de bouton clair / sombre : c'est le système qui décide.
+
+L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossier ou du tag ouvert.
 
 ## Dossiers
 
@@ -47,14 +49,15 @@ Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à
 
 - Le texte est en markdown, avec une barre d'outils (titres, listes, cases à cocher, liens…).
 - **Pas de champ titre** : le titre vient du contenu, voir [Titres et tags](Titres-et-tags). Commencer la note par un titre (`# Courses`) suffit.
-- Écrire `#idée` dans le texte crée le tag et le lie à la note.
+- Écrire `#idée` dans le texte crée le tag et le lie à la note. Taper `#` propose les tags existants.
 - Taper `[[` propose les notes : choisir l'une d'elles insère un lien `[[Titre]]`. Un clic sur un lien ouvre la note. Voir [Titres et tags](Titres-et-tags).
+- Un **lien web** ou une **adresse mail** s'affiche en hyperlien, en **mini** carte ou en **large** carte, comme dans Apple Notes. Un clic sur le lien propose les trois tailles et « Ouvrir le lien ». Un nouveau lien, collé ou ajouté, est une mini carte ; une adresse mail devient un lien `mailto:`. La carte montre le texte, le domaine et l'icône du site, sans appel réseau. Dans le markdown, la taille est le titre du lien : `[Texte](https://… "mini")`.
 - **Coller ou glisser une image** (PNG, JPEG, GIF, WebP, 20 Mo au plus) l'insère à cet endroit. Elle suit la note dans la corbeille ; retirée du texte, elle reste le temps de la corbeille, au cas où on annule.
 - Taper `;;` propose les **snippets** (voir Réglages) : celui choisi s'insère au curseur, et ses `#tags` s'ajoutent à la note.
 - L'enregistrement est automatique, environ une seconde et demie après la dernière frappe, et aussi en quittant la page.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
-- Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**.
+- Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**. En mode Pro, sur grand écran, elles passent dans le panneau de contexte.
 
 ![Une note ouverte, avec un lien et ses tags](images/app-note.png)
 
@@ -75,24 +78,44 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 
 ## Corbeille
 
-Les notes et dossiers supprimés y restent le temps choisi dans Réglages > Corbeille (30 jours par défaut), puis sont effacés. **Restaurer** remet un élément à sa place, la croix le supprime définitivement (avec ce qui est parti avec lui, après confirmation), **Vider** efface tout immédiatement.
+Les notes et dossiers supprimés y restent le temps choisi dans Réglages > Données (30 jours par défaut), puis sont effacés. **Restaurer** remet un élément à sa place, la croix le supprime définitivement (avec ce qui est parti avec lui, après confirmation), **Vider** efface tout immédiatement.
 
 ## Réglages
 
 Le menu de l'avatar en bas de la barre latérale (ou « Réglages » dans la palette) ouvre la page des réglages. Ils sont rangés sur le compte (`PATCH /api/me`) : ils suivent d'un appareil à l'autre.
 
-- **Compte** : le compte connecté, et un lien vers la page Compte.
-- **Langue** : français ou anglais.
+Ils se répartissent en sections :
+
+- **Général** : le compte connecté, avec un lien vers la page Compte, et la langue (français ou anglais).
 - **Apparence** : le thème, choisi d'un clic sur sa miniature (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest), et le mode (système, clair, sombre). Voir [Thème](Thème).
-- **Snippets** : du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
-- **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
-- **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note, les images dans `_files/`. Les liens redeviennent `[[Titre]]`.
-- **Importer** ajoute les `.md` d'un zip (un export, un vault Obsidian…) au dossier choisi dans la liste à côté (la racine par défaut), tout ou rien : si un dossier du zip existe déjà à cet endroit, rien n'est importé. Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
-- **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
+- **Éditeur** : les **snippets**, du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
+- **Données** :
+  - **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note, les images dans `_files/`. Les liens redeviennent `[[Titre]]`.
+  - **Importer** ajoute les `.md` d'un zip (un export, un vault Obsidian…) au dossier choisi dans la liste à côté (la racine par défaut), tout ou rien : si un dossier du zip existe déjà à cet endroit, rien n'est importé. Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
+  - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
+  - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
+- **Mode Pro** : l'interrupteur du [mode Pro](#mode-pro), et la liste de ce qu'il ajoute.
 
 ![Les réglages, thème Dracula en mode sombre](images/app-reglages-dracula.png)
 
 ![Les snippets, la corbeille, les données et la zone de danger](images/app-reglages-snippets.png)
+
+## Mode Pro
+
+Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages > Mode Pro et se range sur le compte : il suit d'un appareil à l'autre.
+
+- **Panneau de contexte** : sur grand écran (1024 px et plus), un panneau à droite de la note affiche :
+  - son **plan**, les titres de la note ; un clic sur l'un d'eux y mène ;
+  - ses **notes liées** : liens, rétroliens et mêmes tags, qui quittent alors le pied de la note ; « Voir le graphe » ouvre la page Graphe ;
+  - en bas, le **graphe** de la note et de ses voisines (les notes qui partagent avec elle un `[[lien]]` ou un tag). Chaque note y est une icône ; la survoler ouvre sa fiche, comme sur la page Graphe. La molette fait défiler le panneau, ⌘ (ou Ctrl) + molette zoome. Un lien ajouté ou retiré, ou une note renommée, s'y voit sans recharger.
+- **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
+- **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
+
+![Une note en mode Pro : le plan, les notes liées et le graphe dans le panneau de contexte ; des cartes de lien dans le texte](images/app-pro-panneau.png)
+
+![La même note en mode focus](images/app-pro-focus.png)
+
+![Les réglages en mode Pro, une page par section](images/app-pro-reglages.png)
 
 ## Sur téléphone
 
