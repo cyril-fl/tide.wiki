@@ -114,6 +114,8 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 - **Blocs de code colorés** : un bloc de code est coloré selon le langage écrit après ses trois accents graves (` ```go `), ou deviné s'il n'y en a pas, avec les couleurs du thème.
 - **Encadrés** : une citation qui commence par `[!type]` (`> [!note]`, la syntaxe d'Obsidian et GitHub) devient un encadré coloré, avec son type au-dessus, écrit dans la langue du compte (NOTE, ASTUCE, ATTENTION, DANGER) : note en bleu, astuce (`tip`) en vert, attention (`warning`) en orange, danger en rouge, les autres types en bleu. Un titre sur la même ligne (`> [!tip] Bagages`) est gardé. Le sous-menu « Encadrés » du menu `/` en insère un.
 - **Clic droit** : dans une note, le clic droit (ou l'appui long) ouvre le même menu que `/`, avec ses sous-menus, appliqué à la ligne cliquée.
+- **Palette étendue** : la palette **⌘K** ajoute **Déplacer vers…** pour la note ou le dossier affiché (le dossier d'arrivée se cherche par son chemin), **Renommer** pour le dossier ou le tag affiché (une note se renomme par sa première ligne) et **Changer de thème**, le thème actuel coché.
+- **Mode source** : le bouton à gauche du mode focus, en bas de la note, montre son markdown en texte brut. Ce qu'on y tape s'enregistre comme dans l'éditeur ; rappuyer sur le bouton revient à l'éditeur, qui repart de ce texte.
 - **Compteur de mots** : le pied de la note affiche son nombre de mots, mis à jour à la frappe ; la ponctuation et les emoji ne comptent pas.
 - **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
 
@@ -128,6 +130,10 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 ![Le menu / ouvert sous la ligne, et son sous-menu Encadrés](images/app-pro-menu-slash.png)
 
 ![Le menu du clic droit dans une note, et son sous-menu Titres](images/app-pro-clic-droit.png)
+
+![La palette ⌘K et ses thèmes, le thème actuel coché](images/app-pro-palette-theme.png)
+
+![Une note en mode source : son markdown en texte brut](images/app-pro-source.png)
 
 ![La même note en mode focus](images/app-pro-focus.png)
 
