@@ -2,17 +2,13 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
-## v0.37.1 : épinglage annulé si l'enregistrement échoue (8 nov. 2026)
-
-- Un enregistrement refusé (tag ou titre invalide) n'épingle plus la note ou le dossier au passage : tout est enregistré, ou rien.
-
 ## v0.38.0 : blocs de code colorés (8 nov. 2026)
 
 - En mode Pro, les blocs de code sont colorés selon leur langage (```go, ```js…), deviné quand le bloc n'en indique pas. Les couleurs suivent le thème.
 
-## v0.37.1 : échec d'enregistrement (8 nov. 2026)
+## v0.37.1 : épinglage annulé si l'enregistrement échoue (8 nov. 2026)
 
-- Une note ou un dossier dont l'enregistrement échoue n'est plus épinglé par erreur.
+- Un enregistrement refusé (tag ou titre invalide) n'épingle plus la note ou le dossier au passage : tout est enregistré, ou rien.
 
 ## v0.37.0 : tableaux (8 nov. 2026)
 
