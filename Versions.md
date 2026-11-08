@@ -2,6 +2,14 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.42.0 : menu / en sous-menus (8 nov. 2026)
+
+- En mode Pro, taper `/` ouvre un menu sous le curseur, rangé en sous-menus : **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés** (note, astuce, attention, danger), à côté de texte, citation, bloc de code, séparateur et tableau. Le clic droit ouvre exactement le même menu.
+- On ne filtre plus le menu en tapant la suite (`/titre`) : on s'y déplace à la souris, aux flèches ou par la première lettre d'une entrée. Le choix efface le `/` ; **Échap** le laisse dans le texte.
+- Une touche tapée dans le menu `/` ou celui du clic droit reste pour le menu (`t` n'ouvre plus les snippets).
+- Dans un bloc de code, `/` reste du texte : le menu ne s'ouvre pas.
+- Le type d'un encadré, affiché au-dessus, suit la langue du compte : NOTE, ASTUCE, ATTENTION, DANGER en français. Le markdown ne change pas (`> [!tip]`).
+
 ## v0.41.2 : tests des commandes de compte (8 nov. 2026)
 
 - Rien ne change dans l'application : de nouveaux tests vérifient que les commandes de compte de la ligne de commande (connexion, création de compte, réinitialisation du mot de passe, changement de secret, déconnexion, vidage du compte) lisent bien leurs arguments et le mot de passe, saisi deux fois ou passé sur l'entrée standard, et affichent leur message ou leur erreur ; le vidage ne touche à rien tant que le nom tapé n'est pas exactement celui du compte.

@@ -109,11 +109,11 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
   - ses **notes liées** : liens, rétroliens et mêmes tags, qui quittent alors le pied de la note ; « Voir le graphe » ouvre la page Graphe ;
   - en bas, le **graphe** de la note et de ses voisines (les notes qui partagent avec elle un `[[lien]]` ou un tag). Chaque note y est une icône ; la survoler ouvre sa fiche, comme sur la page Graphe. La molette fait défiler le panneau, ⌘ (ou Ctrl) + molette zoome. Un lien ajouté ou retiré, ou une note renommée, s'y voit sans recharger.
 - **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
-- **Commandes `/`** : taper `/` dans une note propose de changer la ligne en texte, titre 1 à 3, liste, liste numérotée, tâches, citation, bloc de code ou séparateur ; taper la suite (`/titre`) filtre le menu.
-- **Tableaux** : `/tableau` insère un tableau avec sa ligne d'en-tête ; **Tab** passe à la cellule suivante. Dans le tableau, une barre au-dessus ajoute une ligne ou une colonne, ou supprime la ligne, la colonne ou le tableau. Il s'enregistre en tableau Markdown.
+- **Menu `/`** : taper `/` au début d'un mot ouvre un menu sous le curseur pour changer la ligne en texte, citation, bloc de code, séparateur ou tableau, avec des sous-menus **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés**. On s'y déplace à la souris, aux flèches ou en tapant la première lettre d'une entrée ; le choix efface le `/`, **Échap** le laisse dans le texte. Dans un bloc de code, `/` reste du texte.
+- **Tableaux** : « Tableau » dans le menu `/` insère un tableau avec sa ligne d'en-tête ; **Tab** passe à la cellule suivante. Dans le tableau, une barre au-dessus ajoute une ligne ou une colonne, ou supprime la ligne, la colonne ou le tableau. Il s'enregistre en tableau Markdown.
 - **Blocs de code colorés** : un bloc de code est coloré selon le langage écrit après ses trois accents graves (` ```go `), ou deviné s'il n'y en a pas, avec les couleurs du thème.
-- **Encadrés** : une citation qui commence par `[!type]` (`> [!note]`, la syntaxe d'Obsidian et GitHub) devient un encadré coloré, avec son type au-dessus : note en bleu, astuce (`tip`) en vert, attention (`warning`) en orange, danger en rouge, les autres types en bleu. Un titre sur la même ligne (`> [!tip] Bagages`) est gardé. `/encadré` en insère un.
-- **Clic droit** : dans une note, le clic droit (ou l'appui long) ouvre les mêmes commandes que `/`, appliquées à la ligne cliquée ; les encadrés sont dans le sous-menu « Encadré ».
+- **Encadrés** : une citation qui commence par `[!type]` (`> [!note]`, la syntaxe d'Obsidian et GitHub) devient un encadré coloré, avec son type au-dessus, écrit dans la langue du compte (NOTE, ASTUCE, ATTENTION, DANGER) : note en bleu, astuce (`tip`) en vert, attention (`warning`) en orange, danger en rouge, les autres types en bleu. Un titre sur la même ligne (`> [!tip] Bagages`) est gardé. Le sous-menu « Encadrés » du menu `/` en insère un.
+- **Clic droit** : dans une note, le clic droit (ou l'appui long) ouvre le même menu que `/`, avec ses sous-menus, appliqué à la ligne cliquée.
 - **Compteur de mots** : le pied de la note affiche son nombre de mots, mis à jour à la frappe ; la ponctuation et les emoji ne comptent pas.
 - **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
 
@@ -125,7 +125,9 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 
 ![Des encadrés note, astuce, attention et danger dans une note](images/app-pro-encadres.png)
 
-![Le menu du clic droit dans une note, et le sous-menu des encadrés](images/app-pro-clic-droit.png)
+![Le menu / ouvert sous la ligne, et son sous-menu Encadrés](images/app-pro-menu-slash.png)
+
+![Le menu du clic droit dans une note, et son sous-menu Titres](images/app-pro-clic-droit.png)
 
 ![La même note en mode focus](images/app-pro-focus.png)
 
