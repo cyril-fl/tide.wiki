@@ -111,11 +111,14 @@ Le mode Pro ajoute des outils pour un usage avancé. Il s'active dans Réglages 
 - **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
 - **Commandes `/`** : taper `/` dans une note propose de changer la ligne en texte, titre 1 à 3, liste, liste numérotée, tâches, citation, bloc de code ou séparateur ; taper la suite (`/titre`) filtre le menu.
 - **Tableaux** : `/tableau` insère un tableau avec sa ligne d'en-tête ; **Tab** passe à la cellule suivante. Dans le tableau, une barre au-dessus ajoute une ligne ou une colonne, ou supprime la ligne, la colonne ou le tableau. Il s'enregistre en tableau Markdown.
+- **Blocs de code colorés** : un bloc de code est coloré selon le langage écrit après ses trois accents graves (` ```go `), ou deviné s'il n'y en a pas, avec les couleurs du thème.
 - **Réglages** : la barre latérale devient le menu des réglages, avec une page par section.
 
 ![Une note en mode Pro : le plan, les notes liées et le graphe dans le panneau de contexte ; des cartes de lien dans le texte](images/app-pro-panneau.png)
 
 ![Un tableau dans une note, et la barre pour ajouter ou supprimer lignes et colonnes](images/app-pro-tableau.png)
+
+![Un bloc de code Go coloré dans une note](images/app-pro-code.png)
 
 ![La même note en mode focus](images/app-pro-focus.png)
 
