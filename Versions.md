@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.38.1 : épinglage et modification d'une note d'un seul coup en ligne de commande (8 nov. 2026)
+
+- En ligne de commande, épingler une note en la modifiant suit la même règle que l'application : tout est enregistré, ou rien. Rien ne change dans l'application.
+
 ## v0.38.0 : blocs de code colorés (8 nov. 2026)
 
 - En mode Pro, les blocs de code sont colorés selon leur langage (```go, ```js…), deviné quand le bloc n'en indique pas. Les couleurs suivent le thème.
