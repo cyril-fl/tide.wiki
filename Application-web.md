@@ -91,7 +91,11 @@ Ils se répartissent en sections :
 - **Éditeur** : les **snippets**, du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
 - **Données** :
   - **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note, les images dans `_files/`. Les liens redeviennent `[[Titre]]`.
-  - **Importer** ajoute les `.md` d'un zip (un export, un vault Obsidian…) au dossier choisi dans la liste à côté (la racine par défaut), tout ou rien : si un dossier du zip existe déjà à cet endroit, rien n'est importé. Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
+  - **Importer** ouvre une fenêtre : **Importer dans** choisit le dossier de destination (la racine par défaut), puis on dépose ou choisit un zip (un export, un vault Obsidian…), des fichiers `.md` et leurs images, ou un dossier entier avec **Choisir un dossier** (ses sous-dossiers deviennent des dossiers ; seuls les `.md` et les images sont envoyés). Un zip s'importe seul, sans autres fichiers à côté. C'est tout ou rien : si un dossier existe déjà à cet endroit, rien n'est importé.
+
+    ![La fenêtre d'import : le dossier de destination, la zone où déposer les fichiers, le bouton Choisir un dossier et deux notes prêtes à importer](images/app-import.png)
+
+    Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
   - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
   - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
 - **Mode Pro** : l'interrupteur du [mode Pro](#mode-pro), et la liste de ce qu'il ajoute.

@@ -2,6 +2,10 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.46.0 : importer des fichiers .md ou un dossier (8 nov. 2026)
+
+- **Réglages > Données > Importer** ouvre une fenêtre : le dossier de destination, puis un zip comme avant, ou des fichiers `.md` et leurs images déposés ou choisis, ou un dossier entier (**Choisir un dossier**), dont les sous-dossiers deviennent des dossiers. Plus besoin de zipper ses notes avant de les importer.
+
 ## v0.45.1 : tableaux et encadrés gardés sans le mode Pro (8 nov. 2026)
 
 - Sans le mode Pro, modifier une note n'abîme plus ses tableaux ni ses encadrés (`> [!note]` restait écrit `> \[!note\]`) : ceux écrits avec la CLI, importés ou créés en mode Pro s'affichent et se gardent pour tous. Seule leur insertion (menu `/`, barre du tableau) reste réservée au mode Pro.
