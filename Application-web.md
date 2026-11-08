@@ -58,7 +58,9 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 - Si la note a été modifiée sur un autre appareil depuis son ouverture, elle n'est pas écrasée : l'app prévient (« La note a changé sur un autre appareil… ») et n'enregistre plus rien. Copier son texte, recharger la page pour voir la version de l'autre appareil, puis y recoller ce qui manque.
 - Une note vidée de son texte part à la corbeille.
 - L'épingle en haut de la note l'épingle ou la désépingle, sans changer sa date de modification.
-- Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence.
+- Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence. Dans son dossier, la note verrouillée porte un petit cadenas, sur sa carte comme dans la liste.
+
+![Un dossier en grille : la note verrouillée porte un cadenas sur sa carte](images/app-note-verrouillee.png)
 - Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**. En mode Pro, sur grand écran, elles passent dans le panneau de contexte.
 
 ![Une note ouverte, avec un lien et ses tags](images/app-note.png)
@@ -100,7 +102,7 @@ Ils se répartissent en sections :
     Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note.
   - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
   - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
-- **Mode Pro** : l'interrupteur du [mode Pro](#mode-pro), et la liste de ce qu'il ajoute.
+- **Mode Pro** : l'interrupteur du [mode Pro](#mode-pro), et un tableau qui compare Standard et Pro fonctionnalité par fonctionnalité, rangées en Affichage, Édition et Navigation ; le badge « Actuel » marque le mode du compte.
 
 ![Les réglages, thème Dracula en mode sombre](images/app-reglages-dracula.png)
 

@@ -2,6 +2,11 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.48.0 : le cadenas dans le dossier, le comparatif du mode Pro (8 nov. 2026)
+
+- Une note verrouillée se voit dans son dossier : un petit cadenas sur sa carte en grille, et à côté de son titre en liste.
+- **Réglages > Mode Pro** compare Standard et Pro dans un tableau, fonctionnalité par fonctionnalité (Affichage, Édition, Navigation), avec le mode actuel marqué. Le verrouillage d'une note y figure, inclus dans les deux.
+
 ## v0.47.1 : une note restée ouverte n'écrase plus l'autre appareil (8 nov. 2026)
 
 - Une note restée ouverte sur un appareil (la tablette depuis le matin) n'efface plus ce qui a été écrit depuis sur un autre (le téléphone) : le serveur refuse son texte, et l'app affiche « La note a changé sur un autre appareil : copie ton texte puis recharge la page, il n'est plus enregistré. ». Elle n'enregistre plus rien ensuite : copier ce qu'on venait de taper, recharger, puis le recoller.
