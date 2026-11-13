@@ -2,6 +2,218 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.79.0 : création de compte depuis l'app (13 nov. 2026)
+
+- La page de connexion propose **Créer un compte** : sur invitation d'un admin (lien à usage unique, valable 7 jours) ou librement si le serveur l'autorise. On y choisit son propre nom et son mot de passe.
+- **Réglages > Utilisateurs** (compte admin seulement) : la liste des comptes du serveur (recherche, suppression après confirmation), et les invitations en cours avec leur lien à copier et une **Révoquer**.
+
+## v0.78.1 : le multi-curseur du mode source sur tous les systèmes (13 nov. 2026)
+
+- Correction : Ctrl+G (ajouter le curseur suivant) répond sur Windows et Linux, pas seulement sur un Mac.
+
+## v0.78.0 : mode source en CodeMirror, listes de la barre latérale dans les réglages (13 nov. 2026)
+
+- Le **mode source** devient un éditeur CodeMirror : multi-curseur (Ctrl+G ajoute le curseur suivant, Ctrl+Shift+G le retire, Ctrl+D sous Safari), et sa propre recherche-remplacement (Ctrl+F), habillée dans le style de l'app.
+- **Réglages > Apparence** choisit d'afficher ou non les listes **Favoris**, **Épinglées** et **Récentes** de la barre latérale.
+- Les listes de la barre latérale deviennent des sous-options d'une ligne **Navigation** dans les réglages.
+
+## v0.77.0 : partager et exporter une note depuis son menu (12 nov. 2026)
+
+- Le menu d'une note (clic droit, ou le menu de sa carte) propose **Partager** et **Exporter**, en plus de ses entrées déjà là.
+- Correction : un gros import s'écrit sur le disque au lieu d'être gardé en mémoire, pour ne plus épuiser la mémoire du serveur.
+
+## v0.76.7 : image illisible signalée sur la page Compte (12 nov. 2026)
+
+- Correction : un avatar que le navigateur ne peut pas lire est signalé au lieu d'échouer en silence.
+- Correction : changer la langue d'un bloc de code le redessine aussitôt.
+- La fenêtre d'un snippet a son mode source, et n'explique plus elle-même ce qu'est un snippet.
+
+## v0.76.6 : une formule gardant son `$` échappé (12 nov. 2026)
+
+- Correction : une formule qui contient un `$` échappé (`\$`) n'est plus détruite au prochain enregistrement de la note.
+
+## v0.76.5 : plus de liste de fichiers sans index (12 nov. 2026)
+
+- Correction : le serveur web ne répond plus la liste des fichiers d'un répertoire qui n'a pas d'`index.html`.
+- Un snippet s'écrit maintenant dans l'éditeur de la note lui-même, dans sa fenêtre.
+
+## v0.76.4 : un fichier envoyé pendant qu'on quitte la note n'est plus perdu (12 nov. 2026)
+
+- Correction : quitter une note pendant l'envoi d'un fichier ne le perd plus en silence.
+
+## v0.76.3 : une pièce jointe cassée ouvre un onglet au lieu de casser la note (12 nov. 2026)
+
+- Correction : cliquer sur le lien d'une pièce jointe cassée ouvre un nouvel onglet avec l'erreur, au lieu de remplacer la note par l'erreur de l'API.
+
+## v0.76.2 : dupliquer une ancienne version garde ses tags (12 nov. 2026)
+
+- Correction : faire une nouvelle note depuis une ancienne version garde les tags de cette version, pas ceux du texte actuel.
+
+## v0.76.1 : importer un dossier garde ses pièces jointes (12 nov. 2026)
+
+- Correction : importer un dossier garde les PDF, les fichiers audio et vidéo qu'il contient, pas seulement les notes et les images.
+
+## v0.76.0 : barre d'outils tactile, le menu [[ propose les notes proches (12 nov. 2026)
+
+- Sur un écran tactile, la barre d'outils de l'éditeur gagne **Annuler** et **Rétablir** (où il n'y a pas de Ctrl+Z), et un bouton pour importer une image ou un fichier, depuis l'appareil photo sur un téléphone.
+- En mode avancé, taper `[[` propose d'abord les notes qui partagent le plus de tags avec la note ouverte.
+- Le mode clair, sombre ou système se choisit par trois onglets avec icône, comme la formule ; sous la largeur d'un téléphone, les onglets et un bouton de réglage ne gardent que leur icône, leur texte restant lisible par un lecteur d'écran.
+- Sur un téléphone, les groupes de la barre d'outils (titres, styles, blocs) se replient chacun dans un seul menu.
+- Un diagramme ou une formule en cours d'écriture est un seul encadré, le code au-dessus et le dessin dessous ; son erreur s'affiche dans ce même encadré gris plutôt qu'à la place de la note.
+- Correction : un bloc de code sans langage n'est coloré que si la détection est sûre, pour ne plus confondre `dd` avec du bash ou une phrase avec du Kotlin.
+- Le bandeau d'un encadré est sur la même ligne que son libellé.
+
+## v0.75.2 : barre d'outils tactile, langage d'un bloc de code (10 nov. 2026)
+
+- La barre d'outils de l'éditeur gagne, sur un écran tactile : **Tout sélectionner** (où il n'y a pas de Ctrl+A), un bouton pour vider la note (une fois confirmé), et un bouton bloc de code à côté de la citation.
+- Un menu au-dessus d'un bloc de code choisit son langage, Mermaid compris, et transforme un bloc LaTeX en formule.
+- Correction : transformer un bloc de code en formule le demande d'abord, code déjà rempli, pour qu'un bloc vide ne disparaisse plus.
+- Correction : un diagramme ou une formule cassée montre son erreur dans un encadré rouge plutôt que comme texte de la note ; en cours d'écriture, l'encadré est gris.
+- Correction : sur un écran étroit, la ligne d'un réglage passe à la ligne au lieu d'écraser son libellé dans une colonne verticale.
+
+## v0.75.1 : copier-coller sur téléphone (10 nov. 2026)
+
+- Correction : un appui long dans une note ouvre le menu natif copier-coller du téléphone, plus le menu du clic droit de l'app.
+- Correction : la barre d'outils de l'éditeur défile toute seule sur un écran étroit, plus toute la note.
+- Correction : plus de bouton mode focus inutile sous la largeur où la barre latérale est déjà un tiroir.
+
+## v0.75.0 : les réglages s'enregistrent sur une base plus ancienne (10 nov. 2026)
+
+- Correction : les réglages s'enregistrent de nouveau sur une base faite par une version plus ancienne de Notes : les colonnes qui manquent sont ajoutées au démarrage du serveur, sans rien à faire.
+
+## v0.74.0 : Stockage et Liens chargés depuis une autre section (9 nov. 2026)
+
+- Correction : en mode avancé, les sections **Stockage** et **Liens** des réglages se chargent bien quand on y arrive depuis une autre section, pas seulement en entrant directement sur elles.
+
+## v0.73.0 : formules sur plusieurs lignes, diagrammes dans les notes incluses (9 nov. 2026)
+
+- Une formule en bloc s'écrit sur plusieurs lignes dans son encadré.
+- Un diagramme Mermaid s'affiche aussi dans une note incluse par `![[Note]]`.
+- Le menu `/` insère une formule ou un diagramme, à côté des titres, listes et encadrés.
+- La section **Stockage** rejoint la section **Données** des réglages, à côté de l'export, l'import et la corbeille.
+
+## v0.72.0 : diagrammes Mermaid et formules LaTeX (9 nov. 2026)
+
+- Un bloc de code `` ```mermaid `` se dessine en diagramme, son code restant visible tant que le curseur y est.
+- Les formules LaTeX, `$en ligne$` et `$$en bloc$$`, se dessinent avec KaTeX (chargé à la demande) ; un clic sur une formule rouvre son code à modifier.
+
+## v0.71.0 : inclure une seule section d'une note (9 nov. 2026)
+
+- `![[Note#Titre]]` inclut seulement cette section de la note, pas la note entière.
+- Les tableaux et les encadrés d'une note incluse se dessinent, au lieu de rester en texte brut.
+- Le tableau comparatif des réglages liste désormais toutes les fonctionnalités de l'app, les fonctionnalités de base comprises, avec un groupe **Données**.
+
+## v0.70.1 : la barre Stockage pour tous, la liste en mode avancé (9 nov. 2026)
+
+- La section **Stockage** montre la barre d'occupation par type de fichier à tous les comptes ; la liste détaillée des fichiers, par pages de 20, reste réservée au mode avancé.
+
+## v0.70.0 : fichiers manquants dans la section Liens (9 nov. 2026)
+
+- La section **Liens** des réglages liste aussi les fichiers qu'une note cite mais que le serveur n'a plus.
+- Un lien ambigu (plusieurs notes du même titre) se voit directement dans la note, pas seulement dans les réglages.
+
+## v0.69.0 : la section Stockage des réglages (9 nov. 2026)
+
+- Nouvelle section **Stockage** dans les réglages : l'espace utilisé sur le serveur et le nombre de fichiers, par type (images, documents, sons, vidéos) en mode avancé.
+
+## v0.68.0 : écrire une inclusion ou un lien proprement (9 nov. 2026)
+
+- Taper `![[` propose les notes à inclure, comme `[[` propose les notes à lier.
+- Une inclusion au milieu d'une phrase s'affiche en lien, sur le fond d'un bloc de code ; le titre de la note incluse ne s'affiche qu'une fois.
+- Correction : un `[[lien]]` tapé à la main ne garde plus de crochets autour de lui une fois résolu.
+
+## v0.67.0 : les pièces jointes suivent l'import et l'export (9 nov. 2026)
+
+- Importer un dossier ou un zip transforme en pièces jointes les fichiers que ses notes citent en lien ou en `![[inclusion]]`.
+- Correction : un document Office exporté garde l'extension de son nom (`.docx`…), pas `.zip`.
+
+## v0.66.0 : joindre un PDF, un zip, un son ou une vidéo (9 nov. 2026)
+
+- Une note peut citer un PDF, un zip, un son ou une vidéo : le fichier est joint, cité comme un lien qui le télécharge.
+
+## v0.65.0 : inclure une note dans une autre (9 nov. 2026)
+
+- `![[Note]]` affiche cette note, en lecture seule, sous le lien qui la désigne.
+
+## v0.64.0 : titre manquant signalé dans les Liens (9 nov. 2026)
+
+- La section **Liens** des réglages liste un `[[Note#Titre]]` dont la note visée n'a pas ce titre.
+
+## v0.63.0 : lier un titre de la note elle-même (9 nov. 2026)
+
+- `[[#Titre]]` relie un titre de la note elle-même ; le clic y fait défiler la note.
+- Dans l'historique, **Comparer**, **Nouvelle note depuis cette version** et **Restaurer** deviennent des icônes avec une bulle d'aide.
+- **Nouvelle note depuis cette version** crée une note à côté, avec le texte et les tags de cette version.
+
+## v0.62.0 : le rétrolien montre sa ligne (9 nov. 2026)
+
+- Un rétrolien montre la ligne de la note qui contient le lien, comme un résultat de recherche.
+
+## v0.61.0 : liens cassés et ambigus dans les réglages (9 nov. 2026)
+
+- Les réglages listent les liens cassés et ambigus de toutes les notes ; un lien en attente affiche lequel des deux il est.
+
+## v0.60.1 : tests du conflit à deux appareils (9 nov. 2026)
+
+- Rien ne change à l'usage : un test de bout en bout à deux appareils vérifie la fusion par lignes, et qu'une note verrouillée ailleurs propose bien de recharger.
+
+## v0.60.0 : exporter un dossier ou une sélection (9 nov. 2026)
+
+- Un dossier, ou une sélection de notes et de dossiers, s'exporte seul en zip, avec ses sous-dossiers et ses images.
+
+## v0.59.0 : une version par séance d'écriture, sans limite (9 nov. 2026)
+
+- L'historique garde une version par séance d'écriture (une pause de 15 minutes la clôt), au moins une par heure, et ne jette plus les versions au-delà de 50.
+- Les blocs de code sont colorés selon leur langage pour tous les comptes, ce n'est plus réservé au mode avancé.
+- La **formule** du compte (Standard ou Avancé) se choisit dans des onglets, plus un simple interrupteur.
+
+## v0.58.0 : fusion après un conflit (9 nov. 2026)
+
+- Après un conflit entre appareils, les deux textes fusionnent ligne à ligne ; les passages changés aux deux endroits sont demandés dans une fenêtre, un par un.
+- Une version de l'historique se compare au texte actuel de la note.
+
+## v0.57.0 : lier un titre d'une autre note (9 nov. 2026)
+
+- `[[Note#Titre]]` relie un titre précis d'une note et ouvre la note à cet endroit. Taper `#` après le nom d'une note dans le menu `[[` propose ses titres ; le lien suit ce titre même s'il est renommé, et l'export l'écrit de nouveau `[[Note#Titre]]`.
+
+## v0.56.0 : le texte d'un conflit reste dans l'historique (9 nov. 2026)
+
+- Après un conflit, **Recharger** garde le texte qu'on avait tapé dans l'historique de la note, plus seulement dans le presse-papier.
+
+## v0.55.7 : l'historique ne relit plus en boucle (9 nov. 2026)
+
+- Correction : le panneau d'historique ne relit les versions que quand une nouvelle peut exister, plus toutes les 30 secondes pendant qu'on écrit.
+
+## v0.55.6 : les images d'une ancienne version restaurée (9 nov. 2026)
+
+- Correction : les images qu'une ancienne version cite sont gardées ; la restaurer après le délai de la corbeille ne donne plus des images cassées.
+
+## v0.55.5 : les derniers mots avant le verrouillage du téléphone (8 nov. 2026)
+
+- Correction : si les derniers mots tapés avant que le téléphone se verrouille n'arrivent pas à partir, ils restent en attente et repartent une fois la connexion ou le serveur revenus.
+- Correction : du code en ligne qui termine une ligne ne continue plus sur la suivante après Entrée, pour qu'un ` ``` ` juste après fasse bien un bloc de code.
+
+## v0.55.4 : restaurer une version garde celle qu'elle remplace (8 nov. 2026)
+
+- Correction : restaurer une version garde dans l'historique le texte qu'elle remplace, même dans les 5 minutes qui suivent la dernière version.
+
+## v0.55.3 : déplacer une note ne bloque plus son édition (8 nov. 2026)
+
+- Correction : déplacer une note depuis un autre appareil ne touche plus à sa version ; un éditeur resté ouvert sur elle continue d'enregistrer.
+
+## v0.55.2 : un import interrompu ne laisse plus de fichiers orphelins (8 nov. 2026)
+
+- Correction : un import ou l'envoi d'une image coupé par le téléphone retire les fichiers déjà envoyés dans le stockage.
+
+## v0.55.1 : les grandes images sur une connexion lente (8 nov. 2026)
+
+- Correction : une grande image s'affiche même sur une connexion lente, sans plus être coupée après 30 secondes.
+
+## v0.55.0 : mode avancé, export qui échoue proprement (8 nov. 2026)
+
+- Le **mode Pro** s'appelle désormais le **mode avancé** : une interface plus dense, pas une formule payante.
+- Correction : un export qui échoue en cours de route s'affiche comme échoué, au lieu d'être gardé comme un zip terminé mais cassé.
+
 ## v0.54.2 : tailles d'images (8 nov. 2026)
 
 Regroupe les versions v0.52.0 à v0.54.2.

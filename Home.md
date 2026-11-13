@@ -2,7 +2,7 @@
 
 Prise de notes en markdown, un peu à la manière d'Obsidian : des notes rangées dans des dossiers, reliées entre elles par leurs `#tags`.
 
-Version actuelle : **v0.54.2**.
+Version actuelle : **v0.79.0**.
 
 ## Les pièces
 

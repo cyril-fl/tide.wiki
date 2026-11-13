@@ -30,7 +30,7 @@ Un tag contient des lettres, chiffres, `_` ou `-`, avec au moins une lettre : `#
 
 ## Les liens
 
-Écris `[[Titre]]` pour relier une note à la note de ce titre (majuscules ou non, hors code). Dans l'app, taper `[[` propose les notes.
+Écris `[[Titre]]` pour relier une note à la note de ce titre (majuscules ou non, hors code). Dans l'app, taper `[[` propose les notes, celles qui partagent le plus de tags avec la note ouverte en premier en mode avancé.
 
 Un lien a deux formes dans le texte :
 
@@ -41,4 +41,11 @@ Un lien a deux formes dans le texte :
 
 - À l'enregistrement, un `[[Titre]]` qui désigne une seule note devient la forme par id. Choisir une note dans le menu `[[` donne directement cette forme.
 - Pour départager deux notes du même titre, écris le chemin : `[[/Projets/Idées]]`.
-- Sous chaque note, l'app liste ses **liens** et ses **rétroliens** (les notes qui la citent). Le graphe relie les notes liées en trait plein.
+- `[[Note#Titre]]` relie un titre précis d'une autre note, et l'ouvre à cet endroit ; `[[#Titre]]` relie un titre de la note elle-même et y fait défiler. Taper `#` après le nom d'une note dans le menu `[[` propose ses titres. Le lien suit ce titre même s'il est renommé, et l'export l'écrit de nouveau sous cette forme.
+- Sous chaque note, l'app liste ses **liens** et ses **rétroliens** (les notes qui la citent, avec la ligne où), et les notes aux mêmes tags. Le graphe relie les notes liées en trait plein.
+- Réglages > Liens liste, pour toutes les notes, les liens en attente, les liens ambigus (plusieurs notes du même titre), un `[[Note#Titre]]` dont la note visée n'a pas ce titre, et les fichiers cités que le serveur n'a plus.
+
+## Inclure une note, joindre un fichier
+
+- `![[Note]]` affiche cette note en lecture seule, sous le lien qui la désigne ; `![[Note#Titre]]` n'affiche que cette section. Tableaux, encadrés et diagrammes Mermaid de la note incluse se dessinent. Taper `![[` propose les notes à inclure ; une inclusion au milieu d'une phrase s'affiche en lien, sur le fond d'un bloc de code.
+- Un PDF, un zip, un son ou une vidéo cité dans une note en devient une **pièce jointe**, en lien qui le télécharge. Importer un dossier ou un zip transforme en pièces jointes les fichiers que ses notes citent ainsi, et l'export les garde.
