@@ -2,6 +2,30 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.89.2 : le graphe complet plus léger (14 nov. 2026)
+
+- Le graphe complet répond en environ 260 ms et 3,2 Mo sur 50 000 notes.
+
+## v0.89.1 : un réglage du compte n'est plus perdu (14 nov. 2026)
+
+- Correction : un réglage du compte modifié n'est plus perdu quand un composant se remonte.
+
+## v0.89.0 : des listes lues par pages (14 nov. 2026)
+
+- La page d'un tag, la recherche et les recherches enregistrées lisent leurs notes par pages et ne dessinent que les lignes visibles.
+
+## v0.88.0 : mot de passe oublié (14 nov. 2026)
+
+- Un admin réinitialise le mot de passe d'un compte depuis Réglages > Utilisateurs : le nouveau mot de passe s'affiche une seule fois et les appareils du compte sont déconnectés.
+
+## v0.87.0 : des dossiers par pages (14 nov. 2026)
+
+- Un dossier liste ses éléments par pages, dans une liste qui ne dessine que les lignes visibles ; l'ouvrir est plus rapide.
+- Réglages > Données > Stockage montre le nombre de notes et leur taille.
+- **Importer** est dans la palette ⌘K.
+- Passer d'une note à une autre garde les notes liées et le graphe du panneau jusqu'à la lecture de la nouvelle.
+- Inscription libre : une même adresse attend de plus en plus longtemps après chaque compte créé (au bout de quatre, le serveur répond 429 avec Retry-After).
+
 ## v0.86.0 : un jeton de session pour un agent hébergé (14 nov. 2026)
 
 - Un agent qui ne peut pas se connecter là où il tourne (un conteneur, un agent hébergé) reçoit sa session par la variable `NOTES_SESSION`, qui passe avant le fichier de session. `notes login --print-token` crée une session à part et n'affiche que son jeton. Ce jeton ouvre le compte entier : il ne va dans aucun fichier de configuration versionné. Voir [Agents](Agents).

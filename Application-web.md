@@ -18,7 +18,7 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 
 ## Palette et raccourcis
 
-- **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, graphe, corbeille) et choix du mode clair ou sombre.
+- **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, importer, graphe, corbeille) et choix du mode clair ou sombre.
 
 ![Palette de commandes](images/app-palette.png)
 - **N** crée une note dans le dossier affiché, **T** une note qui commence par un snippet, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie, ni dans un menu ouvert (menu `/`, clic droit).
@@ -120,7 +120,7 @@ Ils se répartissent en sections :
     ![La fenêtre d'import : le dossier de destination, la zone où déposer les fichiers, le bouton Choisir un dossier et deux notes prêtes à importer](images/app-import.png)
 
     Un texte sans titre prend le nom de son fichier. Une image citée par un chemin relatif devient une image de la note, comme une image d'Obsidian écrite `![[image.png]]`, retrouvée par son nom où qu'elle soit dans le vault. Sa largeur `![[image.png|300]]` devient une taille : petite jusqu'à 300 px, moyenne jusqu'à 600 px, sa taille d'origine au-delà. Les fichiers qu'une note cite en lien ou en `![[inclusion]]` deviennent des pièces jointes.
-  - **Stockage** : l'espace utilisé sur le serveur et le nombre de fichiers, par type (images, documents, sons, vidéos), visible à tous ; la liste détaillée, par pages de 20, est réservée au mode avancé.
+  - **Stockage** : l'espace utilisé sur le serveur et le nombre de fichiers, par type (images, documents, sons, vidéos), avec le nombre de notes et leur taille, visible à tous ; la liste détaillée, par pages de 20, est réservée au mode avancé.
   - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
   - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
 - **Dossiers intelligents** (mode avancé) : la liste des dossiers intelligents, chacun modifiable ou supprimable.
@@ -128,7 +128,7 @@ Ils se répartissent en sections :
 - **Mode avancé** : la [formule](#mode-avancé) du compte, Standard ou Avancé, choisie dans des onglets, et un tableau qui les compare fonctionnalité par fonctionnalité, rangées en Affichage, Édition, Navigation et Données ; le badge « Actuel » marque la formule du compte.
 
 ![Le tableau comparatif des formules Standard et Avancé](images/app-formules.png)
-- **Utilisateurs** (compte admin seulement) : les comptes du serveur (recherche, suppression après confirmation) et les invitations en cours, chacune avec son lien à copier et une date d'expiration ; **Inviter** en crée une nouvelle, valable 7 jours, à usage unique.
+- **Utilisateurs** (compte admin seulement) : les comptes du serveur (recherche, suppression après confirmation) et les invitations en cours, chacune avec son lien à copier et une date d'expiration ; **Inviter** en crée une nouvelle, valable 7 jours, à usage unique. Pour un mot de passe oublié, **Réinitialiser le mot de passe** crée un nouveau mot de passe, affiché une seule fois (à transmettre à la personne), et déconnecte tous ses appareils.
 
 ![Réglages > Utilisateurs : les comptes du serveur et une invitation en cours](images/app-utilisateurs.png)
 
