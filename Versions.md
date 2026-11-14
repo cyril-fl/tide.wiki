@@ -2,6 +2,44 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.86.0 : un jeton de session pour un agent hébergé (14 nov. 2026)
+
+- Un agent qui ne peut pas se connecter là où il tourne (un conteneur, un agent hébergé) reçoit sa session par la variable `NOTES_SESSION`, qui passe avant le fichier de session. `notes login --print-token` crée une session à part et n'affiche que son jeton. Ce jeton ouvre le compte entier : il ne va dans aucun fichier de configuration versionné. Voir [Agents](Agents).
+- Correction : la barre latérale ne charge plus tout le contenu des dossiers pour afficher l'arbre.
+- Correction : choisir la langue d'un bloc de code laisse le curseur dans l'éditeur.
+
+## v0.85.0 : le graphe placé par le serveur (14 nov. 2026)
+
+- Le serveur calcule la disposition du graphe et la garde : tous les appareils voient le même graphe, et un compte de 50 000 notes s'affiche en quelques secondes la première fois, en moins d'une seconde ensuite.
+
+## v0.84.0 : un agent qui touche aussi aux fichiers et à l'historique (14 nov. 2026)
+
+- Un agent lit l'historique des versions d'une note, ses liens, rétroliens et les liens cassés du compte, lit et joint des fichiers, exporte et importe des notes, renomme ou supprime un tag. Les outils sont regroupés par domaine, pour lui coûter moins de contexte.
+
+## v0.83.0 : un graphe qui tient 50 000 notes (14 nov. 2026)
+
+- Les **tags deviennent des points du graphe**, reliés à leurs notes, au lieu de traits entre notes qui les partagent.
+- Le graphe se dessine sur un canvas : seul ce qui est à l'écran est tracé, les titres apparaissent selon le zoom, la note survolée et ses voisines passent devant.
+- Sa disposition est gardée : une nouvelle visite le montre aussitôt, une modification ne replace que ce qui a changé.
+
+## v0.82.2 : ouvrir une note sans charger le graphe (14 nov. 2026)
+
+- Correction : ouvrir une note ne télécharge plus tout le graphe, seulement ses voisines.
+
+## v0.82.0 : dossiers intelligents (13 nov. 2026)
+
+- Les recherches enregistrées deviennent des **dossiers intelligents**, créés depuis le menu de création de la racine et affichés sous les dossiers avec leur propre icône, réordonnés par glisser-déposer.
+
+## v0.81.0 : recherches enregistrées, liens d'invitation, version du serveur (13 nov. 2026)
+
+- Mode avancé : des **recherches enregistrées**, dossiers virtuels de la barre latérale rejoués à chaque ouverture (tags, dates, texte, dossiers inclus ou exclus).
+- Réglages > Utilisateurs remontre le lien de chaque invitation en cours.
+- Réglages > Général montre la version du serveur à un admin.
+
+## v0.80.0 : confier ses notes à un agent (13 nov. 2026)
+
+- Un agent (Claude, Codex…) cherche, lit, écrit, range et met à la corbeille les notes du compte connecté à la CLI, par le serveur MCP `notes mcp`. Voir [Agents](Agents).
+
 ## v0.79.0 : création de compte depuis l'app (13 nov. 2026)
 
 - La page de connexion propose **Créer un compte** : sur invitation d'un admin (lien à usage unique, valable 7 jours) ou librement si le serveur l'autorise. On y choisit son propre nom et son mot de passe.

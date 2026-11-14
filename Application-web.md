@@ -31,7 +31,8 @@ Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à
 - **Épinglées** et **Récentes** (les 5 dernières modifiées, hors notes déjà épinglées). Une note verrouillée y porte aussi son cadenas ; la palette **Rechercher** le montre de la même façon.
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
 - **Favoris** : les dossiers mis en favori, en haut.
-- Réglages > Apparence choisit d'afficher ou non les listes **Favoris**, **Épinglées** et **Récentes**.
+- **Dossiers intelligents** (mode avancé) : sous les dossiers, chacun avec son icône ; ils se réordonnent par glisser-déposer. Un dossier intelligent est une recherche rejouée à chaque ouverture : des tags (n'importe lequel ou tous), des dossiers inclus ou exclus, des dates de création et de modification, un texte. Il se crée depuis **Dossier intelligent** dans le menu de création de la racine, se modifie ou se supprime dans Réglages > Dossiers intelligents.
+- Réglages > Apparence choisit d'afficher ou non les listes **Favoris**, **Épinglées**, **Récentes** et **Dossiers intelligents**.
 - **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag ; un clic droit propose de le renommer ou de le supprimer (après confirmation, car le tag est aussi effacé du texte de ses notes).
 - **Corbeille**, **Réglages**, **Mode clair / sombre** et **Nouveau dossier**, tout en bas. En mode système, pas de bouton clair / sombre : c'est le système qui décide.
 
@@ -87,8 +88,10 @@ La page d'un tag affiche le nombre de notes et la liste (ou la mosaïque) de ces
 
 ## Graphe
 
-- Chaque note est un point. Un trait plein relie deux notes liées par un `[[lien]]`, un pointillé deux notes qui partagent seulement des tags. Plus elles en partagent, plus le trait est épais.
-- Survoler une note met en avant ses liens et affiche les tags qui les créent.
+- Chaque note est un point, et chaque tag aussi, d'autant plus gros qu'il porte de notes. Un trait relie une note à ses tags, un trait plus épais deux notes liées par un `[[lien]]`. Un tag rare tire ses notes plus fort qu'un tag que tout le monde porte.
+- Survoler une note (ou un tag) la fait passer devant avec ses voisines et les traits qui les relient.
+- Les titres apparaissent selon le zoom : tous sur un petit graphe, sinon les plus gros tags d'abord, puis les notes en zoomant.
+- Le serveur calcule la disposition et la garde : tous les appareils voient le même graphe, et une note modifiée ne déplace que ce qui a changé. La première fois, un gros compte attend quelques secondes (« Placement des notes… »).
 - **Glisser** le fond pour se déplacer. Un clic sur une note l'ouvre.
 - **Zoomer** à la molette, en pinçant le trackpad ou avec les boutons + et − en bas à droite : les notes s'écartent, les titres gardent leur taille. **Recentrer** remet la vue de départ.
 - Depuis les notes liées sous la note ou le mini-graphe du panneau de contexte, **Voir le graphe** ouvre le graphe complet en mettant la note en avant. Le chemin en bas du graphe permet de revenir à son dossier.
@@ -107,7 +110,7 @@ Le menu de l'avatar en bas de la barre latérale (ou « Réglages » dans la pal
 
 Ils se répartissent en sections :
 
-- **Général** : le compte connecté, avec un lien vers la page Compte, et la langue (français ou anglais).
+- **Général** : le compte connecté, avec un lien vers la page Compte, la langue (français ou anglais), et pour un admin la version du serveur.
 - **Apparence** : le thème, choisi d'un clic sur sa miniature (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest), et le mode (système, clair, sombre). Voir [Thème](Thème).
 - **Éditeur** : les **snippets**, du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
 - **Données** :
@@ -120,6 +123,7 @@ Ils se répartissent en sections :
   - **Stockage** : l'espace utilisé sur le serveur et le nombre de fichiers, par type (images, documents, sons, vidéos), visible à tous ; la liste détaillée, par pages de 20, est réservée au mode avancé.
   - **Corbeille** : la durée avant l'effacement définitif (7, 30, 90, 365 jours, ou jamais).
   - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
+- **Dossiers intelligents** (mode avancé) : la liste des dossiers intelligents, chacun modifiable ou supprimable.
 - **Liens** : les liens en attente et ambigus, un `[[Note#Titre]]` dont la note visée n'a pas ce titre, et les fichiers cités que le serveur n'a plus, pour toutes les notes du compte.
 - **Mode avancé** : la [formule](#mode-avancé) du compte, Standard ou Avancé, choisie dans des onglets, et un tableau qui les compare fonctionnalité par fonctionnalité, rangées en Affichage, Édition, Navigation et Données ; le badge « Actuel » marque la formule du compte.
 
