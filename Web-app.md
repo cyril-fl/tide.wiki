@@ -13,7 +13,7 @@ The avatar at the bottom of the sidebar (collapsed or not) opens a menu: **Accou
 - the **password**, by giving the current one. The other devices are logged out, this one stays logged in;
 - the **API tokens**, for a script or an agent: you name the token, choose its duration (7, 30, 90 days, 1 year or unlimited), and it is shown only once, with a button to copy it. Each token shows its creation, its last use and its expiry, and is revoked after confirmation. A token acts on notes, folders, tags and files, but does not manage the account (neither tokens, nor password, nor settings).
 
-![The Account page, with an avatar](images/app-compte.png)
+![The Account page: the avatar, the name, the password and the API tokens](images/app-compte.png)
 
 ![The notes at the root, a folder as a favorite](images/app-notes.png)
 
@@ -131,7 +131,7 @@ They are split into sections:
 - **Links**: the pending and ambiguous links, a `[[Note#Heading]]` whose target note does not have that heading, and the cited files the server no longer has, for all the account's notes.
 - The account's **plan**, Standard, Advanced or Ultra, is chosen in General, in tabs, with a table comparing them feature by feature, grouped into Display, Editing, Navigation and Data; the "Current" badge marks the account's plan.
 
-![The comparison table of the Standard and Advanced plans](images/app-formules.png)
+![The comparison table of the Standard, Advanced and Ultra plans](images/app-formules.png)
 - **Users** (admin account only): the server's accounts (search, deletion after confirmation) and the pending invitations, each with its link to copy and an expiry date; **Invite** creates a new one, valid for 7 days, single-use. For a forgotten password, **Reset the password** creates a new password, shown only once (to pass on to the person), and logs out all their devices.
 
 ![Settings > Users: the server's accounts and a pending invitation](images/app-utilisateurs.png)
