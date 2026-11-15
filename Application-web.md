@@ -28,6 +28,8 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 
 Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à l'autre), se replie avec le bouton en bas à droite ou ⌘\\, et devient un tiroir sur petit écran. Repliée, elle reste visible sous forme de barre d'icônes : recherche, notes, graphe, corbeille, réglages, thème, et le bouton pour la déployer.
 
+Ses listes, dans leur ordre par défaut (chaque compte peut le changer, voir **Navigation** plus bas) :
+
 - **Graphe**, sous la recherche : les notes reliées par leurs liens et leurs tags communs.
 - **Épinglées** et **Récentes** (les 5 dernières modifiées, hors notes déjà épinglées). Une note verrouillée y porte aussi son cadenas ; la palette **Rechercher** le montre de la même façon.
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
@@ -114,7 +116,7 @@ Ils se répartissent en sections :
 
 - **Général** : le compte connecté, avec un lien vers la page Compte, la langue (français ou anglais), la formule (voir [Mode avancé](#mode-avancé)), et pour un admin la version du serveur.
 - **Apparence** : le thème, choisi d'un clic sur sa miniature (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest), et le mode (système, clair, sombre). Voir [Thème](Thème).
-- **Éditeur** : les **snippets**, du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
+- **Éditeur** : les **snippets**, du markdown nommé, ajouté, modifié ou supprimé ici. Son contenu peut partir du texte d'une note existante (**Depuis une note…** dans la fenêtre du snippet, sans le titre de la note, qui devient le nom s'il est vide). Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
 - **Données** :
   - **Exporter** télécharge toutes les notes en zip : un répertoire par dossier, un fichier `<titre>.md` par note, les images dans `_files/`. Les liens redeviennent `[[Titre]]`. Un dossier ou une sélection s'exporte seul de la même façon, depuis son clic droit.
   - **Importer** ouvre une fenêtre : **Importer dans** choisit le dossier de destination (la racine par défaut), puis on dépose ou choisit un zip (un export, un vault Obsidian…), des fichiers `.md` et leurs images, ou un dossier entier, déposé dans la zone ou choisi avec **Choisir un dossier** (ses sous-dossiers deviennent des dossiers ; seuls les `.md`, les images et les pièces jointes sont envoyés, pas les zips qu'il contient). Un zip s'importe seul, sans autres fichiers à côté ; ses fichiers cachés (`.obsidian`, le `__MACOSX` d'un zip du Finder) sont ignorés. Deux fichiers de même nom ajoutés un par un sont signalés et bloquent l'import : on en retire un, ou on importe leurs dossiers. C'est tout ou rien : si un dossier existe déjà à cet endroit, rien n'est importé.

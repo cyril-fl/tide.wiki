@@ -20,7 +20,7 @@ Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `s
 - Les listes de la barre latérale (dont les tags) se masquent et se réordonnent dans Réglages > Apparence > Navigation, sur tous les appareils ; masquer les dossiers est Ultra.
 - Page Compte : jetons d'API, pour un script ou un agent, créés avec un nom et une durée, affichés une seule fois, révocables.
 - Les tuiles d'une page de tag montrent les dates de leurs notes, comme un dossier.
-- **Nouvelle note depuis un snippet** peut partir d'une note existante (« Depuis une note… »).
+- Un snippet peut partir du texte d'une note existante (« Depuis une note… » dans sa fenêtre, Réglages > Éditeur).
 
 ## v0.92.0 : liens cassés plus rapides (15 nov. 2026)
 
