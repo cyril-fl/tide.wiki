@@ -11,18 +11,16 @@ Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `s
 ## v0.94.0 : une recherche mieux classée (15 nov. 2026)
 
 - Une recherche liste d'abord les notes dont le titre contient le texte, puis celles dont un titre de section le contient, puis les plus citées (rétroliens de notes non supprimées), les plus récemment modifiées, et enfin par chemin. Aussi rapide qu'avant à 50 000 notes.
+- La formule se choisit dans Réglages > Général, avec le tableau des formules ; la section Mode avancé disparaît.
 
-## v0.93.0 : chercher et remplacer, formule Ultra, jetons d'API (15 nov. 2026)
+## v0.93.0 : chercher et remplacer, jetons d'API (15 nov. 2026)
 
 - **⌘F** dans une note cherche et remplace (occurrences surlignées, compteur, remplacer une ou toutes).
 - Depuis la palette ⌘K, **Remplacer dans toutes les notes** (formule **Ultra**), après confirmation du nombre exact de notes et d'occurrences ; les notes verrouillées restent telles quelles, chaque note changée garde une version de son texte d'avant.
-- Nouvelle formule **Ultra** (en plus de Standard et Avancé), choisie dans Réglages > Général, qui reprend aussi le réglage du mode avancé. Le serveur refuse les fonctions d'une formule que le compte n'a pas.
-- Les listes de la barre latérale (dont les tags) se masquent et se réordonnent dans Réglages > Apparence > Navigation, sur tous les appareils ; masquer les dossiers est Ultra.
+- Le serveur refuse les fonctions d'une formule que le compte n'a pas (historique, liens cassés, fichiers, dossiers intelligents, remplacement dans toutes les notes).
 - Page Compte : jetons d'API, pour un script ou un agent, créés avec un nom et une durée, affichés une seule fois, révocables.
-- Les tuiles d'une page de tag montrent les dates de leurs notes, comme un dossier.
-- Un snippet peut partir du texte d'une note existante (« Depuis une note… » dans sa fenêtre, Réglages > Éditeur).
 
-## v0.92.0 : liens cassés plus rapides (15 nov. 2026)
+## v0.92.0 : liens cassés plus rapides (14 nov. 2026)
 
 - Les liens cassés vérifient les titres de `[[Note#Titre]]` à partir de l'index des notes, sans les ouvrir.
 
@@ -30,11 +28,15 @@ Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `s
 
 - La CLI `notes` et le MCP passent par l'API du serveur, sans accès direct à la base ; les commandes d'administration sont dans le binaire serveur `notes-server`. Détails dans le README.
 
-## v0.90.0 : des listes plus rapides sur de gros comptes (14 nov. 2026)
+## v0.90.0 : des listes plus rapides, formule Ultra, barre latérale à la carte (14 nov. 2026)
 
 - Une recherche, une recherche enregistrée et une page de tag n'ouvrent que les notes de la page affichée ; les notes récentes répondent en 34 ms au lieu de 3,4 s ; les réponses de 2 Ko ou plus sont compressées.
 - Nouveau réglage (Apparence) : le nombre de notes aux mêmes tags montrées autour d'une note, 20, 50 (par défaut), 100 ou toutes, les autres étant comptées avec des liens vers leurs tags.
 - Le premier affichage du graphe d'un gros compte (plus de 6 000 notes) part d'un échantillon de 3 000 notes.
+- Nouvelle formule **Ultra**, au-dessus de Standard et Avancé (Réglages > Mode avancé).
+- Réglages > Apparence > **Navigation** : les listes de la barre latérale (favoris, épinglées, récentes, dossiers, dossiers intelligents, tags) s'affichent ou se masquent, et en formule Avancé se réordonnent par glisser-déposer ; masquer les dossiers est Ultra. Le choix suit le compte sur tous les appareils.
+- Les tuiles d'une page de tag montrent les dates de leurs notes, comme un dossier.
+- Un snippet peut partir du texte d'une note existante (« Depuis une note… » dans sa fenêtre, Réglages > Éditeur).
 
 ## v0.89.3 : recherche, liens et import rapides à 50 000 notes (14 nov. 2026)
 
