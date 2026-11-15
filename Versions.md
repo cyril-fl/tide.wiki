@@ -1,802 +1,802 @@
 # Versions
 
-Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
+The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
 
-## v0.95.0 : fusionner une copie dans sa note (15 nov. 2026)
+## v0.95.0: merge a copy into its note (15 Nov 2026)
 
-- L'historique liste le texte actuel comme sa version la plus récente : toute note, même jamais modifiée ou tout juste importée, peut donc être copiée en une nouvelle note.
-- Une copie faite depuis l'historique se souvient de sa note d'origine : **Fusionner dans la note d'origine** y rapporte ses changements ligne à ligne ; les lignes changées des deux côtés ouvrent la fenêtre **Conflits** (**Garder la copie**, **Garder l'origine**, **Les deux**), qu'on peut annuler sans rien enregistrer. L'ancien texte de l'original reste dans son historique.
-- Le serveur dit seul quelle formule donne quelle fonctionnalité.
+- The history lists the current text as its most recent version: any note, even one never edited or just imported, can therefore be copied into a new note.
+- A copy made from the history remembers its original note: **Merge into the original note** brings its changes back into it line by line; lines changed on both sides open the **Conflicts** dialog (**Keep the copy**, **Keep the original**, **Both**), which can be cancelled with nothing saved. The original's old text stays in its history.
+- The server alone says which plan gives which feature.
 
-## v0.94.0 : une recherche mieux classée (15 nov. 2026)
+## v0.94.0: a better-ranked search (15 Nov 2026)
 
-- Une recherche liste d'abord les notes dont le titre contient le texte, puis celles dont un titre de section le contient, puis les plus citées (rétroliens de notes non supprimées), les plus récemment modifiées, et enfin par chemin. Aussi rapide qu'avant à 50 000 notes.
-- La formule se choisit dans Réglages > Général, avec le tableau des formules ; la section Mode avancé disparaît.
+- A search lists first the notes whose title contains the text, then those with a section heading that contains it, then the most cited (backlinks from notes that are not deleted), the most recently modified, and finally by path. As fast as before at 50,000 notes.
+- The plan is chosen in Settings > General, with the table of plans; the Advanced mode section disappears.
 
-## v0.93.0 : chercher et remplacer, jetons d'API (15 nov. 2026)
+## v0.93.0: find and replace, API tokens (15 Nov 2026)
 
-- **⌘F** dans une note cherche et remplace (occurrences surlignées, compteur, remplacer une ou toutes).
-- Depuis la palette ⌘K, **Remplacer dans toutes les notes** (formule **Ultra**), après confirmation du nombre exact de notes et d'occurrences ; les notes verrouillées restent telles quelles, chaque note changée garde une version de son texte d'avant.
-- Le serveur refuse les fonctions d'une formule que le compte n'a pas (historique, liens cassés, fichiers, dossiers intelligents, remplacement dans toutes les notes).
-- Page Compte : jetons d'API, pour un script ou un agent, créés avec un nom et une durée, affichés une seule fois, révocables.
+- **⌘F** in a note finds and replaces (occurrences highlighted, counter, replace one or all).
+- From the ⌘K palette, **Replace in every note** (**Ultra** plan), after confirming the exact number of notes and occurrences; locked notes are left as they are, and each changed note keeps a version of its previous text.
+- The server refuses the features of a plan that the account does not have (history, broken links, files, smart folders, replace in every note).
+- Account page: API tokens, for a script or an agent, created with a name and a duration, shown only once, revocable.
 
-## v0.92.0 : liens cassés plus rapides (14 nov. 2026)
+## v0.92.0: faster broken links (14 Nov 2026)
 
-- Les liens cassés vérifient les titres de `[[Note#Titre]]` à partir de l'index des notes, sans les ouvrir.
+- Broken links check the headings of `[[Note#Titre]]` from the notes index, without opening the notes.
 
-## v0.91.0 : la CLI devient un client de l'API (14 nov. 2026)
+## v0.91.0: the CLI becomes a client of the API (14 Nov 2026)
 
-- La CLI `notes` et le MCP passent par l'API du serveur, sans accès direct à la base ; les commandes d'administration sont dans le binaire serveur `notes-server`. Détails dans le README.
+- The `notes` CLI and the MCP go through the server's API, with no direct access to the database; the administration commands are in the `notes-server` server binary. Details in the README.
 
-## v0.90.0 : des listes plus rapides, formule Ultra, barre latérale à la carte (14 nov. 2026)
+## v0.90.0: faster lists, Ultra plan, sidebar à la carte (14 Nov 2026)
 
-- Une recherche, une recherche enregistrée et une page de tag n'ouvrent que les notes de la page affichée ; les notes récentes répondent en 34 ms au lieu de 3,4 s ; les réponses de 2 Ko ou plus sont compressées.
-- Nouveau réglage (Apparence) : le nombre de notes aux mêmes tags montrées autour d'une note, 20, 50 (par défaut), 100 ou toutes, les autres étant comptées avec des liens vers leurs tags.
-- Le premier affichage du graphe d'un gros compte (plus de 6 000 notes) part d'un échantillon de 3 000 notes.
-- Nouvelle formule **Ultra**, au-dessus de Standard et Avancé (Réglages > Mode avancé).
-- Réglages > Apparence > **Navigation** : les listes de la barre latérale (favoris, épinglées, récentes, dossiers, dossiers intelligents, tags) s'affichent ou se masquent, et en formule Avancé se réordonnent par glisser-déposer ; masquer les dossiers est Ultra. Le choix suit le compte sur tous les appareils.
-- Les tuiles d'une page de tag montrent les dates de leurs notes, comme un dossier.
-- Un snippet peut partir du texte d'une note existante (« Depuis une note… » dans sa fenêtre, Réglages > Éditeur).
+- A search, a saved search and a tag page open only the notes of the page shown; recent notes answer in 34 ms instead of 3.4 s; responses of 2 KB or more are compressed.
+- New setting (Appearance): the number of notes with the same tags shown around a note, 20, 50 (default), 100 or all, the others being counted with links to their tags.
+- The first display of the graph of a large account (more than 6,000 notes) starts from a sample of 3,000 notes.
+- New **Ultra** plan, above Standard and Advanced (Settings > Advanced mode).
+- Settings > Appearance > **Navigation**: the sidebar lists (favorites, pinned, recent, folders, smart folders, tags) are shown or hidden, and in the Advanced plan reordered by drag and drop; hiding folders is Ultra. The choice follows the account on every device.
+- The tiles of a tag page show the dates of their notes, like a folder.
+- A snippet can start from the text of an existing note ("From a note…" in its dialog, Settings > Editor).
 
-## v0.89.3 : recherche, liens et import rapides à 50 000 notes (14 nov. 2026)
+## v0.89.3: fast search, links and import at 50,000 notes (14 Nov 2026)
 
-- Une recherche répond en 10 ms au lieu de 0,6 à 1,7 s, créer une note en 20 ms, importer 1 000 notes en 33 s au lieu d'environ 15 min, les liens cassés en 0,6 s au lieu de 7 s. Chaque note garde un index de ses morceaux de texte et des titres que ses `[[liens]]` attendent ; une base mise à jour s'indexe une fois au démarrage du serveur.
-- Le menu `[[` interroge le serveur à mesure qu'on tape, sans télécharger la liste de toutes les notes.
+- A search answers in 10 ms instead of 0.6 to 1.7 s, creating a note takes 20 ms, importing 1,000 notes takes 33 s instead of about 15 min, broken links take 0.6 s instead of 7 s. Each note keeps an index of its text chunks and of the headings its `[[links]]` expect; an upgraded database is indexed once at server startup.
+- The `[[` menu queries the server as you type, without downloading the list of all the notes.
 
-## v0.89.2 : le graphe complet plus léger (14 nov. 2026)
+## v0.89.2: a lighter full graph (14 Nov 2026)
 
-- Le graphe complet répond en environ 260 ms et 3,2 Mo sur 50 000 notes.
+- The full graph answers in about 260 ms and 3.2 MB on 50,000 notes.
 
-## v0.89.1 : un réglage du compte n'est plus perdu (14 nov. 2026)
+## v0.89.1: an account setting is no longer lost (14 Nov 2026)
 
-- Correction : un réglage du compte modifié n'est plus perdu quand un composant se remonte.
+- Fix: a modified account setting is no longer lost when a component is remounted.
 
-## v0.89.0 : des listes lues par pages (14 nov. 2026)
+## v0.89.0: lists read by pages (14 Nov 2026)
 
-- La page d'un tag, la recherche et les recherches enregistrées lisent leurs notes par pages et ne dessinent que les lignes visibles.
+- A tag page, the search and the saved searches read their notes by pages and draw only the visible rows.
 
-## v0.88.0 : mot de passe oublié (14 nov. 2026)
+## v0.88.0: forgotten password (14 Nov 2026)
 
-- Un admin réinitialise le mot de passe d'un compte depuis Réglages > Utilisateurs : le nouveau mot de passe s'affiche une seule fois et les appareils du compte sont déconnectés.
+- An admin resets an account's password from Settings > Users: the new password is shown only once and the account's devices are logged out.
 
-## v0.87.0 : des dossiers par pages (14 nov. 2026)
+## v0.87.0: folders by pages (14 Nov 2026)
 
-- Un dossier liste ses éléments par pages, dans une liste qui ne dessine que les lignes visibles ; l'ouvrir est plus rapide.
-- Réglages > Données > Stockage montre le nombre de notes et leur taille.
-- **Importer** est dans la palette ⌘K.
-- Passer d'une note à une autre garde les notes liées et le graphe du panneau jusqu'à la lecture de la nouvelle.
-- Inscription libre : une même adresse attend de plus en plus longtemps après chaque compte créé (au bout de quatre, le serveur répond 429 avec Retry-After).
+- A folder lists its items by pages, in a list that draws only the visible rows; opening it is faster.
+- Settings > Data > Storage shows the number of notes and their size.
+- **Import** is in the ⌘K palette.
+- Going from one note to another keeps the panel's linked notes and graph until the new ones are read.
+- Open sign-up: the same address waits longer and longer after each account created (after four, the server answers 429 with Retry-After).
 
-## v0.86.0 : un jeton de session pour un agent hébergé (14 nov. 2026)
+## v0.86.0: a session token for a hosted agent (14 Nov 2026)
 
-- Un agent qui ne peut pas se connecter là où il tourne (un conteneur, un agent hébergé) reçoit sa session par la variable `NOTES_SESSION`, qui passe avant le fichier de session. `notes login --print-token` crée une session à part et n'affiche que son jeton. Ce jeton ouvre le compte entier : il ne va dans aucun fichier de configuration versionné. Voir [Agents](Agents).
-- Correction : la barre latérale ne charge plus tout le contenu des dossiers pour afficher l'arbre.
-- Correction : choisir la langue d'un bloc de code laisse le curseur dans l'éditeur.
+- An agent that cannot log in where it runs (a container, a hosted agent) receives its session through the `NOTES_SESSION` variable, which takes precedence over the session file. `notes login --print-token` creates a separate session and prints only its token. This token opens the whole account: it goes in no versioned configuration file. See [Agents](Agents).
+- Fix: the sidebar no longer loads all the content of the folders to display the tree.
+- Fix: choosing the language of a code block leaves the cursor in the editor.
 
-## v0.85.0 : le graphe placé par le serveur (14 nov. 2026)
+## v0.85.0: the graph laid out by the server (14 Nov 2026)
 
-- Le serveur calcule la disposition du graphe et la garde : tous les appareils voient le même graphe, et un compte de 50 000 notes s'affiche en quelques secondes la première fois, en moins d'une seconde ensuite.
+- The server computes the graph layout and keeps it: every device sees the same graph, and a 50,000-note account displays in a few seconds the first time, in under a second afterwards.
 
-## v0.84.0 : un agent qui touche aussi aux fichiers et à l'historique (14 nov. 2026)
+## v0.84.0: an agent that also touches files and history (14 Nov 2026)
 
-- Un agent lit l'historique des versions d'une note, ses liens, rétroliens et les liens cassés du compte, lit et joint des fichiers, exporte et importe des notes, renomme ou supprime un tag. Les outils sont regroupés par domaine, pour lui coûter moins de contexte.
+- An agent reads the version history of a note, its links, backlinks and the account's broken links, reads and attaches files, exports and imports notes, renames or deletes a tag. The tools are grouped by domain, to cost it less context.
 
-## v0.83.0 : un graphe qui tient 50 000 notes (14 nov. 2026)
+## v0.83.0: a graph that holds 50,000 notes (14 Nov 2026)
 
-- Les **tags deviennent des points du graphe**, reliés à leurs notes, au lieu de traits entre notes qui les partagent.
-- Le graphe se dessine sur un canvas : seul ce qui est à l'écran est tracé, les titres apparaissent selon le zoom, la note survolée et ses voisines passent devant.
-- Sa disposition est gardée : une nouvelle visite le montre aussitôt, une modification ne replace que ce qui a changé.
+- **Tags become points of the graph**, linked to their notes, instead of lines between notes that share them.
+- The graph is drawn on a canvas: only what is on screen is drawn, titles appear according to the zoom, the hovered note and its neighbors come to the front.
+- Its layout is kept: a new visit shows it at once, a change only repositions what changed.
 
-## v0.82.2 : ouvrir une note sans charger le graphe (14 nov. 2026)
+## v0.82.2: open a note without loading the graph (14 Nov 2026)
 
-- Correction : ouvrir une note ne télécharge plus tout le graphe, seulement ses voisines.
+- Fix: opening a note no longer downloads the whole graph, only its neighbors.
 
-## v0.82.0 : dossiers intelligents (13 nov. 2026)
+## v0.82.0: smart folders (13 Nov 2026)
 
-- Les recherches enregistrées deviennent des **dossiers intelligents**, créés depuis le menu de création de la racine et affichés sous les dossiers avec leur propre icône, réordonnés par glisser-déposer.
+- Saved searches become **smart folders**, created from the creation menu of the root and shown under the folders with their own icon, reordered by drag and drop.
 
-## v0.81.0 : recherches enregistrées, liens d'invitation, version du serveur (13 nov. 2026)
+## v0.81.0: saved searches, invitation links, server version (13 Nov 2026)
 
-- Mode avancé : des **recherches enregistrées**, dossiers virtuels de la barre latérale rejoués à chaque ouverture (tags, dates, texte, dossiers inclus ou exclus).
-- Réglages > Utilisateurs remontre le lien de chaque invitation en cours.
-- Réglages > Général montre la version du serveur à un admin.
+- Advanced mode: **saved searches**, virtual folders of the sidebar replayed at every opening (tags, dates, text, included or excluded folders).
+- Settings > Users shows again the link of each pending invitation.
+- Settings > General shows the server version to an admin.
 
-## v0.80.0 : confier ses notes à un agent (13 nov. 2026)
+## v0.80.0: entrust your notes to an agent (13 Nov 2026)
 
-- Un agent (Claude, Codex…) cherche, lit, écrit, range et met à la corbeille les notes du compte connecté à la CLI, par le serveur MCP `notes mcp`. Voir [Agents](Agents).
+- An agent (Claude, Codex…) searches, reads, writes, files and trashes the notes of the account logged in to the CLI, through the `notes mcp` MCP server. See [Agents](Agents).
 
-## v0.79.0 : création de compte depuis l'app (13 nov. 2026)
+## v0.79.0: account creation from the app (13 Nov 2026)
 
-- La page de connexion propose **Créer un compte** : sur invitation d'un admin (lien à usage unique, valable 7 jours) ou librement si le serveur l'autorise. On y choisit son propre nom et son mot de passe.
-- **Réglages > Utilisateurs** (compte admin seulement) : la liste des comptes du serveur (recherche, suppression après confirmation), et les invitations en cours avec leur lien à copier et une **Révoquer**.
+- The login page offers **Create an account**: on an admin's invitation (single-use link, valid for 7 days) or freely if the server allows it. You choose your own name and password there.
+- **Settings > Users** (admin account only): the list of the server's accounts (search, deletion after confirmation), and the pending invitations with their link to copy and a **Revoke**.
 
-## v0.78.1 : le multi-curseur du mode source sur tous les systèmes (13 nov. 2026)
+## v0.78.1: the source mode's multi-cursor on every system (13 Nov 2026)
 
-- Correction : Ctrl+G (ajouter le curseur suivant) répond sur Windows et Linux, pas seulement sur un Mac.
+- Fix: Ctrl+G (add the next cursor) works on Windows and Linux, not only on a Mac.
 
-## v0.78.0 : mode source en CodeMirror, listes de la barre latérale dans les réglages (13 nov. 2026)
+## v0.78.0: source mode in CodeMirror, sidebar lists in the settings (13 Nov 2026)
 
-- Le **mode source** devient un éditeur CodeMirror : multi-curseur (Ctrl+G ajoute le curseur suivant, Ctrl+Shift+G le retire, Ctrl+D sous Safari), et sa propre recherche-remplacement (Ctrl+F), habillée dans le style de l'app.
-- **Réglages > Apparence** choisit d'afficher ou non les listes **Favoris**, **Épinglées** et **Récentes** de la barre latérale.
-- Les listes de la barre latérale deviennent des sous-options d'une ligne **Navigation** dans les réglages.
+- The **source mode** becomes a CodeMirror editor: multi-cursor (Ctrl+G adds the next cursor, Ctrl+Shift+G removes it, Ctrl+D under Safari), and its own find and replace (Ctrl+F), styled like the app.
+- **Settings > Appearance** chooses whether or not to show the **Favorites**, **Pinned** and **Recent** lists of the sidebar.
+- The sidebar lists become sub-options of a **Navigation** row in the settings.
 
-## v0.77.0 : partager et exporter une note depuis son menu (12 nov. 2026)
+## v0.77.0: share and export a note from its menu (12 Nov 2026)
 
-- Le menu d'une note (clic droit, ou le menu de sa carte) propose **Partager** et **Exporter**, en plus de ses entrées déjà là.
-- Correction : un gros import s'écrit sur le disque au lieu d'être gardé en mémoire, pour ne plus épuiser la mémoire du serveur.
+- A note's menu (right click, or its card's menu) offers **Share** and **Export**, in addition to its existing entries.
+- Fix: a large import is written to disk instead of being kept in memory, so as to stop exhausting the server's memory.
 
-## v0.76.7 : image illisible signalée sur la page Compte (12 nov. 2026)
+## v0.76.7: unreadable image reported on the Account page (12 Nov 2026)
 
-- Correction : un avatar que le navigateur ne peut pas lire est signalé au lieu d'échouer en silence.
-- Correction : changer la langue d'un bloc de code le redessine aussitôt.
-- La fenêtre d'un snippet a son mode source, et n'explique plus elle-même ce qu'est un snippet.
+- Fix: an avatar that the browser cannot read is reported instead of failing silently.
+- Fix: changing the language of a code block redraws it at once.
+- A snippet's dialog has its source mode, and no longer explains by itself what a snippet is.
 
-## v0.76.6 : une formule gardant son `$` échappé (12 nov. 2026)
+## v0.76.6: a formula keeping its escaped `$` (12 Nov 2026)
 
-- Correction : une formule qui contient un `$` échappé (`\$`) n'est plus détruite au prochain enregistrement de la note.
+- Fix: a formula that contains an escaped `$` (`\$`) is no longer destroyed at the note's next save.
 
-## v0.76.5 : plus de liste de fichiers sans index (12 nov. 2026)
+## v0.76.5: no more file listing without an index (12 Nov 2026)
 
-- Correction : le serveur web ne répond plus la liste des fichiers d'un répertoire qui n'a pas d'`index.html`.
-- Un snippet s'écrit maintenant dans l'éditeur de la note lui-même, dans sa fenêtre.
+- Fix: the web server no longer answers with the list of files of a directory that has no `index.html`.
+- A snippet is now written in the note's own editor, in its dialog.
 
-## v0.76.4 : un fichier envoyé pendant qu'on quitte la note n'est plus perdu (12 nov. 2026)
+## v0.76.4: a file sent while leaving the note is no longer lost (12 Nov 2026)
 
-- Correction : quitter une note pendant l'envoi d'un fichier ne le perd plus en silence.
+- Fix: leaving a note while a file is being sent no longer loses it silently.
 
-## v0.76.3 : une pièce jointe cassée ouvre un onglet au lieu de casser la note (12 nov. 2026)
+## v0.76.3: a broken attachment opens a tab instead of breaking the note (12 Nov 2026)
 
-- Correction : cliquer sur le lien d'une pièce jointe cassée ouvre un nouvel onglet avec l'erreur, au lieu de remplacer la note par l'erreur de l'API.
+- Fix: clicking the link of a broken attachment opens a new tab with the error, instead of replacing the note with the API's error.
 
-## v0.76.2 : dupliquer une ancienne version garde ses tags (12 nov. 2026)
+## v0.76.2: duplicating an old version keeps its tags (12 Nov 2026)
 
-- Correction : faire une nouvelle note depuis une ancienne version garde les tags de cette version, pas ceux du texte actuel.
+- Fix: making a new note from an old version keeps the tags of that version, not those of the current text.
 
-## v0.76.1 : importer un dossier garde ses pièces jointes (12 nov. 2026)
+## v0.76.1: importing a folder keeps its attachments (12 Nov 2026)
 
-- Correction : importer un dossier garde les PDF, les fichiers audio et vidéo qu'il contient, pas seulement les notes et les images.
+- Fix: importing a folder keeps the PDFs, audio and video files it contains, not only the notes and the images.
 
-## v0.76.0 : barre d'outils tactile, le menu [[ propose les notes proches (12 nov. 2026)
+## v0.76.0: touch toolbar, the [[ menu suggests nearby notes (12 Nov 2026)
 
-- Sur un écran tactile, la barre d'outils de l'éditeur gagne **Annuler** et **Rétablir** (où il n'y a pas de Ctrl+Z), et un bouton pour importer une image ou un fichier, depuis l'appareil photo sur un téléphone.
-- En mode avancé, taper `[[` propose d'abord les notes qui partagent le plus de tags avec la note ouverte.
-- Le mode clair, sombre ou système se choisit par trois onglets avec icône, comme la formule ; sous la largeur d'un téléphone, les onglets et un bouton de réglage ne gardent que leur icône, leur texte restant lisible par un lecteur d'écran.
-- Sur un téléphone, les groupes de la barre d'outils (titres, styles, blocs) se replient chacun dans un seul menu.
-- Un diagramme ou une formule en cours d'écriture est un seul encadré, le code au-dessus et le dessin dessous ; son erreur s'affiche dans ce même encadré gris plutôt qu'à la place de la note.
-- Correction : un bloc de code sans langage n'est coloré que si la détection est sûre, pour ne plus confondre `dd` avec du bash ou une phrase avec du Kotlin.
-- Le bandeau d'un encadré est sur la même ligne que son libellé.
+- On a touch screen, the editor toolbar gains **Undo** and **Redo** (where there is no Ctrl+Z), and a button to import an image or a file, from the camera on a phone.
+- In advanced mode, typing `[[` first suggests the notes that share the most tags with the open note.
+- Light, dark or system mode is chosen with three tabs with an icon, like the plan; below a phone's width, the tabs and a settings button keep only their icon, their text remaining readable by a screen reader.
+- On a phone, the toolbar groups (headings, styles, blocks) each collapse into a single menu.
+- A diagram or a formula being written is a single box, the code above and the drawing below; its error is shown in that same gray box rather than in place of the note.
+- Fix: a code block with no language is colored only if the detection is sure, so as to stop mistaking `dd` for bash or a sentence for Kotlin.
+- A callout's banner is on the same line as its label.
 
-## v0.75.2 : barre d'outils tactile, langage d'un bloc de code (10 nov. 2026)
+## v0.75.2: touch toolbar, code block language (10 Nov 2026)
 
-- La barre d'outils de l'éditeur gagne, sur un écran tactile : **Tout sélectionner** (où il n'y a pas de Ctrl+A), un bouton pour vider la note (une fois confirmé), et un bouton bloc de code à côté de la citation.
-- Un menu au-dessus d'un bloc de code choisit son langage, Mermaid compris, et transforme un bloc LaTeX en formule.
-- Correction : transformer un bloc de code en formule le demande d'abord, code déjà rempli, pour qu'un bloc vide ne disparaisse plus.
-- Correction : un diagramme ou une formule cassée montre son erreur dans un encadré rouge plutôt que comme texte de la note ; en cours d'écriture, l'encadré est gris.
-- Correction : sur un écran étroit, la ligne d'un réglage passe à la ligne au lieu d'écraser son libellé dans une colonne verticale.
+- The editor toolbar gains, on a touch screen: **Select all** (where there is no Ctrl+A), a button to clear the note (once confirmed), and a code block button next to the quote.
+- A menu above a code block chooses its language, Mermaid included, and turns a LaTeX block into a formula.
+- Fix: turning a code block into a formula asks first, code already filled in, so that an empty block no longer disappears.
+- Fix: a broken diagram or formula shows its error in a red box rather than as text of the note; while being written, the box is gray.
+- Fix: on a narrow screen, a setting's row wraps instead of crushing its label into a vertical column.
 
-## v0.75.1 : copier-coller sur téléphone (10 nov. 2026)
+## v0.75.1: copy and paste on a phone (10 Nov 2026)
 
-- Correction : un appui long dans une note ouvre le menu natif copier-coller du téléphone, plus le menu du clic droit de l'app.
-- Correction : la barre d'outils de l'éditeur défile toute seule sur un écran étroit, plus toute la note.
-- Correction : plus de bouton mode focus inutile sous la largeur où la barre latérale est déjà un tiroir.
+- Fix: a long press in a note opens the phone's native copy-paste menu, no longer the app's right-click menu.
+- Fix: the editor toolbar scrolls by itself on a narrow screen, no longer the whole note.
+- Fix: no more useless focus mode button below the width where the sidebar is already a drawer.
 
-## v0.75.0 : les réglages s'enregistrent sur une base plus ancienne (10 nov. 2026)
+## v0.75.0: settings save on an older database (10 Nov 2026)
 
-- Correction : les réglages s'enregistrent de nouveau sur une base faite par une version plus ancienne de Notes : les colonnes qui manquent sont ajoutées au démarrage du serveur, sans rien à faire.
+- Fix: settings save again on a database made by an older version of Notes: the missing columns are added at server startup, with nothing to do.
 
-## v0.74.0 : Stockage et Liens chargés depuis une autre section (9 nov. 2026)
+## v0.74.0: Storage and Links loaded from another section (9 Nov 2026)
 
-- Correction : en mode avancé, les sections **Stockage** et **Liens** des réglages se chargent bien quand on y arrive depuis une autre section, pas seulement en entrant directement sur elles.
+- Fix: in advanced mode, the **Storage** and **Links** sections of the settings load properly when you arrive from another section, not only when entering them directly.
 
-## v0.73.0 : formules sur plusieurs lignes, diagrammes dans les notes incluses (9 nov. 2026)
+## v0.73.0: multi-line formulas, diagrams in included notes (9 Nov 2026)
 
-- Une formule en bloc s'écrit sur plusieurs lignes dans son encadré.
-- Un diagramme Mermaid s'affiche aussi dans une note incluse par `![[Note]]`.
-- Le menu `/` insère une formule ou un diagramme, à côté des titres, listes et encadrés.
-- La section **Stockage** rejoint la section **Données** des réglages, à côté de l'export, l'import et la corbeille.
+- A block formula is written on several lines in its box.
+- A Mermaid diagram is also displayed in a note included by `![[Note]]`.
+- The `/` menu inserts a formula or a diagram, next to headings, lists and callouts.
+- The **Storage** section joins the **Data** section of the settings, next to export, import and the trash.
 
-## v0.72.0 : diagrammes Mermaid et formules LaTeX (9 nov. 2026)
+## v0.72.0: Mermaid diagrams and LaTeX formulas (9 Nov 2026)
 
-- Un bloc de code `` ```mermaid `` se dessine en diagramme, son code restant visible tant que le curseur y est.
-- Les formules LaTeX, `$en ligne$` et `$$en bloc$$`, se dessinent avec KaTeX (chargé à la demande) ; un clic sur une formule rouvre son code à modifier.
+- A `` ```mermaid `` code block is drawn as a diagram, its code staying visible while the cursor is in it.
+- LaTeX formulas, `$inline$` and `$$block$$`, are drawn with KaTeX (loaded on demand); a click on a formula reopens its code to edit.
 
-## v0.71.0 : inclure une seule section d'une note (9 nov. 2026)
+## v0.71.0: include only one section of a note (9 Nov 2026)
 
-- `![[Note#Titre]]` inclut seulement cette section de la note, pas la note entière.
-- Les tableaux et les encadrés d'une note incluse se dessinent, au lieu de rester en texte brut.
-- Le tableau comparatif des réglages liste désormais toutes les fonctionnalités de l'app, les fonctionnalités de base comprises, avec un groupe **Données**.
+- `![[Note#Titre]]` includes only that section of the note, not the whole note.
+- The tables and callouts of an included note are drawn, instead of staying as plain text.
+- The settings comparison table now lists all the app's features, basic features included, with a **Data** group.
 
-## v0.70.1 : la barre Stockage pour tous, la liste en mode avancé (9 nov. 2026)
+## v0.70.1: the Storage bar for everyone, the list in advanced mode (9 Nov 2026)
 
-- La section **Stockage** montre la barre d'occupation par type de fichier à tous les comptes ; la liste détaillée des fichiers, par pages de 20, reste réservée au mode avancé.
+- The **Storage** section shows the usage bar by file type to every account; the detailed list of files, by pages of 20, remains reserved for advanced mode.
 
-## v0.70.0 : fichiers manquants dans la section Liens (9 nov. 2026)
+## v0.70.0: missing files in the Links section (9 Nov 2026)
 
-- La section **Liens** des réglages liste aussi les fichiers qu'une note cite mais que le serveur n'a plus.
-- Un lien ambigu (plusieurs notes du même titre) se voit directement dans la note, pas seulement dans les réglages.
+- The settings' **Links** section also lists the files that a note cites but that the server no longer has.
+- An ambiguous link (several notes with the same title) is seen directly in the note, not only in the settings.
 
-## v0.69.0 : la section Stockage des réglages (9 nov. 2026)
+## v0.69.0: the settings' Storage section (9 Nov 2026)
 
-- Nouvelle section **Stockage** dans les réglages : l'espace utilisé sur le serveur et le nombre de fichiers, par type (images, documents, sons, vidéos) en mode avancé.
+- New **Storage** section in the settings: the space used on the server and the number of files, by type (images, documents, sounds, videos) in advanced mode.
 
-## v0.68.0 : écrire une inclusion ou un lien proprement (9 nov. 2026)
+## v0.68.0: write an inclusion or a link cleanly (9 Nov 2026)
 
-- Taper `![[` propose les notes à inclure, comme `[[` propose les notes à lier.
-- Une inclusion au milieu d'une phrase s'affiche en lien, sur le fond d'un bloc de code ; le titre de la note incluse ne s'affiche qu'une fois.
-- Correction : un `[[lien]]` tapé à la main ne garde plus de crochets autour de lui une fois résolu.
+- Typing `![[` suggests the notes to include, as `[[` suggests the notes to link.
+- An inclusion in the middle of a sentence is shown as a link, on a code block background; the included note's title is shown only once.
+- Fix: a hand-typed `[[link]]` no longer keeps brackets around it once resolved.
 
-## v0.67.0 : les pièces jointes suivent l'import et l'export (9 nov. 2026)
+## v0.67.0: attachments follow import and export (9 Nov 2026)
 
-- Importer un dossier ou un zip transforme en pièces jointes les fichiers que ses notes citent en lien ou en `![[inclusion]]`.
-- Correction : un document Office exporté garde l'extension de son nom (`.docx`…), pas `.zip`.
+- Importing a folder or a zip turns into attachments the files that its notes cite as a link or as an `![[inclusion]]`.
+- Fix: an exported Office document keeps the extension of its name (`.docx`…), not `.zip`.
 
-## v0.66.0 : joindre un PDF, un zip, un son ou une vidéo (9 nov. 2026)
+## v0.66.0: attach a PDF, a zip, a sound or a video (9 Nov 2026)
 
-- Une note peut citer un PDF, un zip, un son ou une vidéo : le fichier est joint, cité comme un lien qui le télécharge.
+- A note can cite a PDF, a zip, a sound or a video: the file is attached, cited as a link that downloads it.
 
-## v0.65.0 : inclure une note dans une autre (9 nov. 2026)
+## v0.65.0: include a note in another (9 Nov 2026)
 
-- `![[Note]]` affiche cette note, en lecture seule, sous le lien qui la désigne.
+- `![[Note]]` displays that note, read-only, under the link that designates it.
 
-## v0.64.0 : titre manquant signalé dans les Liens (9 nov. 2026)
+## v0.64.0: missing heading reported in Links (9 Nov 2026)
 
-- La section **Liens** des réglages liste un `[[Note#Titre]]` dont la note visée n'a pas ce titre.
+- The settings' **Links** section lists a `[[Note#Titre]]` whose target note does not have that heading.
 
-## v0.63.0 : lier un titre de la note elle-même (9 nov. 2026)
+## v0.63.0: link a heading of the note itself (9 Nov 2026)
 
-- `[[#Titre]]` relie un titre de la note elle-même ; le clic y fait défiler la note.
-- Dans l'historique, **Comparer**, **Nouvelle note depuis cette version** et **Restaurer** deviennent des icônes avec une bulle d'aide.
-- **Nouvelle note depuis cette version** crée une note à côté, avec le texte et les tags de cette version.
+- `[[#Titre]]` links a heading of the note itself; the click scrolls the note to it.
+- In the history, **Compare**, **New note from this version** and **Restore** become icons with a tooltip.
+- **New note from this version** creates a note next to it, with the text and tags of that version.
 
-## v0.62.0 : le rétrolien montre sa ligne (9 nov. 2026)
+## v0.62.0: the backlink shows its line (9 Nov 2026)
 
-- Un rétrolien montre la ligne de la note qui contient le lien, comme un résultat de recherche.
+- A backlink shows the line of the note that contains the link, like a search result.
 
-## v0.61.0 : liens cassés et ambigus dans les réglages (9 nov. 2026)
+## v0.61.0: broken and ambiguous links in the settings (9 Nov 2026)
 
-- Les réglages listent les liens cassés et ambigus de toutes les notes ; un lien en attente affiche lequel des deux il est.
+- The settings list the broken and ambiguous links of all the notes; a pending link shows which of the two it is.
 
-## v0.60.1 : tests du conflit à deux appareils (9 nov. 2026)
+## v0.60.1: tests of the two-device conflict (9 Nov 2026)
 
-- Rien ne change à l'usage : un test de bout en bout à deux appareils vérifie la fusion par lignes, et qu'une note verrouillée ailleurs propose bien de recharger.
+- Nothing changes in use: an end-to-end test with two devices checks the line-by-line merge, and that a note locked elsewhere does offer to reload.
 
-## v0.60.0 : exporter un dossier ou une sélection (9 nov. 2026)
+## v0.60.0: export a folder or a selection (9 Nov 2026)
 
-- Un dossier, ou une sélection de notes et de dossiers, s'exporte seul en zip, avec ses sous-dossiers et ses images.
+- A folder, or a selection of notes and folders, exports on its own as a zip, with its subfolders and its images.
 
-## v0.59.0 : une version par séance d'écriture, sans limite (9 nov. 2026)
+## v0.59.0: one version per writing session, without limit (9 Nov 2026)
 
-- L'historique garde une version par séance d'écriture (une pause de 15 minutes la clôt), au moins une par heure, et ne jette plus les versions au-delà de 50.
-- Les blocs de code sont colorés selon leur langage pour tous les comptes, ce n'est plus réservé au mode avancé.
-- La **formule** du compte (Standard ou Avancé) se choisit dans des onglets, plus un simple interrupteur.
+- The history keeps one version per writing session (a 15-minute pause closes it), at least one per hour, and no longer discards versions beyond 50.
+- Code blocks are colored according to their language for every account, it is no longer reserved for advanced mode.
+- The account's **plan** (Standard or Advanced) is chosen in tabs, no longer a simple switch.
 
-## v0.58.0 : fusion après un conflit (9 nov. 2026)
+## v0.58.0: merge after a conflict (9 Nov 2026)
 
-- Après un conflit entre appareils, les deux textes fusionnent ligne à ligne ; les passages changés aux deux endroits sont demandés dans une fenêtre, un par un.
-- Une version de l'historique se compare au texte actuel de la note.
+- After a conflict between devices, the two texts merge line by line; passages changed in both places are asked about in a dialog, one by one.
+- A version of the history is compared with the note's current text.
 
-## v0.57.0 : lier un titre d'une autre note (9 nov. 2026)
+## v0.57.0: link a heading of another note (9 Nov 2026)
 
-- `[[Note#Titre]]` relie un titre précis d'une note et ouvre la note à cet endroit. Taper `#` après le nom d'une note dans le menu `[[` propose ses titres ; le lien suit ce titre même s'il est renommé, et l'export l'écrit de nouveau `[[Note#Titre]]`.
+- `[[Note#Titre]]` links a specific heading of a note and opens the note at that spot. Typing `#` after a note's name in the `[[` menu suggests its headings; the link follows that heading even if it is renamed, and the export writes it again as `[[Note#Titre]]`.
 
-## v0.56.0 : le texte d'un conflit reste dans l'historique (9 nov. 2026)
+## v0.56.0: a conflict's text stays in the history (9 Nov 2026)
 
-- Après un conflit, **Recharger** garde le texte qu'on avait tapé dans l'historique de la note, plus seulement dans le presse-papier.
+- After a conflict, **Reload** keeps the text you had typed in the note's history, no longer only in the clipboard.
 
-## v0.55.7 : l'historique ne relit plus en boucle (9 nov. 2026)
+## v0.55.7: the history no longer rereads in a loop (9 Nov 2026)
 
-- Correction : le panneau d'historique ne relit les versions que quand une nouvelle peut exister, plus toutes les 30 secondes pendant qu'on écrit.
+- Fix: the history panel rereads the versions only when a new one may exist, no longer every 30 seconds while writing.
 
-## v0.55.6 : les images d'une ancienne version restaurée (9 nov. 2026)
+## v0.55.6: the images of a restored old version (9 Nov 2026)
 
-- Correction : les images qu'une ancienne version cite sont gardées ; la restaurer après le délai de la corbeille ne donne plus des images cassées.
+- Fix: the images that an old version cites are kept; restoring it after the trash delay no longer gives broken images.
 
-## v0.55.5 : les derniers mots avant le verrouillage du téléphone (8 nov. 2026)
+## v0.55.5: the last words before the phone locks (8 Nov 2026)
 
-- Correction : si les derniers mots tapés avant que le téléphone se verrouille n'arrivent pas à partir, ils restent en attente et repartent une fois la connexion ou le serveur revenus.
-- Correction : du code en ligne qui termine une ligne ne continue plus sur la suivante après Entrée, pour qu'un ` ``` ` juste après fasse bien un bloc de code.
+- Fix: if the last words typed before the phone locks fail to be sent, they stay pending and are sent again once the connection or the server is back.
+- Fix: inline code that ends a line no longer continues onto the next one after Enter, so that a ` ``` ` right after does make a code block.
 
-## v0.55.4 : restaurer une version garde celle qu'elle remplace (8 nov. 2026)
+## v0.55.4: restoring a version keeps the one it replaces (8 Nov 2026)
 
-- Correction : restaurer une version garde dans l'historique le texte qu'elle remplace, même dans les 5 minutes qui suivent la dernière version.
+- Fix: restoring a version keeps in the history the text it replaces, even within the 5 minutes following the last version.
 
-## v0.55.3 : déplacer une note ne bloque plus son édition (8 nov. 2026)
+## v0.55.3: moving a note no longer blocks its editing (8 Nov 2026)
 
-- Correction : déplacer une note depuis un autre appareil ne touche plus à sa version ; un éditeur resté ouvert sur elle continue d'enregistrer.
+- Fix: moving a note from another device no longer touches its version; an editor left open on it keeps saving.
 
-## v0.55.2 : un import interrompu ne laisse plus de fichiers orphelins (8 nov. 2026)
+## v0.55.2: an interrupted import no longer leaves orphan files (8 Nov 2026)
 
-- Correction : un import ou l'envoi d'une image coupé par le téléphone retire les fichiers déjà envoyés dans le stockage.
+- Fix: an import or an image upload cut by the phone removes the files already sent from storage.
 
-## v0.55.1 : les grandes images sur une connexion lente (8 nov. 2026)
+## v0.55.1: large images on a slow connection (8 Nov 2026)
 
-- Correction : une grande image s'affiche même sur une connexion lente, sans plus être coupée après 30 secondes.
+- Fix: a large image displays even on a slow connection, no longer cut after 30 seconds.
 
-## v0.55.0 : mode avancé, export qui échoue proprement (8 nov. 2026)
+## v0.55.0: advanced mode, export that fails cleanly (8 Nov 2026)
 
-- Le **mode Pro** s'appelle désormais le **mode avancé** : une interface plus dense, pas une formule payante.
-- Correction : un export qui échoue en cours de route s'affiche comme échoué, au lieu d'être gardé comme un zip terminé mais cassé.
+- The **Pro mode** is now called the **advanced mode**: a denser interface, not a paid plan.
+- Fix: an export that fails along the way is shown as failed, instead of being kept as a finished but broken zip.
 
-## v0.54.2 : tailles d'images (8 nov. 2026)
+## v0.54.2: image sizes (8 Nov 2026)
 
-Regroupe les versions v0.52.0 à v0.54.2.
+Groups versions v0.52.0 to v0.54.2.
 
-- Un clic sur une image dans une note propose sa taille : **Taille d'origine**, **Petite**, **Moyenne** ou **Grande**, qui prend toute la largeur de la note. La taille est écrite dans le markdown (`![image](… "small")`).
-- Le menu au-dessus d'une image ou d'un lien suit le défilement de la note et reste visible le long d'une grande image.
-- Un vault Obsidian importé garde la largeur de ses images `![[image.png|300]]` : jusqu'à 300 px elles deviennent petites, jusqu'à 600 px moyennes, au-delà elles gardent leur taille d'origine.
-- L'import accepte un dossier **déposé** dans la zone, avec son arborescence, et plus seulement choisi.
-- Connexion : des essais envoyés en même temps attendent eux aussi après de mauvais mots de passe.
+- A click on an image in a note offers its size: **Original size**, **Small**, **Medium** or **Large**, which takes the full width of the note. The size is written in the markdown (`![image](… "small")`).
+- The menu above an image or a link follows the note's scrolling and stays visible along a large image.
+- An imported Obsidian vault keeps the width of its `![[image.png|300]]` images: up to 300 px they become small, up to 600 px medium, beyond that they keep their original size.
+- Import accepts a folder **dropped** in the zone, with its tree, and no longer only chosen.
+- Login: attempts sent at the same time also wait after wrong passwords.
 
-## v0.51.0 : historique des versions, mode source pour tous (8 nov. 2026)
+## v0.51.0: version history, source mode for everyone (8 Nov 2026)
 
-- Chaque note garde ses anciennes versions : quand son texte change, l'ancien est conservé, au plus une fois toutes les 5 minutes (les 50 dernières). La table `note_versions` est créée au démarrage du serveur.
-- En mode Pro, l'**historique** s'affiche dans le panneau de contexte, repliable comme les notes liées (sur téléphone, sous le texte) : un clic sur une version l'affiche, **Restaurer cette version** remet son texte dans la note.
-- Le **mode source** n'est plus réservé au Pro : le bouton en bas de la note montre son markdown en texte brut pour tous.
-- Les notes liées du panneau perdent leur lien « Voir le graphe », déjà offert par le mini-graphe en dessous.
+- Each note keeps its old versions: when its text changes, the old one is kept, at most once every 5 minutes (the last 50). The `note_versions` table is created at server startup.
+- In Pro mode, the **history** is shown in the context panel, collapsible like the linked notes (on a phone, under the text): a click on a version displays it, **Restore this version** puts its text back in the note.
+- The **source mode** is no longer reserved for Pro: the button at the bottom of the note shows its markdown as plain text for everyone.
+- The panel's linked notes lose their "Show the graph" link, already offered by the mini-graph below.
 
-## v0.50.0 : recharger après un conflit entre appareils (8 nov. 2026)
+## v0.50.0: reload after a conflict between devices (8 Nov 2026)
 
-- Quand une note a changé sur un autre appareil, le message propose **Recharger** : ton texte est copié dans le presse-papier, puis la note est relue telle qu'enregistrée ailleurs. Si la copie échoue, rien n'est rechargé.
+- When a note has changed on another device, the message offers **Reload**: your text is copied to the clipboard, then the note is reread as saved elsewhere. If the copy fails, nothing is reloaded.
 
-## v0.49.0 : images d'un vault Obsidian importées (8 nov. 2026)
+## v0.49.0: images of an imported Obsidian vault (8 Nov 2026)
 
-- Un vault Obsidian importé garde ses images écrites `![[image.png]]` : l'image est retrouvée par son nom, où qu'elle soit dans le vault.
-- Le cadenas d'une note verrouillée s'affiche aussi après son titre dans la recherche et sur la page Rechercher.
+- An imported Obsidian vault keeps its images written `![[image.png]]`: the image is found by its name, wherever it is in the vault.
+- The padlock of a locked note is also shown after its title in the search and on the Search page.
 
-## v0.48.15 : enregistrement vérifié en quittant la page (8 nov. 2026)
+## v0.48.15: save checked when leaving the page (8 Nov 2026)
 
-- Rien ne change à l'usage : les scénarios où l'on quitte une note après avoir écrit sont maintenant vérifiés, y compris la création d'une nouvelle note et la mise à la corbeille d'une note vidée.
+- Nothing changes in use: the scenarios where you leave a note after writing are now checked, including creating a new note and trashing an emptied note.
 
-## v0.48.14 : le cadenas suit la note dans la navigation (8 nov. 2026)
+## v0.48.14: the padlock follows the note in navigation (8 Nov 2026)
 
-- Une note verrouillée montre désormais son cadenas dans **Épinglées**, **Récentes** et les résultats de **Rechercher**, pas seulement dans son dossier.
+- A locked note now shows its padlock in **Pinned**, **Recent** and the **Search** results, not only in its folder.
 
-## v0.48.13 : édition en ligne de commande plus sûre (8 nov. 2026)
+## v0.48.13: safer command-line editing (8 Nov 2026)
 
-- Rien ne change dans l'application web.
+- Nothing changes in the web app.
 
-## v0.48.12 : les dernières frappes d'une grande note vérifiées (8 nov. 2026)
+## v0.48.12: the last keystrokes of a large note checked (8 Nov 2026)
 
-- Rien ne change à l'usage : l'envoi des derniers mots d'une note de plus de 64 Ko quand l'app passe en arrière-plan est maintenant vérifié.
+- Nothing changes in use: sending the last words of a note over 64 KB when the app goes to the background is now checked.
 
-## v0.48.11 : dossier supprimé, message clair (8 nov. 2026)
+## v0.48.11: deleted folder, clear message (8 Nov 2026)
 
-- Créer ou déplacer une note ou un dossier vers un dossier déjà dans la corbeille est refusé avec une explication en français, au lieu de laisser l'élément partir avec ce dossier supprimé.
+- Creating or moving a note or a folder into a folder already in the trash is refused with an explanation in French, instead of letting the item leave with that deleted folder.
 
-## v0.48.10 : rien ne se crée dans la corbeille (8 nov. 2026)
+## v0.48.10: nothing gets created in the trash (8 Nov 2026)
 
-- Une note ou un dossier ne peut plus être créé dans un dossier déjà dans la corbeille : il n'est plus perdu avec son parent.
+- A note or a folder can no longer be created in a folder already in the trash: it is no longer lost with its parent.
 
-## v0.48.9 : verrouiller le téléphone après avoir écrit (8 nov. 2026)
+## v0.48.9: locking the phone after writing (8 Nov 2026)
 
-- Rien ne change à l'usage : l'enregistrement des derniers mots juste avant que l'iPhone se verrouille est maintenant vérifié.
+- Nothing changes in use: saving the last words right before the iPhone locks is now checked.
 
-## v0.48.8 : limite de taille des notes expliquée (8 nov. 2026)
+## v0.48.8: note size limit explained (8 Nov 2026)
 
-- Une note trop longue affiche maintenant « La note est trop longue (10 Mo au plus) » en français, au lieu d'un message technique.
+- A note that is too long now shows "This note is too long (10 MB at most)" in French, instead of a technical message.
 
-## v0.48.7 : limite d'import expliquée (8 nov. 2026)
+## v0.48.7: import limit explained (8 Nov 2026)
 
-- Un import trop gros donne son explication dans la langue du compte : 200 Mo au plus, ou 400 Mo une fois le zip décompressé.
+- An import that is too large gives its explanation in the account's language: 200 MB at most, or 400 MB once the zip is unpacked.
 
-## v0.48.6 : grandes photos depuis le téléphone (8 nov. 2026)
+## v0.48.6: large photos from the phone (8 Nov 2026)
 
-- Une grande photo envoyée depuis le téléphone ne tombe plus en échec après 30 secondes.
+- A large photo sent from the phone no longer fails after 30 seconds.
 
-## v0.48.5 : une note ne se montre qu'une fois dans la barre latérale (8 nov. 2026)
+## v0.48.5: a note shows only once in the sidebar (8 Nov 2026)
 
-- Une note épinglée ne se répète plus dans **Récentes** : elle apparaît une seule fois, et son état ouvert ne s'allume qu'à cet endroit.
+- A pinned note is no longer repeated in **Recent**: it appears only once, and its open state lights up only at that place.
 
-## v0.48.4 : navigation plus sûre dans le graphe (8 nov. 2026)
+## v0.48.4: safer navigation in the graph (8 Nov 2026)
 
-- Depuis une note ou son panneau de contexte, **Voir le graphe** ouvre le graphe complet sur cette note. Son chemin reste visible en bas pour revenir à son dossier.
-- Quitter une note du mini-graphe pendant que sa fiche se ferme ne provoque plus d'erreur.
+- From a note or its context panel, **Show the graph** opens the full graph on that note. Its path remains visible at the bottom to go back to its folder.
+- Leaving a note of the mini-graph while its card is closing no longer causes an error.
 
-## v0.48.3 : un dossier qui contient un zip s'importe (8 nov. 2026)
+## v0.48.3: a folder that contains a zip imports (8 Nov 2026)
 
-- Un dossier choisi avec **Choisir un dossier** qui contient un zip (`attachments/backup.zip` dans un vault) ne grise plus le bouton **Importer** : le zip est laissé hors de la liste, comme le serveur l'aurait ignoré, et les notes et images du dossier s'importent.
+- A folder chosen with **Pick a folder** that contains a zip (`attachments/backup.zip` in a vault) no longer grays out the **Import** button: the zip is left out of the list, as the server would have ignored it, and the folder's notes and images import.
 
-## v0.48.2 : les zips du Finder s'importent proprement (8 nov. 2026)
+## v0.48.2: Finder zips import cleanly (8 Nov 2026)
 
-- Un zip fait avec « Compresser » dans le Finder s'importe sans son dossier caché `__MACOSX` : il ne crée plus de dossier `__MACOSX` vide, et un deuxième zip du Finder importé au même endroit n'est plus refusé à cause de lui.
+- A zip made with "Compress" in the Finder imports without its hidden `__MACOSX` folder: it no longer creates an empty `__MACOSX` folder, and a second Finder zip imported in the same place is no longer refused because of it.
 
-## v0.48.1 : deux fichiers de même nom à l'import (8 nov. 2026)
+## v0.48.1: two files with the same name at import (8 Nov 2026)
 
-- Deux fichiers de même nom ajoutés un par un à l'import (deux `README.md` venus de dossiers différents) ne donnent plus une seule note sans prévenir : la fenêtre affiche « Deux fichiers s'appellent README.md : retirez-en un ou importez leurs dossiers. » et le bouton **Importer** reste grisé. Avec **Choisir un dossier**, leurs chemins diffèrent et tout s'importe.
+- Two files with the same name added one by one to the import (two `README.md` from different folders) no longer give a single note without warning: the dialog shows "Two files are named README.md: remove one or import their folders." and the **Import** button stays grayed out. With **Pick a folder**, their paths differ and everything imports.
 
-## v0.48.0 : le cadenas dans le dossier, le comparatif du mode Pro (8 nov. 2026)
+## v0.48.0: the padlock in the folder, the Pro mode comparison (8 Nov 2026)
 
-- Une note verrouillée se voit dans son dossier : un petit cadenas sur sa carte en grille, et à côté de son titre en liste.
-- **Réglages > Mode Pro** compare Standard et Pro dans un tableau, fonctionnalité par fonctionnalité (Affichage, Édition, Navigation), avec le mode actuel marqué. Le verrouillage d'une note y figure, inclus dans les deux.
+- A locked note is visible in its folder: a small padlock on its grid card, and next to its title in a list.
+- **Settings > Pro mode** compares Standard and Pro in a table, feature by feature (Display, Editing, Navigation), with the current mode marked. Locking a note appears there, included in both.
 
-## v0.47.1 : une note restée ouverte n'écrase plus l'autre appareil (8 nov. 2026)
+## v0.47.1: a note left open no longer overwrites the other device (8 Nov 2026)
 
-- Une note restée ouverte sur un appareil (la tablette depuis le matin) n'efface plus ce qui a été écrit depuis sur un autre (le téléphone) : le serveur refuse son texte, et l'app affiche « La note a changé sur un autre appareil : copie ton texte puis recharge la page, il n'est plus enregistré. ». Elle n'enregistre plus rien ensuite : copier ce qu'on venait de taper, recharger, puis le recoller.
+- A note left open on one device (the tablet since the morning) no longer erases what has since been written on another (the phone): the server refuses its text, and the app shows "This note changed on another device: copy your text then reload the page, it is no longer saved." It then saves nothing more: copy what you had just typed, reload, then paste it back.
 
-## v0.47.0 : verrouiller une note en lecture seule (8 nov. 2026)
+## v0.47.0: lock a note read-only (8 Nov 2026)
 
-- Le **cadenas** en bas d'une note la verrouille en lecture seule : l'éditeur et le mode source ne font plus que lire, et le serveur refuse toute modification de son texte tant qu'elle n'est pas déverrouillée. Pour tous les comptes, sans le mode Pro.
+- The **padlock** at the bottom of a note locks it read-only: the editor and the source mode only read, and the server refuses any change to its text until it is unlocked. For every account, without Pro mode.
 
-## v0.46.0 : importer des fichiers .md ou un dossier (8 nov. 2026)
+## v0.46.0: import .md files or a folder (8 Nov 2026)
 
-- **Réglages > Données > Importer** ouvre une fenêtre : le dossier de destination, puis un zip comme avant, ou des fichiers `.md` et leurs images déposés ou choisis, ou un dossier entier (**Choisir un dossier**), dont les sous-dossiers deviennent des dossiers. Plus besoin de zipper ses notes avant de les importer.
+- **Settings > Data > Import** opens a dialog: the destination folder, then a zip as before, or `.md` files and their images dropped or chosen, or a whole folder (**Pick a folder**), whose subfolders become folders. No more need to zip your notes before importing them.
 
-## v0.45.1 : tableaux et encadrés gardés sans le mode Pro (8 nov. 2026)
+## v0.45.1: tables and callouts kept without Pro mode (8 Nov 2026)
 
-- Sans le mode Pro, modifier une note n'abîme plus ses tableaux ni ses encadrés (`> [!note]` restait écrit `> \[!note\]`) : ceux écrits avec la CLI, importés ou créés en mode Pro s'affichent et se gardent pour tous. Seule leur insertion (menu `/`, barre du tableau) reste réservée au mode Pro.
+- Without Pro mode, editing a note no longer damages its tables and callouts (`> [!note]` stayed written `> \[!note\]`): those written with the CLI, imported or created in Pro mode are displayed and kept for everyone. Only their insertion (`/` menu, table bar) remains reserved for Pro mode.
 
-## v0.45.0 : renommer la note depuis la palette (8 nov. 2026)
+## v0.45.0: rename the note from the palette (8 Nov 2026)
 
-- Mode Pro : la palette **⌘K** propose **Renommer** pour la note affichée. Le nouveau nom s'écrit dans son premier titre, ou dans un titre ajouté en haut si elle n'en a pas, et l'éditeur comme le mode source le montrent aussitôt.
+- Pro mode: the **⌘K** palette offers **Rename** for the displayed note. The new name is written in its first heading, or in a heading added at the top if it has none, and the editor like the source mode shows it at once.
 
-## v0.44.2 : mode source sans plan ni compteur (8 nov. 2026)
+## v0.44.2: source mode without outline or counter (8 Nov 2026)
 
-- Mode Pro : en mode source, le plan du panneau de contexte et le compteur de mots ne sont plus affichés (ils restaient figés sur le texte d'avant).
-- Un test de bout en bout (dossier en double refusé) ne lit plus deux fois le message de la notification.
+- Pro mode: in source mode, the context panel's outline and the word counter are no longer displayed (they stayed frozen on the previous text).
+- An end-to-end test (duplicate folder refused) no longer reads the notification's message twice.
 
-## v0.44.1 : tests du panneau de contexte (8 nov. 2026)
+## v0.44.1: context panel tests (8 Nov 2026)
 
-- Rien ne change à l'usage : le panneau de contexte du mode Pro (plan, notes liées et rétroliens, mini-graphe, mode focus) est maintenant vérifié par un test de bout en bout.
+- Nothing changes in use: the Pro mode context panel (outline, linked notes and backlinks, mini-graph, focus mode) is now checked by an end-to-end test.
 
-## v0.44.0 : mode source (8 nov. 2026)
+## v0.44.0: source mode (8 Nov 2026)
 
-- En mode Pro, le bouton **Mode source** en bas d'une note (à côté du mode focus) montre son markdown en texte brut. Ce qu'on y tape s'enregistre comme dans l'éditeur, et l'éditeur repart de ce texte quand on rappuie sur le bouton.
-- Dans Safari, les flèches du menu `/` gardent le focus dans le menu : une touche ne renvoie plus dans le texte.
+- In Pro mode, the **Source mode** button at the bottom of a note (next to the focus mode) shows its markdown as plain text. What you type there is saved as in the editor, and the editor restarts from that text when you press the button again.
+- In Safari, the `/` menu's arrows keep focus in the menu: a key no longer sends you back into the text.
 
-## v0.43.0 : palette ⌘K étendue (8 nov. 2026)
+## v0.43.0: extended ⌘K palette (8 Nov 2026)
 
-- En mode Pro, la palette **⌘K** propose **Déplacer vers…** pour la note ou le dossier affiché (on cherche le dossier d'arrivée par son chemin), **Renommer** pour le dossier ou le tag affiché, et **Changer de thème**, le thème actuel coché. Une note se renomme toujours par sa première ligne.
-- Un second `/` tapé dans le menu `/` s'écrit (`//`) et ferme le menu.
+- In Pro mode, the **⌘K** palette offers **Move to…** for the displayed note or folder (you search for the destination folder by its path), **Rename** for the displayed folder or tag, and **Change theme**, the current theme checked. A note is still renamed by its first line.
+- A second `/` typed in the `/` menu is written (`//`) and closes the menu.
 
-## v0.42.1 : menu / au clavier (8 nov. 2026)
+## v0.42.1: / menu from the keyboard (8 Nov 2026)
 
-- Dans le menu `/`, **Retour arrière** efface le `/` et ferme le menu, comme dans le texte.
-- Un deuxième `/` tapé dans le menu s'écrit (`//`) et ferme le menu.
-- Les flèches gardent le focus dans le menu sous Safari, sous-menus compris : il ne retombe plus dans l'éditeur.
-- Les lettres tapées dans le menu `/` ou celui du clic droit ne déclenchent plus les raccourcis de la page (`/` la palette, `N` une note, `T` les snippets).
-- Inclus aussi : en mode Pro, la palette (⌘K) déplace la note ou le dossier ouvert, renomme le dossier ou le tag, change de thème.
+- In the `/` menu, **Backspace** erases the `/` and closes the menu, as in the text.
+- A second `/` typed in the menu is written (`//`) and closes the menu.
+- The arrows keep focus in the menu under Safari, submenus included: it no longer falls back into the editor.
+- Letters typed in the `/` menu or in the right-click menu no longer trigger the page's shortcuts (`/` the palette, `N` a note, `T` the snippets).
+- Also included: in Pro mode, the palette (⌘K) moves the open note or folder, renames the folder or tag, changes the theme.
 
-## v0.42.0 : menu / en sous-menus (8 nov. 2026)
+## v0.42.0: / menu in submenus (8 Nov 2026)
 
-- En mode Pro, taper `/` ouvre un menu sous le curseur, rangé en sous-menus : **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés** (note, astuce, attention, danger), à côté de texte, citation, bloc de code, séparateur et tableau. Le clic droit ouvre exactement le même menu.
-- On ne filtre plus le menu en tapant la suite (`/titre`) : on s'y déplace à la souris, aux flèches ou par la première lettre d'une entrée. Le choix efface le `/` ; **Échap** le laisse dans le texte.
-- Une touche tapée dans le menu `/` ou celui du clic droit reste pour le menu (`t` n'ouvre plus les snippets).
-- Dans un bloc de code, `/` reste du texte : le menu ne s'ouvre pas.
-- Le type d'un encadré, affiché au-dessus, suit la langue du compte : NOTE, ASTUCE, ATTENTION, DANGER en français. Le markdown ne change pas (`> [!tip]`).
+- In Pro mode, typing `/` opens a menu under the cursor, arranged in submenus: **Headings** (1 to 3), **Lists** (bulleted, numbered, tasks) and **Callouts** (note, tip, warning, danger), next to text, quote, code block, divider and table. The right click opens exactly the same menu.
+- The menu is no longer filtered by typing the rest (`/titre`): you move in it with the mouse, the arrows or the first letter of an entry. The choice erases the `/`; **Esc** leaves it in the text.
+- A key typed in the `/` menu or in the right-click menu stays for the menu (`t` no longer opens the snippets).
+- In a code block, `/` stays text: the menu does not open.
+- A callout's type, shown above it, follows the account's language: NOTE, ASTUCE, ATTENTION, DANGER in French. The markdown does not change (`> [!tip]`).
 
-## v0.41.2 : tests des commandes de compte (8 nov. 2026)
+## v0.41.2: account command tests (8 Nov 2026)
 
-- Rien ne change dans l'application : de nouveaux tests vérifient que les commandes de compte de la ligne de commande (connexion, création de compte, réinitialisation du mot de passe, changement de secret, déconnexion, vidage du compte) lisent bien leurs arguments et le mot de passe, saisi deux fois ou passé sur l'entrée standard, et affichent leur message ou leur erreur ; le vidage ne touche à rien tant que le nom tapé n'est pas exactement celui du compte.
+- Nothing changes in the application: new tests check that the command line's account commands (login, account creation, password reset, secret change, logout, account purge) properly read their arguments and the password, typed twice or passed on standard input, and display their message or their error; the purge touches nothing as long as the name typed is not exactly the account's.
 
-## v0.41.1 : tests du mot de passe, du changement de secret et de Silo (8 nov. 2026)
+## v0.41.1: tests of the password, the secret change and Silo (8 Nov 2026)
 
-- Rien ne change dans l'application : de nouveaux tests vérifient qu'après une réinitialisation l'ancien mot de passe est refusé, qu'un changement de `NOTES_SECRET` laisse les notes, les images et les tags lisibles (ou ne change rien s'il échoue en route), et que les fichiers passent bien par Silo.
+- Nothing changes in the application: new tests check that after a reset the old password is refused, that a change of `NOTES_SECRET` leaves the notes, images and tags readable (or changes nothing if it fails along the way), and that files do go through Silo.
 
-## v0.41.0 : menu du clic droit (8 nov. 2026)
+## v0.41.0: right-click menu (8 Nov 2026)
 
-- En mode Pro, le clic droit (ou l'appui long) dans une note ouvre les commandes du menu `/` sur la ligne cliquée ; les quatre encadrés y sont rangés dans un sous-menu « Encadré ».
+- In Pro mode, the right click (or long press) in a note opens the `/` menu's commands on the clicked line; the four callouts are arranged in a "Callout" submenu.
 
-## v0.40.0 : compteur de mots, thèmes Tokyo Night et Vue (8 nov. 2026)
+## v0.40.0: word counter, Tokyo Night and Vue themes (8 Nov 2026)
 
-- En mode Pro, le pied de la note affiche son nombre de mots, mis à jour à la frappe.
-- Deux thèmes de plus dans Réglages > Apparence : Tokyo Night (accent rouge) et Vue (accent menthe sur sarcelle foncé).
+- In Pro mode, the note's footer shows its word count, updated as you type.
+- Two more themes in Settings > Appearance: Tokyo Night (red accent) and Vue (mint accent on dark teal).
 
-## v0.39.0 : encadrés (8 nov. 2026)
+## v0.39.0: callouts (8 Nov 2026)
 
-- En mode Pro, les encadrés d'Obsidian et GitHub (`> [!note]`, `> [!tip]`, `> [!warning]`, `> [!danger]`…) s'affichent en blocs colorés, et `/encadré` en insère un. Ils restent enregistrés tels quels, titre compris.
+- In Pro mode, Obsidian and GitHub callouts (`> [!note]`, `> [!tip]`, `> [!warning]`, `> [!danger]`…) are displayed as colored blocks, and `/callout` inserts one. They stay saved as they are, title included.
 
-## v0.38.1 : épinglage et modification d'une note d'un seul coup en ligne de commande (8 nov. 2026)
+## v0.38.1: pinning and editing a note in one go on the command line (8 Nov 2026)
 
-- En ligne de commande, épingler une note en la modifiant suit la même règle que l'application : tout est enregistré, ou rien. Rien ne change dans l'application.
+- On the command line, pinning a note while editing it follows the same rule as the application: everything is saved, or nothing. Nothing changes in the application.
 
-## v0.38.0 : blocs de code colorés (8 nov. 2026)
+## v0.38.0: colored code blocks (8 Nov 2026)
 
-- En mode Pro, les blocs de code sont colorés selon leur langage (```go, ```js…), deviné quand le bloc n'en indique pas. Les couleurs suivent le thème.
+- In Pro mode, code blocks are colored according to their language (```go, ```js…), guessed when the block does not state one. The colors follow the theme.
 
-## v0.37.1 : épinglage annulé si l'enregistrement échoue (8 nov. 2026)
+## v0.37.1: pinning cancelled if saving fails (8 Nov 2026)
 
-- Un enregistrement refusé (tag ou titre invalide) n'épingle plus la note ou le dossier au passage : tout est enregistré, ou rien.
+- A refused save (invalid tag or title) no longer pins the note or folder along the way: everything is saved, or nothing.
 
-## v0.37.0 : tableaux (8 nov. 2026)
+## v0.37.0: tables (8 Nov 2026)
 
-- En mode Pro, `/tableau` insère un tableau dans une note ; une barre au-dessus ajoute ou supprime lignes et colonnes. Il s'enregistre en tableau Markdown, lisible hors de l'application.
+- In Pro mode, `/table` inserts a table in a note; a bar above adds or removes rows and columns. It is saved as a Markdown table, readable outside the application.
 
-## v0.36.0 : commandes / dans l'éditeur (8 nov. 2026)
+## v0.36.0: / commands in the editor (8 Nov 2026)
 
-- En mode Pro, taper `/` dans une note ouvre un menu pour changer la ligne en titre, liste, tâches, citation, bloc de code ou séparateur.
+- In Pro mode, typing `/` in a note opens a menu to turn the line into a heading, list, tasks, quote, code block or divider.
 
-## v0.35.6 : sauvegarde en une requête (8 nov. 2026)
+## v0.35.6: saving in one request (8 Nov 2026)
 
-- Chaque sauvegarde d'une note ne fait plus qu'un aller-retour avec le serveur au lieu de deux : la réponse de l'enregistrement suffit à mettre à jour les tags, les liens et le titre.
+- Each save of a note now makes only one round trip with the server instead of two: the save's response is enough to update the tags, links and title.
 
-## v0.35.5 : fonctions Pro de l'éditeur dès l'ouverture (8 nov. 2026)
+## v0.35.5: Pro editor features from the start (8 Nov 2026)
 
-- Une note ouverte directement (rechargement, lien) attend que le compte soit chargé avant d'afficher l'éditeur : les fonctions de l'éditeur réservées au mode Pro y sont présentes dès le départ.
+- A note opened directly (reload, link) waits for the account to load before displaying the editor: the editor features reserved for Pro mode are there from the start.
 
-## v0.35.4 : panneau de contexte plus rapide (8 nov. 2026)
+## v0.35.4: faster context panel (8 Nov 2026)
 
-- En mode Pro, le panneau de contexte d'une note (voisins, liens, rétroliens) se charge plus vite : les chemins des dossiers ne sont plus lus qu'une fois par ouverture.
+- In Pro mode, a note's context panel (neighbors, links, backlinks) loads faster: the folders' paths are read only once per opening.
 
-## v0.35.3 : éditeur en modules (8 nov. 2026)
+## v0.35.3: editor in modules (8 Nov 2026)
 
-- Rien ne change à l'usage : l'éditeur des notes est réorganisé en modules (mise en forme, liens, suggestions), pour accueillir plus simplement les prochaines fonctions du mode Pro (commandes slash, tableaux).
+- Nothing changes in use: the notes editor is reorganized into modules (formatting, links, suggestions), to more simply host the next Pro mode features (slash commands, tables).
 
-## v0.35.2 : réglages Données, mode système (8 nov. 2026)
+## v0.35.2: Data settings, system mode (8 Nov 2026)
 
-- La durée de la corbeille et la suppression de toutes les données rejoignent la section **Données** des réglages, à côté de l'export et de l'import.
-- En mode système, la barre latérale n'a plus de bouton clair / sombre : c'est le système qui décide.
-- La page d'une section des réglages est réservée au mode Pro ; activer ou couper le mode Pro passe d'une présentation à l'autre.
+- The trash duration and the deletion of all data join the **Data** section of the settings, next to export and import.
+- In system mode, the sidebar no longer has a light / dark button: the system decides.
+- A settings section's page is reserved for Pro mode; turning Pro mode on or off switches from one presentation to the other.
 
-## v0.35.1 : réglages Pro sans clignotement (8 nov. 2026)
+## v0.35.1: Pro settings without flicker (8 Nov 2026)
 
-- Correction : en mode Pro, les réglages s'ouvrent directement sur leur section et leur barre latérale, sans afficher d'abord la page simple.
+- Fix: in Pro mode, the settings open directly on their section and their sidebar, without first displaying the simple page.
 
-## v0.35.0 : réglages en sections (8 nov. 2026)
+## v0.35.0: settings in sections (8 Nov 2026)
 
-- Les réglages sont rangés en sections : **Général**, **Apparence**, **Éditeur**, **Données**, **Mode Pro**.
-- En mode Pro, la barre latérale devient le menu des réglages, avec une page par section.
+- The settings are arranged in sections: **General**, **Appearance**, **Editor**, **Data**, **Pro mode**.
+- In Pro mode, the sidebar becomes the settings menu, with one page per section.
 
-## v0.34.0 (8 nov. 2026)
+## v0.34.0 (8 Nov 2026)
 
-- Même commit que la v0.33.5, rien de plus. Les réglages en sections arrivent en v0.35.0.
+- Same commit as v0.33.5, nothing more. The settings in sections arrive in v0.35.0.
 
-## v0.33.5 : titre renommé partout (8 nov. 2026)
+## v0.33.5: title renamed everywhere (8 Nov 2026)
 
-- Correction : une note renommée affiche son nouveau titre dans le graphe, les notes liées et les suggestions de `[[`, sans recharger la page.
+- Fix: a renamed note shows its new title in the graph, the linked notes and the `[[` suggestions, without reloading the page.
 
-## v0.33.4 : défilement au-dessus du mini-graphe (8 nov. 2026)
+## v0.33.4: scrolling above the mini-graph (8 Nov 2026)
 
-- La molette au-dessus du graphe du panneau fait défiler le panneau ; ⌘ (ou Ctrl) + molette zoome.
+- The wheel above the panel's graph scrolls the panel; ⌘ (or Ctrl) + wheel zooms.
 
-## v0.33.3 : icônes du mini-graphe (8 nov. 2026)
+## v0.33.3: mini-graph icons (8 Nov 2026)
 
-- Les icônes du graphe du panneau cachent les traits qui passent dessous.
+- The icons of the panel's graph hide the lines that pass beneath them.
 
-## v0.33.2 : mini-graphe en bas du panneau (8 nov. 2026)
+## v0.33.2: mini-graph at the bottom of the panel (8 Nov 2026)
 
-- Le graphe du panneau de contexte passe en bas. Chaque note y est une icône ; la survoler ouvre la même fiche que sur la page Graphe.
+- The context panel's graph moves to the bottom. Each note is an icon there; hovering it opens the same card as on the Graph page.
 
-## v0.33.1 : mini-graphe à jour (8 nov. 2026)
+## v0.33.1: mini-graph up to date (8 Nov 2026)
 
-- Correction : un `[[lien]]` ajouté ou retiré met à jour le graphe et les notes liées de la note.
+- Fix: a `[[link]]` added or removed updates the note's graph and linked notes.
 
-## v0.33.0 : graphe des voisins (8 nov. 2026)
+## v0.33.0: neighbor graph (8 Nov 2026)
 
-- Le panneau de contexte dessine le graphe de la note et de ses voisines : les notes qui partagent avec elle un `[[lien]]` ou un tag, et les liens entre elles.
+- The context panel draws the graph of the note and its neighbors: the notes that share a `[[link]]` or a tag with it, and the links between them.
 
-## v0.32.0 : panneau de contexte (8 nov. 2026)
+## v0.32.0: context panel (8 Nov 2026)
 
-- En mode Pro, sur grand écran, un panneau à droite de la note affiche son **plan** (un clic sur un titre y mène) et ses **notes liées** : liens, rétroliens, mêmes tags. Elles quittent alors le pied de la note.
-- Le mode focus cache le panneau.
+- In Pro mode, on a large screen, a panel to the right of the note shows its **outline** (a click on a heading leads there) and its **linked notes**: links, backlinks, same tags. They then leave the note's footer.
+- The focus mode hides the panel.
 
-## v0.31.0 : mode Pro, mode focus (8 nov. 2026)
+## v0.31.0: Pro mode, focus mode (8 Nov 2026)
 
-- Un **mode Pro** s'active dans les Réglages. Il est rangé sur le compte (`PATCH /api/me`, `pro`) et suit d'un appareil à l'autre.
-- Première fonction Pro : le **mode focus** ne laisse que la note à l'écran (bouton sous la note, ou ⌘.).
-- Pour une base existante : `ALTER TABLE users ADD COLUMN IF NOT EXISTS pro boolean NOT NULL DEFAULT false`.
+- A **Pro mode** is turned on in the Settings. It is stored on the account (`PATCH /api/me`, `pro`) and follows from one device to another.
+- First Pro feature: the **focus mode** leaves only the note on screen (button under the note, or ⌘.).
+- For an existing database: `ALTER TABLE users ADD COLUMN IF NOT EXISTS pro boolean NOT NULL DEFAULT false`.
 
-## v0.30.0 : cartes de lien (8 nov. 2026)
+## v0.30.0: link cards (8 Nov 2026)
 
-- Un lien web ou une adresse mail s'affiche en **hyperlien**, en **mini** carte ou en **large** carte, comme dans Apple Notes. Un clic sur le lien propose les trois tailles et « Ouvrir le lien ».
-- Un nouveau lien, collé ou ajouté, est une mini carte. Une adresse mail tapée, collée ou donnée au bouton de lien devient un lien `mailto:`.
-- La taille est le titre du lien markdown (`[Texte](https://… "mini")`) : la note reste du markdown lisible ailleurs. Aucun appel réseau : la carte montre le texte, le domaine et l'icône du site.
+- A web link or an email address is displayed as a **hyperlink**, a **mini** card or a **large** card, as in Apple Notes. A click on the link offers the three sizes and "Open link".
+- A new link, pasted or added, is a mini card. An email address typed, pasted or given to the link button becomes a `mailto:` link.
+- The size is the markdown link's title (`[Texte](https://… "mini")`): the note stays markdown readable elsewhere. No network call: the card shows the text, the domain and the site's icon.
 
-## v0.29.0 : titre de l'onglet (8 nov. 2026)
+## v0.29.0: tab title (8 Nov 2026)
 
-- L'onglet du navigateur affiche « Notes - <titre> » de la note, du dossier ou du tag ouvert.
+- The browser tab shows "Notes - <title>" of the open note, folder or tag.
 
-## v0.28.8 : lien Graphe en haut (8 nov. 2026)
+## v0.28.8: Graph link at the top (8 Nov 2026)
 
-- Le lien **Graphe** est sous la recherche, en haut de la barre latérale, toujours visible.
+- The **Graph** link is under the search, at the top of the sidebar, always visible.
 
-## v0.28.7 : gros imports et exports (8 nov. 2026)
+## v0.28.7: large imports and exports (8 Nov 2026)
 
-- Correction : un gros import ou export n'est plus coupé au bout de 30 s.
+- Fix: a large import or export is no longer cut after 30 s.
 
-## v0.28.6 : purge des sessions (8 nov. 2026)
+## v0.28.6: session purge (8 Nov 2026)
 
-- Le serveur efface les sessions expirées à sa purge de chaque heure.
+- The server deletes expired sessions in its hourly purge.
 
-## v0.28.5 : attente par appareil derrière `tailscale serve` (8 nov. 2026)
+## v0.28.5: per-device wait behind `tailscale serve` (8 Nov 2026)
 
-- Quand l'API n'est publiée que sur la boucle locale, `notes serve` se fie à `X-Forwarded-For` sans réglage à penser.
+- When the API is published only on the loopback, `notes serve` trusts `X-Forwarded-For` with no setting to think about.
 
-## v0.28.4 : tests de déconnexion (8 nov. 2026)
+## v0.28.4: logout tests (8 Nov 2026)
 
-- Tests : un appareil perdu reste déconnecté après l'expiration de sa session ou un changement de mot de passe.
+- Tests: a lost device stays logged out after its session expires or a password change.
 
-## v0.28.3 : un mauvais mot de passe ne bloque que son appareil (8 nov. 2026)
+## v0.28.3: a wrong password only blocks its device (8 Nov 2026)
 
-- Correction : l'attente après plusieurs mauvais mots de passe ne bloque plus que l'appareil qui s'est trompé.
+- Fix: the wait after several wrong passwords now blocks only the device that made the mistake.
 
-## v0.28.2 : la CI construit l'image (8 nov. 2026)
+## v0.28.2: the CI builds the image (8 Nov 2026)
 
-- La CI construit l'image du serveur et la lance : un Dockerfile cassé échoue avant la version.
+- The CI builds the server image and runs it: a broken Dockerfile fails before the release.
 
-## v0.28.1 : `go install` (8 nov. 2026)
+## v0.28.1: `go install` (8 Nov 2026)
 
-- La CLI s'installe avec `go install github.com/cyril-fl/notes/notes-go@latest`. Voir le README de `notes-go`.
+- The CLI installs with `go install github.com/cyril-fl/notes/notes-go@latest`. See the `notes-go` README.
 
-## v0.28.0 : noms des images chiffrés (8 nov. 2026)
+## v0.28.0: image names encrypted (8 Nov 2026)
 
-- Les noms des images sont chiffrés à leur tour. Restent en clair : les dates et l'arborescence.
+- Image names are encrypted in turn. Still in the clear: dates and the tree.
 
-## v0.27.1 : tri des accents (8 nov. 2026)
+## v0.27.1: accent sorting (8 Nov 2026)
 
-- Les listes, la recherche et les tags trient les noms accentués à côté de leur lettre de base (`École` près de `Ecole`), et plus vite sur les gros comptes.
+- Lists, search and tags sort accented names next to their base letter (`École` near `Ecole`), and faster on large accounts.
 
-## v0.27.0 : image Docker, suggestions de tags (7 nov. 2026)
+## v0.27.0: Docker image, tag suggestions (7 Nov 2026)
 
-- Chaque version publie une image du serveur sur ghcr.io, lancée par `compose.prod.yaml`. Voir le README.
-- `notes serve --web` sert aussi l'app web, sur la même origine que l'API.
-- Taper `#` dans une note propose les tags existants.
+- Each version publishes a server image on ghcr.io, run by `compose.prod.yaml`. See the README.
+- `notes serve --web` also serves the web app, on the same origin as the API.
+- Typing `#` in a note suggests the existing tags.
 
-## v0.26.0 : tout est chiffré, titres et tags compris (7 nov. 2026)
+## v0.26.0: everything is encrypted, titles and tags included (7 Nov 2026)
 
-- Les titres des notes, les noms des dossiers et les tags sont chiffrés dans la base, et les images dans Silo, chacun par la clé de son compte.
-- Pour retrouver un nom et le garder unique, la base garde une empreinte HMAC du nom en minuscules. Les chemins, les tris et la recherche se font dans l'API.
-- Restent en clair : les noms des images, les dates et l'arborescence.
-- Dans une note, la barre d'outils et le pied restent en place : seul le texte défile.
-- La CI vérifie `swagger.yaml` et `api.d.ts`, puis lance les tests e2e. L'app passe de Node et pnpm à Bun.
+- Note titles, folder names and tags are encrypted in the database, and images in Silo, each by its account's key.
+- To find a name again and keep it unique, the database keeps an HMAC fingerprint of the lowercased name. Paths, sorting and search are done in the API.
+- Still in the clear: image names, dates and the tree.
+- In a note, the toolbar and the footer stay in place: only the text scrolls.
+- The CI checks `swagger.yaml` and `api.d.ts`, then runs the e2e tests. The app moves from Node and pnpm to Bun.
 
-## v0.25.0 : notes chiffrées (7 nov. 2026)
+## v0.25.0: encrypted notes (7 Nov 2026)
 
-- Le texte des notes et les snippets sont chiffrés dans la base (AES-256-GCM). Chaque compte a sa propre clé, elle-même chiffrée par le secret du serveur `NOTES_SECRET`. Une base, une sauvegarde ou un disque volés restent illisibles sans ce secret.
-- `notes rotate-secret` rechiffre les clés des comptes par un nouveau secret, sans toucher aux notes.
-- Ne sont pas encore chiffrés : les titres, les tags, les noms de dossiers et les images. Voir le README de `notes-go` (Chiffrement).
+- The text of notes and the snippets are encrypted in the database (AES-256-GCM). Each account has its own key, itself encrypted by the server secret `NOTES_SECRET`. A stolen database, backup or disk stays unreadable without this secret.
+- `notes rotate-secret` re-encrypts the accounts' keys with a new secret, without touching the notes.
+- Not yet encrypted: titles, tags, folder names and images. See the `notes-go` README (Encryption).
 
-## v0.24.0 : snippets (7 nov. 2026)
+## v0.24.0: snippets (7 Nov 2026)
 
-- Les **snippets** se créent dans les Réglages : du markdown nommé, dont les `#tags` deviennent ceux de la note où il arrive.
-- `;;` dans une note propose les snippets et insère celui choisi au curseur.
-- **T**, ou « Nouvelle note depuis un snippet » dans la palette, commence une note avec un snippet. Elle n'est créée qu'une fois qu'on y tape.
+- **Snippets** are created in the Settings: named markdown, whose `#tags` become those of the note where it lands.
+- `;;` in a note suggests the snippets and inserts the chosen one at the cursor.
+- **T**, or "New note from a snippet" in the palette, starts a note with a snippet. It is created only once you type in it.
 
-## v0.23.0 : attente après un mauvais mot de passe, avatar carré (7 nov. 2026)
+## v0.23.0: wait after a wrong password, square avatar (7 Nov 2026)
 
-- Après plusieurs mauvais mots de passe d'affilée, la connexion et le changement de mot de passe font attendre de plus en plus longtemps, comme un iPhone : rien jusqu'à 3 échecs, puis 30 s, 1 min, 5 min, 15 min, et 1 h dès 8.
-- L'avatar est recadré en carré et réduit à 256 px avant l'envoi.
-- `notes account purge` vide le compte connecté, une fois son nom tapé.
+- After several wrong passwords in a row, login and password change make you wait longer and longer, like an iPhone: nothing up to 3 failures, then 30 s, 1 min, 5 min, 15 min, and 1 h from 8.
+- The avatar is cropped to a square and reduced to 256 px before being sent.
+- `notes account purge` empties the logged-in account, once its name is typed.
 
-## v0.22.0 : page Compte, zone de danger (7 nov. 2026)
+## v0.22.0: Account page, danger zone (7 Nov 2026)
 
-- L'avatar en bas de la barre latérale ouvre un menu : Compte, Réglages, Se déconnecter.
-- Page **Compte** : l'avatar (une image, les initiales sans elle), le nom et le mot de passe. Changer le mot de passe déconnecte les autres appareils.
-- **Zone de danger** dans les Réglages : supprime toutes les notes, dossiers, tags et images du compte, corbeille comprise. Le compte et ses réglages restent.
-- `make purge` vide tous les comptes après une sauvegarde.
+- The avatar at the bottom of the sidebar opens a menu: Account, Settings, Log out.
+- **Account** page: the avatar (an image, the initials without it), the name and the password. Changing the password logs out the other devices.
+- **Danger zone** in the Settings: deletes all the account's notes, folders, tags and images, trash included. The account and its settings stay.
+- `make purge` empties all the accounts after a backup.
 
-## v0.21.0 : images dans les notes, thèmes lisibles (7 nov. 2026)
+## v0.21.0: images in notes, readable themes (7 Nov 2026)
 
-- Coller ou glisser une image (PNG, JPEG, GIF, WebP, 20 Mo au plus) dans une note l'y insère. Elle est rangée dans Silo, un stockage S3 lancé par `make up`.
-- Une image suit sa note dans la corbeille, et part avec elle quand la note est effacée pour de bon.
-- L'export met les images dans `_files/`, l'import reprend celles qu'une note cite par un chemin relatif. `make backup` les sauvegarde aussi.
-- Chaque thème atteint le contraste WCAG AA, en clair comme en sombre, et sa couleur se voit sur la ligne active et les dossiers. En mode clair, les pages restent blanches.
+- Pasting or dragging an image (PNG, JPEG, GIF, WebP, 20 MB at most) into a note inserts it there. It is stored in Silo, an S3 storage launched by `make up`.
+- An image follows its note into the trash, and leaves with it when the note is erased for good.
+- The export puts the images in `_files/`, the import takes back those that a note cites by a relative path. `make backup` backs them up too.
+- Each theme reaches WCAG AA contrast, in light as in dark, and its color shows on the active line and the folders. In light mode, the pages stay white.
 
-## v0.20.1 : liens tapés à la main (7 nov. 2026)
+## v0.20.1: hand-typed links (7 Nov 2026)
 
-- Correction : un `[[lien]]` tapé à la main s'affiche relié dès que l'API l'a résolu, sans recharger la page.
+- Fix: a hand-typed `[[link]]` is displayed linked as soon as the API has resolved it, without reloading the page.
 
-## v0.20.0 : favoris depuis la CLI (7 nov. 2026)
+## v0.20.0: favorites from the CLI (7 Nov 2026)
 
-- `notes edit folder <dossier> --pin` met un dossier en favori, `--unpin` l'en retire.
+- `notes edit folder <folder> --pin` makes a folder a favorite, `--unpin` removes it.
 
-## v0.19.0 : thèmes, mode clair ou sombre, corbeille par compte (7 nov. 2026)
+## v0.19.0: themes, light or dark mode, trash per account (7 Nov 2026)
 
-- Six thèmes de couleurs, choisis d'un clic sur leur miniature dans les Réglages : Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest. Voir [Thème](Thème).
-- Le mode clair, sombre ou celui du système devient un réglage à part.
-- Durée de conservation de la corbeille par compte : 7, 30, 90, 365 jours ou jamais. Le serveur purge chaque compte selon la sienne.
-- Le thème, le mode, la vue (liste ou mosaïque) et la corbeille sont rangés sur le compte (`PATCH /api/me`) : ils suivent d'un appareil à l'autre.
-- La CLI prend ses couleurs dans une seule palette, et affiche le markdown d'une note avec.
+- Six color themes, chosen with a click on their thumbnail in the Settings: Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest. See [Theme](Theme).
+- Light, dark or system mode becomes a separate setting.
+- Trash retention per account: 7, 30, 90, 365 days or never. The server purges each account according to its own.
+- The theme, the mode, the view (list or tiles) and the trash are stored on the account (`PATCH /api/me`): they follow from one device to another.
+- The CLI takes its colors from a single palette, and displays a note's markdown with it.
 
-## v0.18.0 : français et anglais (7 nov. 2026)
+## v0.18.0: French and English (7 Nov 2026)
 
-- L'app existe en français et en anglais. La langue se choisit dans les Réglages et se range sur le compte (`PATCH /api/me`, `locale`).
-- Icônes Reicon, celles de Lucide là où Reicon n'en a pas.
+- The app exists in French and English. The language is chosen in the Settings and stored on the account (`PATCH /api/me`, `locale`).
+- Reicon icons, those of Lucide where Reicon has none.
 
-## v0.17.0 : comptes et connexion (7 nov. 2026)
+## v0.17.0: accounts and login (7 Nov 2026)
 
-- Chaque note, dossier et tag appartient à un compte ; un compte ne voit jamais ceux des autres.
-- Comptes créés par la CLI (`notes user add`), connexion dans l'app (page de connexion, déconnexion dans Réglages) et dans la CLI (`notes login`).
-- Mot de passe oublié : `notes reset-password <nom>` sur le serveur.
-- Sur une base existante, le premier compte créé reprend toutes les notes.
+- Each note, folder and tag belongs to an account; an account never sees those of the others.
+- Accounts created by the CLI (`notes user add`), login in the app (login page, logout in Settings) and in the CLI (`notes login`).
+- Forgotten password: `notes reset-password <name>` on the server.
+- On an existing database, the first account created takes over all the notes.
 
-## v0.16.0 : < > & enregistrés tels quels (7 nov. 2026)
+## v0.16.0: < > & saved as they are (7 Nov 2026)
 
-- Correction ([#1](https://github.com/cyril-fl/notes/issues/1)) : l'éditeur enregistrait `<`, `>` et `&` sous forme d'entités HTML (`&lt;`, `&gt;`, `&amp;`), ce qui abîmait le texte, le titre et la recherche.
-- `notes sync-entities` répare les notes enregistrées avant la correction.
+- Fix ([#1](https://github.com/cyril-fl/notes/issues/1)): the editor saved `<`, `>` and `&` as HTML entities (`&lt;`, `&gt;`, `&amp;`), which damaged the text, the title and the search.
+- `notes sync-entities` repairs the notes saved before the fix.
 
-## v0.15.0 : zoom du graphe, sélection multiple (7 nov. 2026)
+## v0.15.0: graph zoom, multiple selection (7 Nov 2026)
 
-- Graphe : zoom à la molette, au pincement ou par boutons, et « Recentrer ».
-- Dossiers : sélection multiple (⌘-clic, ⇧-clic) pour déplacer ou supprimer plusieurs éléments.
-- Corbeille : suppression définitive d'un seul élément (`DELETE /api/trash/{id}`).
-- Les tests de bout en bout ne laissent plus rien derrière eux ; nouveaux parcours glisser-déposer et corbeille.
+- Graph: zoom with the wheel, by pinching or with buttons, and "Recenter".
+- Folders: multiple selection (⌘-click, ⇧-click) to move or delete several items.
+- Trash: permanent deletion of a single item (`DELETE /api/trash/{id}`).
+- The end-to-end tests no longer leave anything behind; new drag-and-drop and trash journeys.
 
-## v0.14.0 : favoris, menu des tags, barre réduite (7 nov. 2026)
+## v0.14.0: favorites, tag menu, collapsed bar (7 Nov 2026)
 
-- Un dossier se met en favori par clic droit et apparaît sous « Favoris » dans la barre latérale.
-- Clic droit sur un tag de la barre latérale : renommer, supprimer (avec confirmation).
-- Repliée, la barre latérale reste à l'écran sous forme de barre d'icônes.
-- Réglages : l'import se fait dans le dossier choisi (`POST /api/import?parent=`).
+- A folder is made a favorite by right click and appears under "Favorites" in the sidebar.
+- Right click on a tag in the sidebar: rename, delete (with confirmation).
+- When collapsed, the sidebar stays on screen as an icon bar.
+- Settings: import goes into the chosen folder (`POST /api/import?parent=`).
 
-## v0.13.0 : page Réglages, export et import depuis l'app (7 nov. 2026)
+## v0.13.0: Settings page, export and import from the app (7 Nov 2026)
 
-- Nouvelle page Réglages, avec Exporter (zip de `.md`) et Importer (zip).
-- API : `GET /api/export` et `POST /api/import`.
+- New Settings page, with Export (zip of `.md`) and Import (zip).
+- API: `GET /api/export` and `POST /api/import`.
 
-## v0.12.0 : export et import en markdown (7 nov. 2026)
+## v0.12.0: markdown export and import (7 Nov 2026)
 
-- `notes export <répertoire> [dossier]` écrit les notes en fichiers `<titre>.md`, un répertoire par dossier. Les liens redeviennent `[[Titre]]`.
-- `notes import <répertoire> [--parent dossier]` ajoute un répertoire de `.md` (un export, un vault Obsidian…), tout ou rien. Un texte sans titre prend le nom de son fichier.
+- `notes export <directory> [folder]` writes the notes as `<title>.md` files, one directory per folder. Links become `[[Titre]]` again.
+- `notes import <directory> [--parent folder]` adds a directory of `.md` files (an export, an Obsidian vault…), all or nothing. A text without a title takes its file's name.
 
-## v0.11.0 : barre latérale adaptable, noms de dossier uniques (7 nov. 2026)
+## v0.11.0: adaptable sidebar, unique folder names (7 Nov 2026)
 
-- Barre latérale redimensionnable, repliable (⌘\\) et en tiroir sur mobile.
-- Deux dossiers d'un même dossier ne peuvent plus porter le même nom : l'API répond 409, l'app l'explique. Les doublons existants sont renommés `Nom (2)` au démarrage.
+- Resizable, collapsible (⌘\\) sidebar, a drawer on mobile.
+- Two folders in the same folder can no longer bear the same name: the API answers 409, the app explains it. Existing duplicates are renamed `Nom (2)` at startup.
 
-## v0.10.0 : clavier et accès rapide (7 nov. 2026)
+## v0.10.0: keyboard and quick access (7 Nov 2026)
 
-- Palette ⌘K : récentes, recherche, actions, thème. Raccourcis `/`, `N`, `⇧N`.
-- Notes épinglées (menu, page de la note, `notes edit note --pin`) et récentes dans la barre latérale.
-- Bouton thème clair / sombre, interface en français.
-- Tests de bout en bout dans Chrome (Playwright) : `make e2e`.
+- ⌘K palette: recent, search, actions, theme. Shortcuts `/`, `N`, `⇧N`.
+- Pinned notes (menu, the note's page, `notes edit note --pin`) and recent ones in the sidebar.
+- Light / dark theme button, interface in French.
+- End-to-end tests in Chrome (Playwright): `make e2e`.
 
-## v0.9.1 (7 nov. 2026)
+## v0.9.1 (7 Nov 2026)
 
-- Correction : un clic sur un `[[lien]]` ouvre bien la note.
+- Fix: a click on a `[[link]]` does open the note.
 
-## v0.9.0 : liens entre notes (7 nov. 2026)
+## v0.9.0: links between notes (7 Nov 2026)
 
-- `[[Titre]]` (ou `[[/Dossier/Titre]]`) relie deux notes. Dès qu'il désigne une seule note, le lien devient `[Titre](note:<id>)` et suit cette note par son id.
-- Liens et rétroliens sous chaque note, liens dans le graphe.
-- Dans l'éditeur, taper `[[` propose les notes, un clic sur un lien l'ouvre.
-- Nouvelle commande `notes sync-links` pour une base existante.
+- `[[Titre]]` (or `[[/Dossier/Titre]]`) links two notes. As soon as it designates a single note, the link becomes `[Titre](note:<id>)` and follows that note by its id.
+- Links and backlinks under each note, links in the graph.
+- In the editor, typing `[[` suggests the notes, a click on a link opens it.
+- New command `notes sync-links` for an existing database.
 
-## v0.8.1 : style plus léger (7 nov. 2026)
+## v0.8.1: lighter style (7 Nov 2026)
 
-- Gris chauds façon Notion, mode sombre plus profond et mieux contrasté.
-- Listes sans traits entre les lignes, icônes de dossier grises, tags en petites étiquettes plates.
-- Marges et arrondis réduits, titres de page en semi-gras.
+- Warm grays Notion-style, deeper and better-contrasted dark mode.
+- Lists without lines between rows, gray folder icons, tags as small flat labels.
+- Reduced margins and rounded corners, page titles in semi-bold.
 
-## v0.8.0 : titres tirés du contenu (6 nov. 2026)
+## v0.8.0: titles drawn from the content (6 Nov 2026)
 
-- Le titre d'une note est son premier titre markdown, sinon ses premiers mots. Voir [Titres et tags](Titres-et-tags).
-- L'éditeur n'a plus de champ titre.
-- **Incompatible** : l'API refuse `title` pour une note, la CLI n'a plus `--title` ni `--no-title` pour les notes.
-- Nouvelle commande `notes sync-titles` pour mettre à niveau une base existante.
+- A note's title is its first markdown heading, otherwise its first words. See [Titles and tags](Titles-and-tags).
+- The editor no longer has a title field.
+- **Incompatible**: the API refuses `title` for a note, the CLI no longer has `--title` nor `--no-title` for notes.
+- New command `notes sync-titles` to upgrade an existing database.
 
-## v0.7.0 : nouveau design (6 nov. 2026)
+## v0.7.0: new design (6 Nov 2026)
 
-- Design repris de la version précédente : panneaux flottants, gris neutres, bleu, polices Reddit Sans et Geist Mono servies par l'app.
-- Vue **mosaïque** en plus de la liste, dans les dossiers, la recherche et les tags.
-- Tags en pastilles en bas de la barre latérale, nombre de notes sur la page du tag.
-- Écrans vides expliqués, avec une action proposée.
-- Graphe : déplacement au glisser, sans barre de défilement.
-- Couleurs réglables par clé (voir [Thème](Thème)), pages en pleine largeur.
-- Renommer et supprimer un dossier passent par le clic droit.
+- Design taken from the previous version: floating panels, neutral grays, blue, Reddit Sans and Geist Mono fonts served by the app.
+- **Tile** view in addition to the list, in folders, search and tags.
+- Tags as pills at the bottom of the sidebar, note count on the tag page.
+- Empty screens explained, with an action offered.
+- Graph: moving by dragging, no scroll bar.
+- Colors adjustable by key (see [Theme](Theme)), full-width pages.
+- Renaming and deleting a folder go through the right click.
 
-## v0.6.0 : graphe des notes (5 nov. 2026)
+## v0.6.0: notes graph (5 Nov 2026)
 
-- Les notes reliées par leurs tags communs, dans l'app et par l'API.
+- Notes linked by their common tags, in the app and through the API.
 
-## v0.5.0 : web app (5 nov. 2026)
+## v0.5.0: web app (5 Nov 2026)
 
-- Dossiers avec glisser-déposer, éditeur avec enregistrement automatique, notes liées, pages tag, recherche et corbeille.
-- `make up` / `make down` lancent et arrêtent toute la stack depuis la racine.
+- Folders with drag and drop, editor with automatic saving, linked notes, tag pages, search and trash.
+- `make up` / `make down` start and stop the whole stack from the root.
 
-## v0.4.0 : tags tirés du texte (5 nov. 2026)
+## v0.4.0: tags drawn from the text (5 Nov 2026)
 
-- Les `#mots` du texte sont les tags de la note ; renommer ou supprimer un tag corrige le texte.
-- Commande `notes sync-tags`.
+- The `#words` of the text are the note's tags; renaming or deleting a tag fixes the text.
+- `notes sync-tags` command.
 
-## v0.3.0 : contrat OpenAPI (4 nov. 2026)
+## v0.3.0: OpenAPI contract (4 Nov 2026)
 
-- Contrat OpenAPI généré depuis les routes, route pour vider la corbeille.
+- OpenAPI contract generated from the routes, route to empty the trash.
 
-## v0.2.0 : API (2 nov. 2026)
+## v0.2.0: API (2 Nov 2026)
 
-- `notes serve` : API HTTP limitée à la machine et à l'origine de l'app, lancée dans Docker.
-- CLI complète : notes, dossiers, tags, déplacement, finder, graphe, recherche, récents, corbeille, chemins à la place des UUID, sortie `--json`.
+- `notes serve`: HTTP API limited to the machine and the app's origin, run in Docker.
+- Full CLI: notes, folders, tags, moving, finder, graph, search, recents, trash, paths instead of UUIDs, `--json` output.
 
-## v0.0.1 et v0.0.0 (oct. 2026)
+## v0.0.1 and v0.0.0 (Oct 2026)
 
-- Nouvelle architecture du projet, base de données et tables.
+- New project architecture, database and tables.

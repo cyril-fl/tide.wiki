@@ -1,59 +1,58 @@
 # Agents (MCP)
 
-En plus de l'app web et de la CLI, les notes d'un compte peuvent être confiées à un **agent** : un
-assistant comme Claude, qui cherche, lit, écrit et range les notes à la demande, en langage naturel.
-« Retrouve ma note sur les impôts », « range mes notes de réunion de novembre dans
-Travail/Réunions », « résume mes notes taguées `#recette` ».
+In addition to the web app and the CLI, an account's notes can be entrusted to an **agent**: an
+assistant like Claude, which searches, reads, writes and files the notes on demand, in natural language.
+"Find my note about taxes", "file my November meeting notes in
+Work/Meetings", "summarize my notes tagged `#recipe`".
 
-C'est la commande `notes mcp` de la CLI qui rend ça possible. MCP est le protocole par lequel un
-agent découvre les outils qu'on lui donne et les appelle. Ici, les outils, ce sont les notes.
+It is the CLI's `notes mcp` command that makes this possible. MCP is the protocol through which an
+agent discovers the tools it is given and calls them. Here, the tools are the notes.
 
-## Ce qu'un agent peut faire
+## What an agent can do
 
-| Il sait | Détail |
+| It can | Detail |
 |---|---|
-| Chercher | Dans le titre et le contenu, avec la ligne trouvée ; les notes récentes ; les notes d'un tag |
-| Lire | Le contenu d'une note, son chemin, ses tags ; le contenu d'un dossier ; la liste des tags ; l'historique des versions d'une note ; ses liens, rétroliens et notes de mêmes tags, et les liens cassés du compte ; les images (qu'il voit) et les pièces jointes |
-| Écrire | Créer une note en markdown (son premier titre devient le titre, ses `#tags` ses tags), réécrire une note, joindre un fichier, importer des fichiers markdown |
-| Ranger | Créer un dossier, le renommer, déplacer une note ou un dossier, renommer ou supprimer un tag, exporter en markdown |
-| Supprimer | Mettre une note ou un dossier à la corbeille, voir la corbeille, en ressortir un élément |
+| Search | In the title and the content, with the matching line; recent notes; the notes of a tag |
+| Read | A note's content, its path, its tags; a folder's content; the list of tags; a note's version history; its links, backlinks and notes with the same tags, and the account's broken links; images (which it sees) and attachments |
+| Write | Create a note in markdown (its first heading becomes the title, its `#tags` its tags), rewrite a note, attach a file, import markdown files |
+| File | Create a folder, rename it, move a note or a folder, rename or delete a tag, export to markdown |
+| Delete | Move a note or a folder to the trash, see the trash, take an item out of it |
 
-Il passe par le même code métier que l'app et la CLI : une note qu'il crée reçoit son titre, ses tags
-et ses liens exactement comme une note écrite à la main, et elle est chiffrée pareil.
+It goes through the same business code as the app and the CLI: a note it creates gets its title, its tags
+and its links exactly like a hand-written note, and it is encrypted the same way.
 
-Ce qu'il ne sait pas faire : lire le graphe complet (il en voit le voisinage note par note), toucher
-aux réglages et aux comptes, et vider la corbeille pour de bon.
+What it cannot do: read the full graph (it sees its neighborhood note by note), touch
+settings and accounts, and empty the trash for good.
 
-## Pour quel compte
+## For which account
 
-L'agent n'a ni compte ni mot de passe : il agit pour le **compte connecté sur la machine où il
-tourne**, celui de `notes login`. Une connexion, une seule fois, et l'agent en hérite.
+The agent has no account and no password: it acts for the **account logged in on the machine where it
+runs**, the one from `notes login`. Log in once, and the agent inherits it.
 
-Un agent qui ne peut pas se connecter là où il tourne (un conteneur, un agent hébergé) reçoit à la
-place un jeton par la variable `NOTES_SESSION`. `notes login --print-token`, lancé sur une machine où
-l'on peut se connecter, crée une session à part et affiche son jeton ; `notes logout` avec la même
-variable la coupe, sans toucher à celle de la machine. Ce jeton ouvre le compte entier : il se garde
-comme un mot de passe, dans les secrets de la plateforme de l'agent, jamais dans un fichier de
-configuration partagé ou versionné.
+An agent that cannot log in where it runs (a container, a hosted agent) receives a token
+through the `NOTES_SESSION` variable instead. `notes login --print-token`, run on a machine where
+you can log in, creates a separate session and prints its token; `notes logout` with the same
+variable cuts it off, without touching the machine's own. This token opens the whole account: keep it
+like a password, in the secrets of the agent's platform, never in a shared or versioned
+configuration file.
 
-Trois choses à savoir avant de s'en servir :
+Three things to know before using it:
 
-- **L'agent a tous les droits du compte**, y compris celui de mettre un dossier entier à la
-  corbeille. Il n'y a pas encore de mode lecture seule ni de compte réservé aux agents.
-- **Renommer ou supprimer un tag réécrit le texte des notes** qui le portent, sans passer par leur
-  historique, comme depuis l'app.
-- **Rien ne lui demande confirmation.** Un client qui fait valider chaque action avant de l'exécuter
-  est la bonne façon de commencer, et une sauvegarde avant une grosse réorganisation reste utile.
+- **The agent has all the rights of the account**, including that of moving a whole folder to the
+  trash. There is no read-only mode yet, nor an account reserved for agents.
+- **Renaming or deleting a tag rewrites the text of the notes** that carry it, without going through their
+  history, as from the app.
+- **Nothing asks it for confirmation.** A client that has each action validated before running it
+  is the right way to start, and a backup before a big reorganization remains useful.
 
-Rien n'est perdu pour autant : une suppression passe par la corbeille, et une note réécrite garde son
-texte précédent dans son historique. Mais la corbeille se vide d'elle-même passé le délai de
-rétention du compte.
+Nothing is lost for all that: a deletion goes through the trash, and a rewritten note keeps its
+previous text in its history. But the trash empties itself once the account's retention period has passed.
 
-## Mettre en place
+## Setting up
 
-L'agent ne tourne pas dans l'app : c'est un client MCP (Claude Code, Claude Desktop…) qui lance
-`notes mcp` sur une machine qui joint la base — en pratique le serveur, ou le poste depuis lequel la
-CLI est déjà utilisée.
+The agent does not run in the app: it is an MCP client (Claude Code, Claude Desktop...) that launches
+`notes mcp` on a machine that reaches the database — in practice the server, or the computer from which the
+CLI is already used.
 
-La mise en place, la déclaration chez le client et le détail des vingt-deux outils sont dans
-[MCP.md](https://github.com/cyril-fl/notes/blob/develop/notes-go/MCP.md), tenu à jour avec le code.
+The setup, the declaration with the client and the detail of the twenty-two tools are in
+[MCP.md](https://github.com/cyril-fl/notes/blob/develop/notes-go/MCP.md), kept up to date with the code.

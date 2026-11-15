@@ -1,27 +1,27 @@
 # Notes
 
-Prise de notes en markdown, un peu à la manière d'Obsidian : des notes rangées dans des dossiers, reliées entre elles par leurs `#tags`.
+Markdown note-taking, a bit like Obsidian: notes filed in folders, linked together by their `#tags`.
 
-Version actuelle : **v0.95.0**.
+Current version: **v0.95.0**.
 
-## Les pièces
+## The parts
 
-| Pièce | Rôle | Doc |
+| Part | Role | Doc |
 |---|---|---|
-| `notes-go` | CLI, API HTTP et serveur MCP en Go, sur PostgreSQL (ORM Bun) | [README](https://github.com/cyril-fl/notes/blob/develop/notes-go/README.md) |
-| `notes-app` | Web app en Nuxt et Nuxt UI, sans serveur : le navigateur appelle l'API | [README](https://github.com/cyril-fl/notes/blob/develop/notes-app/README.md) |
+| `notes-go` | CLI, HTTP API and MCP server in Go, on PostgreSQL (Bun ORM) | [README](https://github.com/cyril-fl/notes/blob/develop/notes-go/README.md) |
+| `notes-app` | Web app in Nuxt and Nuxt UI, serverless: the browser calls the API | [README](https://github.com/cyril-fl/notes/blob/develop/notes-app/README.md) |
 
-La CLI, l'API et le serveur MCP partagent le même code métier : une règle (titre, tags, corbeille…) s'applique pareil des trois côtés.
+The CLI, the API and the MCP server share the same business code: a rule (title, tags, trash...) applies the same way on all three sides.
 
-Toute la stack se lance depuis la racine du repo avec `make up` et s'arrête avec `make down`.
+The whole stack starts from the root of the repo with `make up` and stops with `make down`.
 
 ## Pages
 
-- [Application web](Application-web) : ce que fait l'app et comment s'en servir
-- [Titres et tags](Titres-et-tags) : comment une note reçoit son titre, ses tags et ses liens
-- [Agents](Agents) : confier ses notes à un agent, ce qu'il sait faire et pour quel compte
-- [Thème](Thème) : choisir un thème, en ajouter un, les polices
-- [Données](Données) : les tables de la base
-- [Versions](Versions) : ce que chaque version a apporté
+- [Web app](Web-app): what the app does and how to use it
+- [Titles and tags](Titles-and-tags): how a note gets its title, its tags and its links
+- [Agents](Agents): entrusting your notes to an agent, what it can do and for which account
+- [Theme](Theme): choosing a theme, adding one, the fonts
+- [Data](Data): the database tables
+- [Versions](Versions): what each version brought
 
-L'installation, les commandes de la CLI, les routes de l'API et la mise en place du serveur MCP sont dans les README, tenus à jour avec le code.
+Installation, the CLI commands, the API routes and the MCP server setup are in the READMEs, kept up to date with the code.

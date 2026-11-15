@@ -1,0 +1,141 @@
+# Data
+
+The database is PostgreSQL, the schema is created by the Go program at startup (models in `notes-go/app/shared/domain/`). This page follows v0.25.0.
+
+```mermaid
+erDiagram
+    users ||--o{ sessions : "logs in"
+    users ||--o{ invites : "invites"
+    users ||--o{ items : "owns"
+    users ||--o{ tags : "owns"
+    users ||--o{ files : "owns"
+    items ||--o{ items : "parent_id"
+    items ||--o| metadata_notes : "note"
+    items ||--o| metadata_folders : "folder"
+    metadata_notes ||--o{ notes_on_tags : ""
+    tags ||--o{ notes_on_tags : ""
+    metadata_notes ||--o{ notes_on_links : "source_id"
+    metadata_notes ||--o{ notes_on_links : "target_id"
+    metadata_notes ||--o{ notes_on_files : ""
+    metadata_notes ||--o{ note_versions : "versions"
+    files ||--o{ notes_on_files : ""
+
+    users {
+        uuid id PK
+        text name "unique, case-insensitive"
+        text password_hash
+        text data_key "notes key, encrypted by NOTES_SECRET"
+        text locale "fr | en"
+        text theme "notes, dracula..."
+        text color_mode "system | light | dark"
+        text view "list | grid"
+        text plan "base | pro, Standard or Advanced"
+        bool admin "creates, invites and deletes accounts"
+        int trash_retention_days "0 = never"
+        uuid avatar "id of a file, NULL = initials"
+        jsonb snippets "encrypted"
+        timestamp created_at
+    }
+    sessions {
+        uuid id PK
+        uuid user_id FK
+        text token_hash "unique"
+        timestamp created_at
+        timestamp expires_at
+    }
+    invites {
+        uuid id PK
+        uuid user_id FK "the inviting admin"
+        text token_hash "unique"
+        text token "encrypted by the admin's key, NULL for the old ones"
+        timestamp created_at
+        timestamp expires_at "7 days"
+        timestamp used_at "NULL = still usable"
+    }
+    items {
+        uuid id PK
+        uuid user_id FK
+        uuid parent_id FK "NULL = root"
+        text kind "note | folder"
+        text title "encrypted, NULL = untitled note"
+        text title_hash "HMAC fingerprint of the title"
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at "NULL = not in the trash"
+    }
+    metadata_notes {
+        uuid item_id PK
+        text content "markdown, encrypted"
+        bool readonly
+        bool pinned "pinned"
+    }
+    metadata_folders {
+        uuid item_id PK
+        bool pinned "favorite"
+    }
+    tags {
+        uuid id PK
+        uuid user_id FK
+        text value "encrypted"
+        text value_hash "HMAC fingerprint, unique per account"
+    }
+    notes_on_tags {
+        uuid tag_id PK
+        uuid note_id PK
+    }
+    notes_on_links {
+        uuid source_id PK
+        uuid target_id PK
+    }
+    files {
+        uuid id PK
+        uuid user_id FK
+        text name "encrypted, NULL for the oldest"
+        text content_type "image, pdf, zip, sound, video"
+        bigint size
+        timestamp created_at
+        timestamp orphaned_at "no longer cited since, NULL = cited"
+    }
+    notes_on_files {
+        uuid note_id PK
+        uuid file_id PK
+    }
+    note_versions {
+        uuid id PK
+        uuid item_id FK
+        text content "replaced markdown, encrypted"
+        uuid file_ids "cited images, in clear"
+        bool conflict "a text refused by a 409, kept"
+        timestamp created_at
+    }
+```
+
+## Tables
+
+| Table | Role |
+|---|---|
+| `users` | The accounts and their settings (v0.17.0; language in v0.18.0, other settings in v0.19.0, avatar in v0.22.0, snippets in v0.24.0, encryption key in v0.25.0, Advanced mode in v0.31.0, plan and admin in v0.59.0/v0.79.0). |
+| `sessions` | One login per device. The client keeps the token, the database only its fingerprint. |
+| `invites` | An admin's invitations (v0.79.0): a single-use link, valid for 7 days. |
+| `items` | Notes and folders in a single tree, by `parent_id`. A deletion fills `deleted_at`: the item is in the trash. |
+| `metadata_notes` | A note's content, encrypted, and its pinning. The title is in `items` and is read from the content. |
+| `metadata_folders` | A folder's favorite flag. |
+| `tags` | An account's tags, drawn from the `#words` of the notes. |
+| `notes_on_tags` | Which note carries which tag. |
+| `notes_on_links` | The resolved `[[links]]`: the note `source_id` points to the note `target_id`. |
+| `files` | An account's images (v0.21.0), and since v0.66.0 the PDFs, zips, sounds and videos attached to a note. The file itself is in Silo, under `<user_id>/<id>`; the app reads it through `GET /api/files/{id}`. |
+| `note_versions` | A note's old texts (v0.51.0): one version per writing session, at least one per hour, with no limit on the number since v0.59.0, encrypted like the content. Deleted with the note. |
+| `notes_on_files` | Which note cites which file. A file that no note cites anymore gets `orphaned_at`, and goes after the account's trash delay. |
+
+## Rules enforced by the database
+
+- An account name is unique, in any case.
+- A tag is unique within an account, in any case.
+- Two folders in the same folder do not carry the same name, in any case (`Projects` and `projects` clash). Folders in the trash do not count.
+- All reads filter by `user_id`: an account never sees another's data.
+
+## Encryption
+
+Since v0.25.0, the notes' text (`metadata_notes.content`) and the snippets (`users.snippets`) are encrypted in AES-256-GCM, with a key specific to each account. This key is stored in `users.data_key`, itself encrypted by the server secret `NOTES_SECRET`. Since v0.26.0, the titles (`items.title`, which also carry folder names), the tags (`tags.value`) and the images in Silo are too.
+
+An encrypted name cannot be compared in SQL. The database therefore keeps an HMAC fingerprint of the lowercase name (`items.title_hash`, `tags.value_hash`), computed with a key derived from the account's. The unique indexes on tags and folder names are on it, and it is how a tag or the note of a `[[link]]` is found. Paths, sorting and search are done in the API, after decryption. Since v0.28.0, the image names (`files.name`) too. Still in clear: the dates and the tree structure.
