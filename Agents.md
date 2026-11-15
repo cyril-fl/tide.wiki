@@ -56,3 +56,16 @@ CLI is already used.
 
 The setup, the declaration with the client and the detail of the twenty-two tools are in
 [MCP.md](https://github.com/cyril-fl/notes/blob/develop/notes-go/MCP.md), kept up to date with the code.
+
+## Reaching it from Claude on the web
+
+For a client that cannot launch `notes mcp` itself (Claude on the web or phone), the server exposes the MCP
+over HTTPS through a tunnel. Tested with Claude on 2026-11-15:
+
+- **Tailscale Funnel must be on port 443.** Claude does not reach another port (8443 was tried and fails).
+- **To try it, run the funnel in the foreground** (without `--bg`): it closes with `Ctrl+C`, so nothing stays
+  open to the internet after the test.
+- **If port 8081 is already taken** on the machine, the MCP container does not start (`address already in
+  use`). Set `NOTES_MCP_LISTEN` in `.env` to another local address and point the tunnel at it.
+
+The exact commands are in [MCP.md](https://github.com/cyril-fl/notes/blob/develop/notes-go/MCP.md).
