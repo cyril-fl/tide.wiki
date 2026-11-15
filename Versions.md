@@ -2,6 +2,45 @@
 
 Les commandes de mise à niveau citées plus bas (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) ont été retirées après la v0.17.0 : toutes les bases avaient été migrées.
 
+## v0.95.0 : fusionner une copie dans sa note (15 nov. 2026)
+
+- L'historique liste le texte actuel comme sa version la plus récente : toute note, même jamais modifiée ou tout juste importée, peut donc être copiée en une nouvelle note.
+- Une copie faite depuis l'historique se souvient de sa note d'origine : **Fusionner dans la note d'origine** y rapporte ses changements ligne à ligne ; les lignes changées des deux côtés ouvrent la fenêtre **Conflits** (**Garder la copie**, **Garder l'origine**, **Les deux**), qu'on peut annuler sans rien enregistrer. L'ancien texte de l'original reste dans son historique.
+- Le serveur dit seul quelle formule donne quelle fonctionnalité.
+
+## v0.94.0 : une recherche mieux classée (15 nov. 2026)
+
+- Une recherche liste d'abord les notes dont le titre contient le texte, puis celles dont un titre de section le contient, puis les plus citées (rétroliens de notes non supprimées), les plus récemment modifiées, et enfin par chemin. Aussi rapide qu'avant à 50 000 notes.
+
+## v0.93.0 : chercher et remplacer, formule Ultra, jetons d'API (15 nov. 2026)
+
+- **⌘F** dans une note cherche et remplace (occurrences surlignées, compteur, remplacer une ou toutes).
+- Depuis la palette ⌘K, **Remplacer dans toutes les notes** (formule **Ultra**), après confirmation du nombre exact de notes et d'occurrences ; les notes verrouillées restent telles quelles, chaque note changée garde une version de son texte d'avant.
+- Nouvelle formule **Ultra** (en plus de Standard et Avancé), choisie dans Réglages > Général, qui reprend aussi le réglage du mode avancé. Le serveur refuse les fonctions d'une formule que le compte n'a pas.
+- Les listes de la barre latérale (dont les tags) se masquent et se réordonnent dans Réglages > Apparence > Navigation, sur tous les appareils ; masquer les dossiers est Ultra.
+- Page Compte : jetons d'API, pour un script ou un agent, créés avec un nom et une durée, affichés une seule fois, révocables.
+- Les tuiles d'une page de tag montrent les dates de leurs notes, comme un dossier.
+- **Nouvelle note depuis un snippet** peut partir d'une note existante (« Depuis une note… »).
+
+## v0.92.0 : liens cassés plus rapides (15 nov. 2026)
+
+- Les liens cassés vérifient les titres de `[[Note#Titre]]` à partir de l'index des notes, sans les ouvrir.
+
+## v0.91.0 : la CLI devient un client de l'API (14 nov. 2026)
+
+- La CLI `notes` et le MCP passent par l'API du serveur, sans accès direct à la base ; les commandes d'administration sont dans le binaire serveur `notes-server`. Détails dans le README.
+
+## v0.90.0 : des listes plus rapides sur de gros comptes (14 nov. 2026)
+
+- Une recherche, une recherche enregistrée et une page de tag n'ouvrent que les notes de la page affichée ; les notes récentes répondent en 34 ms au lieu de 3,4 s ; les réponses de 2 Ko ou plus sont compressées.
+- Nouveau réglage (Apparence) : le nombre de notes aux mêmes tags montrées autour d'une note, 20, 50 (par défaut), 100 ou toutes, les autres étant comptées avec des liens vers leurs tags.
+- Le premier affichage du graphe d'un gros compte (plus de 6 000 notes) part d'un échantillon de 3 000 notes.
+
+## v0.89.3 : recherche, liens et import rapides à 50 000 notes (14 nov. 2026)
+
+- Une recherche répond en 10 ms au lieu de 0,6 à 1,7 s, créer une note en 20 ms, importer 1 000 notes en 33 s au lieu d'environ 15 min, les liens cassés en 0,6 s au lieu de 7 s. Chaque note garde un index de ses morceaux de texte et des titres que ses `[[liens]]` attendent ; une base mise à jour s'indexe une fois au démarrage du serveur.
+- Le menu `[[` interroge le serveur à mesure qu'on tape, sans télécharger la liste de toutes les notes.
+
 ## v0.89.2 : le graphe complet plus léger (14 nov. 2026)
 
 - Le graphe complet répond en environ 260 ms et 3,2 Mo sur 50 000 notes.

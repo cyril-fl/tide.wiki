@@ -10,7 +10,8 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 
 - l'**avatar** : une image PNG, JPEG, GIF ou WebP, recadrée en carré ; sans elle, les initiales ;
 - le **nom** qui sert à se connecter ;
-- le **mot de passe**, en donnant l'actuel. Les autres appareils sont déconnectés, celui-ci reste connecté.
+- le **mot de passe**, en donnant l'actuel. Les autres appareils sont déconnectés, celui-ci reste connecté ;
+- les **jetons d'API**, pour un script ou un agent : on nomme le jeton, on choisit sa durée (7, 30, 90 jours, 1 an ou sans limite), et il s'affiche une seule fois, avec un bouton pour le copier. Chaque jeton montre sa création, son dernier usage et son expiration, et se révoque après confirmation. Un jeton agit sur les notes, dossiers, tags et fichiers, mais ne gère pas le compte (ni jetons, ni mot de passe).
 
 ![La page Compte, avec un avatar](images/app-compte.png)
 
@@ -18,7 +19,7 @@ L'avatar en bas de la barre latérale (réduite ou non) ouvre un menu : **Compte
 
 ## Palette et raccourcis
 
-- **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte, actions (nouvelle note, nouveau dossier, importer, graphe, corbeille) et choix du mode clair ou sombre.
+- **⌘K** (ou `/`, ou le bouton **Rechercher**) ouvre la palette : notes récentes, recherche dans les titres et le texte (les notes dont le titre contient le texte d'abord, puis celles dont un titre de section le contient, puis les plus citées par des rétroliens, les plus récemment modifiées, et le chemin), actions (nouvelle note, nouveau dossier, importer, graphe, corbeille, et en formule Ultra **Remplacer dans toutes les notes**) et choix du mode clair ou sombre.
 
 ![Palette de commandes](images/app-palette.png)
 - **N** crée une note dans le dossier affiché, **T** une note qui commence par un snippet, **⇧N** un dossier, **⌘\\** replie la barre latérale. Ces touches ne réagissent pas pendant la saisie, ni dans un menu ouvert (menu `/`, clic droit).
@@ -32,7 +33,7 @@ Elle se redimensionne en tirant son bord (sa largeur est gardée d'une visite à
 - **Notes** : la racine. Les dossiers s'affichent en arbre en dessous.
 - **Favoris** : les dossiers mis en favori, en haut.
 - **Dossiers intelligents** (mode avancé) : sous les dossiers, chacun avec son icône ; ils se réordonnent par glisser-déposer. Un dossier intelligent est une recherche rejouée à chaque ouverture : des tags (n'importe lequel ou tous), des dossiers inclus ou exclus, des dates de création et de modification, un texte. Il se crée depuis **Dossier intelligent** dans le menu de création de la racine, se modifie ou se supprime dans Réglages > Dossiers intelligents.
-- Réglages > Apparence choisit d'afficher ou non les listes **Favoris**, **Épinglées**, **Récentes** et **Dossiers intelligents**.
+- Réglages > Apparence > **Navigation** (formule Avancé) choisit d'afficher ou non les listes **Favoris**, **Épinglées**, **Récentes**, **Dossiers**, **Dossiers intelligents** et **Tags**, et leur ordre (bouton **Déplacer**) ; masquer les dossiers demande la formule Ultra. Ce choix suit le compte d'un appareil à l'autre.
 - **Tags** : en bas, sous forme de pastilles. Un clic ouvre la page du tag ; un clic droit propose de le renommer ou de le supprimer (après confirmation, car le tag est aussi effacé du texte de ses notes).
 - **Corbeille**, **Réglages**, **Mode clair / sombre** et **Nouveau dossier**, tout en bas. En mode système, pas de bouton clair / sombre : c'est le système qui décide.
 
@@ -74,7 +75,8 @@ L'onglet du navigateur affiche « Notes - » suivi du titre de la note, du dossi
 - Le **cadenas** en bas de la note la verrouille en lecture seule (« Verrouiller en lecture seule ») : le texte ne se modifie plus, ni dans l'éditeur ni en mode source, sa barre d'outils disparaît, et « Renommer » de la palette est refusé. Un nouveau clic la déverrouille. Pour éviter qu'un appui maladroit sur le téléphone modifie une note de référence. La note verrouillée porte un petit cadenas dans son dossier (carte ou liste), dans **Épinglées**, dans **Récentes** et dans la palette de recherche.
 
 ![Un dossier en grille : la note verrouillée porte un cadenas sur sa carte](images/app-note-verrouillee.png)
-- Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags**. En mode avancé, sur grand écran, elles passent dans le panneau de contexte.
+- **⌘F** cherche dans le texte de la note ouverte (éditeur riche) : chaque occurrence est surlignée, un compteur (« 3/12 ») la situe, et on remplace une occurrence ou toutes.
+- Sous la note : ses **Liens**, ses **Rétroliens** (les notes qui la citent) et les notes aux **Mêmes tags** (Réglages > Apparence > **Notes aux mêmes tags** : 20, 50 par défaut, 100 ou toutes ; les autres sont comptées, avec des liens vers leurs tags). En mode avancé, sur grand écran, elles passent dans le panneau de contexte.
 
 ![Une note ouverte, avec un lien et ses tags](images/app-note.png)
 
@@ -110,7 +112,7 @@ Le menu de l'avatar en bas de la barre latérale (ou « Réglages » dans la pal
 
 Ils se répartissent en sections :
 
-- **Général** : le compte connecté, avec un lien vers la page Compte, la langue (français ou anglais), et pour un admin la version du serveur.
+- **Général** : le compte connecté, avec un lien vers la page Compte, la langue (français ou anglais), la formule (voir [Mode avancé](#mode-avancé)), et pour un admin la version du serveur.
 - **Apparence** : le thème, choisi d'un clic sur sa miniature (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest), et le mode (système, clair, sombre). Voir [Thème](Thème).
 - **Éditeur** : les **snippets**, du markdown nommé, ajouté, modifié ou supprimé ici. Il s'insère dans une note avec `;;`, ou donne le texte de départ d'une nouvelle note (**T**, ou « Nouvelle note depuis un snippet » dans la palette) ; cette note n'est créée qu'une fois qu'on y tape. Un `#tag` du snippet devient un tag de la note.
 - **Données** :
@@ -125,7 +127,7 @@ Ils se répartissent en sections :
   - **Zone de danger** : supprime pour de bon toutes les notes, dossiers, tags et images du compte, corbeille comprise, après confirmation. Le compte et ses réglages restent.
 - **Dossiers intelligents** (mode avancé) : la liste des dossiers intelligents, chacun modifiable ou supprimable.
 - **Liens** : les liens en attente et ambigus, un `[[Note#Titre]]` dont la note visée n'a pas ce titre, et les fichiers cités que le serveur n'a plus, pour toutes les notes du compte.
-- **Mode avancé** : la [formule](#mode-avancé) du compte, Standard ou Avancé, choisie dans des onglets, et un tableau qui les compare fonctionnalité par fonctionnalité, rangées en Affichage, Édition, Navigation et Données ; le badge « Actuel » marque la formule du compte.
+- La **formule** du compte, Standard, Avancé ou Ultra, se choisit dans Général, dans des onglets, avec un tableau qui les compare fonctionnalité par fonctionnalité, rangées en Affichage, Édition, Navigation et Données ; le badge « Actuel » marque la formule du compte.
 
 ![Le tableau comparatif des formules Standard et Avancé](images/app-formules.png)
 - **Utilisateurs** (compte admin seulement) : les comptes du serveur (recherche, suppression après confirmation) et les invitations en cours, chacune avec son lien à copier et une date d'expiration ; **Inviter** en crée une nouvelle, valable 7 jours, à usage unique. Pour un mot de passe oublié, **Réinitialiser le mot de passe** crée un nouveau mot de passe, affiché une seule fois (à transmettre à la personne), et déconnecte tous ses appareils.
@@ -138,12 +140,12 @@ Ils se répartissent en sections :
 
 ## Mode avancé
 
-La formule **Avancé** du compte (Réglages > Mode avancé, Standard par défaut) ajoute des outils pour un usage avancé. Elle se range sur le compte : elle suit d'un appareil à l'autre. Les blocs de code colorés et les tableaux ou encadrés déjà écrits restent lisibles et modifiables en Standard ; seule leur insertion reste réservée à l'Avancé.
+La formule **Avancé** du compte (Réglages > Général, Standard par défaut ; **Ultra** ajoute le remplacement dans toutes les notes et le masquage des dossiers de la barre latérale) ajoute des outils pour un usage avancé. Elle se range sur le compte : elle suit d'un appareil à l'autre. Les blocs de code colorés et les tableaux ou encadrés déjà écrits restent lisibles et modifiables en Standard ; seule leur insertion reste réservée à l'Avancé.
 
 - **Panneau de contexte** : sur grand écran (1024 px et plus), un panneau à droite de la note affiche :
   - son **plan**, les titres de la note ; un clic sur l'un d'eux y mène ;
   - ses **notes liées** : liens, rétroliens (avec la ligne qui porte le lien) et mêmes tags, qui quittent alors le pied de la note ;
-  - son **historique** : les versions de la note, repliable comme les notes liées. La plus récente est le texte actuel, datée de son dernier enregistrement : une note jamais modifiée, une note importée par exemple, en a donc déjà une. Les suivantes sont les anciens textes, une par séance d'écriture (une pause de 15 minutes la clôt) et au moins une par heure, sans limite de nombre. Un clic sur une version l'affiche ; **Comparer**, **Nouvelle note depuis cette version** et **Restaurer cette version** sont des icônes avec une bulle d'aide. Restaurer remet le texte dans la note, comme une frappe (enregistré, annulable par **⌘Z**) ; une nouvelle note reprend le texte et les tags de la version. Sur le texte actuel, seule **Nouvelle note depuis cette version** est active. Sur téléphone, sans panneau, l'historique est sous le texte ;
+  - son **historique** : les versions de la note, repliable comme les notes liées. La plus récente est le texte actuel, datée de son dernier enregistrement : une note jamais modifiée, une note importée par exemple, en a donc déjà une. Les suivantes sont les anciens textes, une par séance d'écriture (une pause de 15 minutes la clôt) et au moins une par heure, sans limite de nombre. Un clic sur une version l'affiche ; **Comparer**, **Nouvelle note depuis cette version** et **Restaurer cette version** sont des icônes avec une bulle d'aide. Restaurer remet le texte dans la note, comme une frappe (enregistré, annulable par **⌘Z**) ; une nouvelle note reprend le texte et les tags de la version. Sur le texte actuel, seule **Nouvelle note depuis cette version** est active. Une note créée ainsi se souvient de son original : **Fusionner dans la note d'origine** y rapporte ses changements, ligne à ligne depuis le texte dont la copie est partie. Si la copie et l'original ont changé au même endroit, la fenêtre **Conflits** laisse choisir pour chaque ligne **Garder la copie**, **Garder l'origine** ou **Les deux** ; rien n'est enregistré si on annule, et l'ancien texte de l'original reste dans son historique. La fusion est refusée si l'original est supprimé ou verrouillé. Sur téléphone, sans panneau, l'historique est sous le texte ;
   - en bas, le **graphe** de la note et de ses voisines (les notes qui partagent avec elle un `[[lien]]` ou un tag). Chaque note y est une icône ; la survoler ouvre sa fiche, comme sur la page Graphe. La molette fait défiler le panneau, ⌘ (ou Ctrl) + molette zoome. Un lien ajouté ou retiré, ou une note renommée, s'y voit sans recharger.
 - **Mode focus** : le bouton en bas à droite de la note, ou **⌘.**, ne laisse que la note à l'écran, sans barre latérale ni panneau. Il se coupe de la même façon, ou en changeant de page.
 - **Menu `/`** : taper `/` au début d'un mot ouvre un menu sous le curseur pour changer la ligne en texte, citation, bloc de code, séparateur, tableau, formule ou diagramme, avec des sous-menus **Titres** (1 à 3), **Listes** (à puces, numérotée, tâches) et **Encadrés**. On s'y déplace à la souris, aux flèches ou en tapant la première lettre d'une entrée ; le choix efface le `/`, **Retour arrière** l'efface et ferme le menu, un deuxième `/` s'écrit (`//`), **Échap** le laisse dans le texte. Dans un bloc de code, `/` reste du texte.
