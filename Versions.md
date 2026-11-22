@@ -2,6 +2,120 @@
 
 The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
 
+## v1.25.0: move from the right-click menu (22 Nov 2026)
+
+- The right-click menu of a note or folder moves it to a folder picked in a searchable list; **⌘Z** brings it back.
+- A note found in the ⌘K palette has that same menu, from its **…** button, a right-click or **→** once the text is typed.
+
+## v1.24.0: tabs in both panels, selection in the footer (22 Nov 2026)
+
+- Each panel of the split view has its tab bar (close, close others, close all, drag); a `[[link]]` of the second panel opens there, ⌘-click in the first one.
+- In a folder, the selection's actions sit in the footer with a searchable **Move to…** list; **⌘A** selects every item.
+- **⌘Z** takes back the last move or deletion, **⌘Y** (or ⌘⇧Z) does it again, outside a field or the editor.
+
+## v1.23.1: server logs (22 Nov 2026)
+
+- The server logs internal errors and slow or failing requests, with status and duration.
+
+## v1.23.0: tag pages and note previews (22 Nov 2026)
+
+- The sidebar's tags filter a tag page: a click includes a tag, a second excludes it, a third leaves it; the filter lives in the address.
+- A tag page's header has a menu (export its notes, create a smart folder from its tags, rename or delete a single tag) and a **+** opening a new note with the included tags.
+- Note tiles show the start of their text in folders, tags and smart folders; an Ultra setting of the Appearance section (on by default) turns it off.
+- In a note, a click opens a web link, a card or an image; a right click or a long press opens its size menu.
+
+## v1.22.1: fix (22 Nov 2026)
+
+- A new note opened from a folder, the home page or the Alt+N shortcut no longer breaks the editor with a Vue error.
+
+## v1.22.0: Ultra tabs (22 Nov 2026)
+
+- A note opened replaces the tab of the one shown; **Open in a new tab** in a note's menu opens one of its own; one note open shows no bar.
+- A tab's menu closes the other tabs, a button closes them all, and tabs are reordered by dragging.
+- In the storage of the settings, a click on an image's row shows the image under it.
+
+## v1.21.0: export a smart folder (22 Nov 2026)
+
+- A smart folder can be exported from its menu, as a zip of the notes it finds.
+
+## v1.20.0 to v1.20.0: no user-visible change in the web app
+
+## v1.19.0: comments in notes (22 Nov 2026)
+
+- `%%text%%` (as in Obsidian) or `<!--text-->`, inline or alone on their lines, is a comment: hidden in the editor as soon as typed, kept as written in the markdown, visible in the source mode. An HTML comment is no longer dropped when a note is saved.
+
+## v1.18.5: graph fix (22 Nov 2026)
+
+- The graph no longer fails when several new notes join the same node of the saved layout.
+
+## v1.18.0: split view on every screen (18 Nov 2026)
+
+- On a phone or a narrow tablet the note beside sits under the other; a right click or a long press on a `[[link]]` offers to open its note beside.
+
+## v1.17.5: file upload progress (18 Nov 2026)
+
+- An image or a file sent in a note shows its progress in a toast with a **Cancel** button; a send that moves no byte for 30 s stops with a message.
+
+## v1.17.3: sort choices add up (18 Nov 2026)
+
+- A folder's sort choices (name, date created, date modified, pinned) add up, the first turned on deciding first, each going ascending, descending then off; the neutral order by name is the default.
+
+## v1.17.2: import progress (18 Nov 2026)
+
+- The import shows how much it has sent, then that the server is creating the notes; **Cancel** stops the upload, and an upload that sends nothing for 30 s stops with a message.
+
+## v1.17.1: plan table on a phone (18 Nov 2026)
+
+- The plan comparison of the settings fits an iPhone and scrolls sideways when too wide.
+
+## v1.17.0: sort a folder (18 Nov 2026)
+
+- A folder sorts by name, date created or date modified from a menu in its header, like the Finder; folders first, then notes, pinned ones at the head of each. The choice is stored on the account.
+
+## v1.3.3: no overwritten snippets (17 Nov 2026)
+
+- The web app no longer overwrites snippets or smart folders saved meanwhile by an agent: it redoes the change once on a conflict and tells you if it still fails.
+
+## v1.1.0 to v1.18.4: agents and CLI (16 to 18 Nov 2026)
+
+- Changes of the MCP server and the `tide` CLI for agents (batch tagging, previews, filters, dry runs, tag merging, similar tags, several notes created at once). See the READMEs and [Agents](Agents).
+- v1.2.0: an import turns markdown links to an imported `.md` note into note links; an unresolved one shows among broken links.
+- v1.0.1: tags are no longer read inside the text of a link nor in indented code blocks; an unclosed fence no longer hides the tags after it (v1.4.5).
+
+## v1.0.0: Tide 1.0 (15 Nov 2026)
+
+- The first stable version of the app formerly called Notes. Versions now follow semantic versioning: a breaking change of the API, the CLI or the data means a new major version.
+- The notes theme gets its own palette and gray scale, the sidebar pins and tags take the accent color, and the smart folder dialog lays its criteria out like the settings.
+
+## v0.104.0: Tide (15 Nov 2026)
+
+- The app is called Tide: the `tide` command and the `tide-server` server.
+
+## v0.103.0: update a fork (15 Nov 2026)
+
+- A fork can update from its original like a rebase, conflicts asked in the same dialog.
+
+## v0.102.0: unlinked mentions (15 Nov 2026)
+
+- The related notes list the notes citing the title of the note as a whole word without a link, under **Unlinked mentions**.
+
+## v0.101.0: safer replace in every note (15 Nov 2026)
+
+- Replacing in every note no longer breaks links, backlinks, the graph or images, keeps the spaces of the texts typed, and accepts an empty replacement to remove a text everywhere.
+
+## v0.100.0: MCP sign-in (15 Nov 2026)
+
+- Tide is the OAuth authorization server of its MCP over HTTP: a client connects with the URL alone and signs in on a consent page (optionally read only). Each connection is listed and revoked with the API tokens on the Account page.
+- The related notes list the forks of a note, and a fork the note it comes from. The smart folder dialog shows only the criteria in use and how many notes match before saving.
+
+## v0.99.0: merge from the original (15 Nov 2026)
+
+- A copy is merged from its original note, like a merge request: a dialog shows what the text becomes and offers to trash the copy; the **After a merge** setting (ask, trash the copy, keep it) can skip it.
+
+## v0.98.0: undo a merge (15 Nov 2026)
+
+- A fork's last merge can be undone: the original gets back its text, kept in its history.
+
 ## v0.95.0: merge a copy into its note (15 Nov 2026)
 
 - The history lists the current text as its most recent version: any note, even one never edited or just imported, can therefore be copied into a new note.

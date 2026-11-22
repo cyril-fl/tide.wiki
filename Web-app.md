@@ -45,7 +45,9 @@ The browser tab shows "Notes - " followed by the title of the open note, folder 
 
 - The button at the top right switches between **list** and **grid**. The choice applies to all views and is stored on the account: it follows it from one device to another.
 - **Dragging and dropping** an item onto a folder (in the view or in the sidebar) moves it there.
-- **Multiple selection**: ⌘-click (Ctrl outside macOS) adds or removes an item, ⇧-click selects a range. A bar then offers **Move to…** and **Delete**; dragging a selected item takes the whole selection along. Esc cancels.
+- **Sort**: a menu in the folder's header sorts by name, date created or date modified, pinned items first or last; choices add up (the first turned on decides first), each going ascending, descending then off. Stored on the account.
+- **Multiple selection**: ⌘-click (Ctrl outside macOS) adds or removes an item, ⇧-click selects a range, **⌘A** selects every item. The selection's actions (**Move to…** with a searchable folder list, **Delete**) sit in the folder's footer; dragging a selected item takes the whole selection along. Esc cancels.
+- **⌘Z** (Ctrl elsewhere) takes back the last move or deletion, **⌘Y** (or ⌘⇧Z) does it again, outside a field or the editor. The right-click menu of a note or folder also has **Move to…**, and a note found in the ⌘K palette has that menu from its **…** button, a right-click or **→**.
 - **Right-click** on a folder: new note, new folder, add to favorites, rename, delete, **Export** (this folder alone, as a zip, with its subfolders and its images). Renaming and deleting a folder can only be done through this menu. On a note: pin, delete, share, export. A selection is exported the same way.
 - An empty folder directly offers to create a note or a folder.
 - Two folders in the same folder cannot carry the same name, in any case (`Projects` and `projects` clash); notes can.
@@ -55,6 +57,7 @@ The browser tab shows "Notes - " followed by the title of the open note, folder 
 - The text is in markdown, with a toolbar (headings, lists, checkboxes, links...).
 - **No title field**: the title comes from the content, see [Titles and tags](Titles-and-tags). Starting the note with a heading (`# Groceries`) is enough.
 - Writing `#idea` in the text creates the tag and links it to the note. Typing `#` suggests the existing tags.
+- A comment, `%%text%%` or `<!--text-->`, is hidden in the editor and kept as written in the markdown; the source mode shows it.
 - Typing `[[` suggests notes: choosing one inserts a `[[Title]]` link. A click on a link opens the note. See [Titles and tags](Titles-and-tags).
 - A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes. A click on the link offers the three sizes and "Open link". A new link, pasted or added, is a mini card; an email address becomes a `mailto:` link. The card shows the text, the domain and the site's icon, with no network call. In the markdown, the size is the link's title: `[Text](https://… "mini")`.
 - **Pasting or dragging an image** (PNG, JPEG, GIF, WebP, 20 MB at most) inserts it at that spot. It follows the note into the trash; removed from the text, it stays for the duration of the trash, in case you undo.
@@ -103,6 +106,14 @@ A tag's page shows the number of notes and the list (or grid) of those notes. Yo
 ![The graph in dark mode](images/app-graphe.png)
 
 ![The graph opened from a note, with the path back to its folder](images/app-graphe-retour.png)
+
+## Tag pages
+
+The sidebar's tags filter a tag page: a click includes a tag, a second excludes it, a third leaves it (the filter is in the address). The header has a menu (export its notes, create a smart folder from its tags, rename or delete a single tag) and a **+** opening a new note with the included tags. Note tiles show the start of their text; the Appearance setting that turns this off is an Ultra feature.
+
+## Tabs and split view
+
+In Ultra, notes are kept in tabs: a note opened replaces the tab of the one shown, **Open in a new tab** opens one of its own, tabs are reordered by dragging, and a tab's menu closes the others. A second note opens beside the first with ⌘ + click on a link or **Open beside** in a menu; each panel has its own tab bar. On a phone or a narrow tablet the note beside sits under the other.
 
 ## Trash
 
