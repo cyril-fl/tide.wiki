@@ -47,7 +47,7 @@ The browser tab shows "Tide - " followed by the title of the open note, folder o
 - **Sort**: a menu in the folder's header sorts by name, date created or date modified, pinned items first or last; choices add up (the first turned on decides first), each going ascending, descending then off. Stored on the account.
 - **Multiple selection**: ⌘-click (Ctrl outside macOS) adds or removes an item, ⇧-click selects a range, **⌘A** selects every item. The selection's actions (**Move to…** with a searchable folder list, **Delete**) sit in the folder's footer; dragging a selected item takes the whole selection along. Esc cancels.
 - **⌘Z** (Ctrl elsewhere) takes back the last move or deletion, **⌘Y** (or ⌘⇧Z) does it again, outside a field or the editor. The right-click menu of a note or folder also has **Move to…**, and a note found in the ⌘K palette has that menu from its **…** button, a right-click or **→**.
-- **Right-click** on a folder: new note, new folder, add to favorites, rename, delete, **Export** (this folder alone, as a zip, with its subfolders and its images). Renaming and deleting a folder can only be done through this menu. On a note: pin, delete, share, export. A selection is exported the same way.
+- **Right-click** on a folder: new note, new folder, add to favorites, rename, delete, **Export** (this folder alone, as a zip, with its subfolders and its images). A folder is also renamed from the ⌘K palette in Advanced, and deleted with a selection. On a note: pin, delete, share, export. A selection is exported the same way.
 - An empty folder directly offers to create a note or a folder.
 - Two folders in the same folder cannot carry the same name, in any case (`Projects` and `projects` clash); notes can.
 
@@ -58,29 +58,29 @@ The browser tab shows "Tide - " followed by the title of the open note, folder o
 - Writing `#idea` in the text creates the tag and links it to the note. Typing `#` suggests the existing tags.
 - A comment, `%%text%%` or `<!--text-->`, is hidden in the editor and kept as written in the markdown; the source mode shows it.
 - Typing `[[` suggests notes: choosing one inserts a `[[Title]]` link. A click on a link opens the note. See [Titles and tags](Titles-and-tags).
-- A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes. A click on the link offers the three sizes and "Open link". A new link, pasted or added, is a mini card; an email address becomes a `mailto:` link. The card shows the text, the domain and the site's icon, with no network call. In the markdown, the size is the link's title: `[Text](https://… "mini")`.
-- **Pasting or dragging an image** (PNG, JPEG, GIF, WebP, 20 MB at most) inserts it at that spot. It follows the note into the trash; removed from the text, it stays for the duration of the trash, in case you undo.
-- A click on an image offers its size: **Original size** (default), **Small**, **Medium** or **Large** (the full width of the note). The menu stays visible while scrolling the note, even along a large image. In the markdown, the size is the image's title: `![photo.png](/api/files/… "small")`, as for link cards.
+- A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes. A click opens the link; a right-click (or a long press) offers the three sizes, **Hyperlink**, **Mini** and **Large**. A new link, pasted or added, is a mini card; an email address becomes a `mailto:` link. The card shows the text, the domain and the site's icon, which the browser fetches from the site itself (the server is not involved). In the markdown, the size is the link's title: `[Text](https://… "mini")`.
+- **Pasting or dragging an image** (PNG, JPEG, GIF, WebP, 20 MB at most) inserts it at that spot. It follows the note into the trash; removed from the text, it stays as long as a version of the note cites it, otherwise for the duration of the trash, in case you undo.
+- A click on an image opens it in a new tab; a right-click (or a long press) offers its size: **Original size** (default), **Small**, **Medium** or **Large** (the full width of the note). The menu stays visible while scrolling the note, even along a large image. In the markdown, the size is the image's title: `![photo.png](/api/files/… "small")`, as for link cards.
 
   ![A selected image and its size menu: original size, small, medium, large](images/app-note-image-taille.png)
 - Typing `;;` suggests the **snippets** (see Settings): the chosen one is inserted at the cursor, and its `#tags` are added to the note.
 - Saving is automatic, about a second and a half after the last keystroke, and also when leaving the page.
-- If the note changed on another device while the editor is open, the two texts merge line by line at the next save, losing nothing, with a message warning of the merge. Lines changed at the same spot on both sides open a **Conflicts** window: for each, choose **Here**, **Other device** or **Both** (or **Keep theirs everywhere** for the rest), then **Save**; your text stays in the history anyway. If the merge is not possible, the app warns that nothing is saved anymore, and **Reload** keeps your text in the history before reading the note again as saved elsewhere.
+- If the note changed on another device while the editor is open, the two texts merge line by line at the next save, losing nothing, with a message warning of the merge. Lines changed at the same spot on both sides open a **Conflicts** window, **Here**, **Result** and **Other device** side by side: for each conflict, choose **Mine**, **Theirs** or **Both** (or take a single line with its arrow), then **Save**, active once every conflict is resolved; **Keep theirs everywhere** saves at once with the other device's text for all of them; your text stays in the history anyway. If the merge is not possible, the app warns that nothing is saved anymore, and **Reload** keeps your text in the history before reading the note again as saved elsewhere.
 - When the text changes, the old one is kept as a version of the note: one per writing session (a 15-minute pause closes it), at least one per hour, with no limit on the number. The history can be viewed in advanced mode.
-- The **Source mode** button, at the bottom of the note, shows its markdown as plain text in a CodeMirror editor: multi-cursor (Ctrl+G adds the cursor on the next occurrence, Ctrl+Shift+G removes it, Ctrl+D in Safari) and its own search and replace (Ctrl+F). What you type there is saved as in the editor; pressing the button again goes back to the editor, which restarts from that text. The panel's outline and the word counter are not shown there.
-- On a touch screen, the toolbar gains **Undo**, **Redo**, **Select all**, **Clear the note** (once confirmed), a code block button and a button to import an image or a file (from the camera on a phone); it scrolls on its own without scrolling the note. A long press opens the phone's native copy-paste menu rather than the app's right-click menu.
+- The **Source mode** button, at the bottom of the note, shows its markdown as plain text in a CodeMirror editor: multi-cursor (Ctrl+G adds a cursor on the next occurrence, Ctrl+Shift+G on all of them, ⌥-click adds one where you click) and its own search and replace (⌘F). What you type there is saved as in the editor; pressing the button again goes back to the editor, which restarts from that text. The panel's outline and the word counter are not shown there.
+- The toolbar has a code block button and a button to insert an image or a file (from the camera on a phone). On a touch screen, it gains **Undo**, **Redo**, **Select all** and **Clear the note** (once confirmed), and scrolls on its own without scrolling the note. A long press in the text opens the phone's native copy-paste menu rather than the app's right-click menu; on a link, a card or an image it opens their menu.
 - `![[Note]]` includes that note read-only under the link that designates it, `![[Note#Heading]]` includes only a section; tables, callouts and diagrams of the included note are drawn. Typing `![[` suggests the notes to include.
 - A PDF, a zip, a sound or a video cited in a note becomes an **attachment**, as a link that downloads it.
 - A `` ```mermaid `` code block is drawn as a diagram (code visible while the cursor is in it), and LaTeX formulas `$inline$` or `$$block$$` are drawn with KaTeX; a click on a formula or a diagram reopens its code to edit. A menu above a code block chooses its language, Mermaid included, and turns a LaTeX block into a formula.
 
 ![A Mermaid diagram and a LaTeX formula drawn in a note](images/app-diagramme-formule.png)
-- A note emptied of its text goes to the trash.
-- The pin at the top of the note pins or unpins it, without changing its modification date.
+- A note emptied of its text goes to the trash when you leave it ("Empty: goes to the trash when you leave it").
+- **Pin** in a note's menu (right-click in a list or the sidebar, the **…** of the palette) pins or unpins it, without changing its modification date.
 - The **padlock** at the bottom of the note locks it read-only ("Lock read-only"): the text can no longer be modified, neither in the editor nor in source mode, its toolbar disappears, and "Rename" in the palette is refused. A new click unlocks it. This prevents a clumsy tap on the phone from modifying a reference note. The locked note carries a small padlock in its folder (card or list), in **Pinned**, in **Recent** and in the search palette.
 
 ![A folder as a grid: the locked note carries a padlock on its card](images/app-note-verrouillee.png)
 - **⌘F** searches in the text of the open note (rich editor): each occurrence is highlighted, a counter ("3/12") locates it, and you replace one occurrence or all. Source mode has the search of its own editor.
-- Under the note: its **Links**, its **Backlinks** (the notes that cite it) and the notes with the **Same tags** (Settings > Appearance > **Notes with the same tags**; the others are counted, with links to their tags). In advanced mode, on a large screen, they move to the context panel.
+- Under the note, **Related notes**: its **Links**, its **Backlinks** (the notes that cite it), the **Unlinked mentions** (notes that name it without a link), for a copy the note it was **Forked from** and for an original its **Forks**, and the notes with the **Same tags** (Settings > Appearance > **Notes with the same tags**; the others are counted, with links to their tags). In advanced mode, on a large screen, they move to the context panel.
 
 ![An open note, with a link and its tags](images/app-note.png)
 
@@ -141,7 +141,7 @@ They are split into sections:
   - **Trash**: the time before permanent erasure (7, 30, 90, 365 days, or never).
   - **Danger zone**: permanently deletes all the account's notes, folders, tags and images, trash included, after confirmation. The account and its settings stay.
 - **Smart folders** (Advanced): the list of smart folders (virtual folders replaying tags, dates and included or excluded folders), each editable or deletable.
-- The account's **plan**, Standard, Advanced or Ultra, is chosen in General, in tabs, with a table comparing them feature by feature, grouped into Display, Editing, Navigation and Data; the "Current" badge marks the account's plan.
+- The account's **plan**, Standard, Advanced or Ultra, is chosen in General, in tabs, with a table comparing them feature by feature, grouped into Display, Editing, Navigation and Data; the account's plan is the highlighted column.
 
 ![The comparison table of the Standard, Advanced and Ultra plans](images/app-formules.png)
 - **Users** (admin account only): the server's accounts (search, deletion after confirmation) and the pending invitations, each with its link to copy and an expiry date; **Invite** creates a new one, valid for 7 days, single-use. For a forgotten password, **Reset the password** creates a new password, shown only once (to pass on to the person), and logs out all their devices.
@@ -150,13 +150,13 @@ They are split into sections:
 
 ![The settings, Dracula theme in dark mode](images/app-reglages-dracula.png)
 
-![The snippets, the trash, the data and the danger zone](images/app-reglages-snippets.png)
+![The Editor, Content and Data sections in Standard: the snippets, export, import, the trash, the storage and the danger zone](images/app-reglages-snippets.png)
 
 ![Settings > Appearance: the eight themes and the sidebar's lists, shown, hidden or dragged into another order](images/app-reglages-apparence.png)
 
 ## Advanced mode
 
-The account's **Advanced** plan (Settings > General, Standard by default; **Ultra** adds [tabs and split view](#tabs-and-split-view), replacing in every note, hiding the sidebar's folders, sorting the snippets and the note previews of the grid view) adds tools for advanced use. It is stored on the account: it follows it from one device to another. Syntax-highlighted code blocks and tables or callouts already written stay readable and editable in Standard; only inserting them remains reserved for Advanced.
+The account's **Advanced** plan (Settings > General, Standard by default; **Ultra** adds [tabs and split view](#tabs-and-split-view), replacing in every note, hiding the sidebar's folders, sorting the snippets and the note previews of the grid view) adds tools for advanced use. It is stored on the account: it follows it from one device to another. Syntax highlighting, diagrams and formulas are for everyone; tables and callouts already written stay readable and editable in Standard, only inserting them (and the `/` entries for a formula or a diagram) is reserved for Advanced.
 
 - **Context panel**: on a large screen (1024 px and up), a panel to the right of the note shows:
   - its **outline**, the note's headings; a click on one leads to it;
@@ -166,16 +166,16 @@ The account's **Advanced** plan (Settings > General, Standard by default; **Ultr
 - **Focus mode**: the button at the bottom right of the note, or **⌘.**, leaves only the note on screen, with no sidebar or panel. It is turned off the same way, or by changing page.
 - **`/` menu**: typing `/` at the start of a word opens a menu under the cursor to change the line into text, quote, code block, separator, table, formula or diagram, with the submenus **Headings** (1 to 3), **Lists** (bulleted, numbered, tasks) and **Callouts**. You move in it with the mouse, the arrows or by typing an entry's first letter; the choice erases the `/`, **Backspace** erases it and closes the menu, a second `/` is written (`//`), **Esc** leaves it in the text. In a code block, `/` stays text.
 - **Tables**: "Table" in the `/` menu inserts a table with its header row; **Tab** moves to the next cell. In the table, a bar above adds a row or a column, or deletes the row, the column or the table. It is saved as a Markdown table.
-- **Callouts**: a quote that starts with `[!type]` (`> [!note]`, the Obsidian and GitHub syntax) becomes a colored callout, with its type above, written in the account's language (NOTE, TIP, WARNING, DANGER): note in blue, tip (`tip`) in green, warning (`warning`) in orange, danger in red, other types in blue. A title on the same line (`> [!tip] Luggage`) is kept. The "Callouts" submenu of the `/` menu inserts one.
-- **Diagrams and formulas**: a `` ```mermaid `` code block is drawn as a diagram, the code staying visible while the cursor is in it; a LaTeX formula, `$inline$` or `$$block$$` (over several lines), is drawn with KaTeX, loaded on demand. A click reopens the code to edit; during editing, the code is above the drawing in the same box, an error showing there in red. A menu above a code block chooses its language, Mermaid included, and turns a LaTeX block into a formula. A diagram is also drawn in a note included by `![[Note]]`.
-- **Right-click**: in a note, the right-click opens the same menu as `/`, with its submenus, applied to the clicked line.
+- **Callouts**: a quote that starts with `[!type]` (`> [!note]`, the Obsidian and GitHub syntax) becomes a colored callout, with its type above, written in the account's language (NOTE, TIP, WARNING, DANGER): note in blue, tip (`tip`) and `success` in green, warning (`warning`) and `important` in orange, danger, `caution` and `error` in red, other types in blue. A title on the same line (`> [!tip] Luggage`) is kept. The "Callouts" submenu of the `/` menu inserts one.
+- **Diagrams and formulas**: the `/` menu inserts a formula or a Mermaid diagram. Drawing them works in every plan: a `` ```mermaid `` code block is drawn as a diagram, the code staying visible while the cursor is in it; a LaTeX formula, `$inline$` or `$$block$$` (over several lines), is drawn with KaTeX, loaded on demand. A click reopens the code to edit; during editing, the code is above the drawing in the same box, an error showing there in red. A menu above a code block chooses its language, Mermaid included, and turns a LaTeX block into a formula. A diagram is also drawn in a note included by `![[Note]]`.
+- **Right-click**: in a note, the right-click opens the same menu as `/`, with its submenus, applied to the clicked line (not on a touch screen, nor in a locked note).
 - **`[[` sorted by tags**: the menu offered when typing `[[` first offers the notes that share the most tags with the open note.
 - **Extended palette**: the **⌘K** palette adds **Move to…** for the displayed note or folder (the destination folder is searched by its path), **Rename** for the displayed note, folder or tag (a note's new name is written in its first heading, or in a heading added at the top if it has none; the editor and source mode show it right away) and **Change theme**, the current theme checked.
 - **Word counter**: the foot of the note shows its word count, updated as you type; punctuation and emoji do not count.
 - **Settings**: the sidebar becomes the settings menu, with one page per section.
 - **Storage**: the detailed list of the account's files, in pages of 20 (the usage bar by type stays visible to everyone).
 
-![A note in advanced mode: the outline, the related notes and the graph in the context panel; link cards in the text](images/app-pro-panneau.png)
+![A note in advanced mode: the outline, the related notes, the history and the graph in the context panel; a link card in the text](images/app-pro-panneau.png)
 
 ![A table in a note, and the bar to add or delete rows and columns](images/app-pro-tableau.png)
 
