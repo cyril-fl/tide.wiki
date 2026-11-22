@@ -24,7 +24,7 @@ A note's path (`/Projects/Ideas`), used to target it in the CLI, follows its tit
 
 ## Tags
 
-A note's tags are the `#words` of its text, outside code and links. Writing `#idea` creates the tag and links it to the note, erasing it removes it from the note. Renaming or deleting a tag fixes the text of all its notes. A tag removed from the text of its last note disappears, but not yet one whose last note is deleted from the trash ([#15](https://github.com/cyril-fl/tide/issues/15)).
+A note's tags are the `#words` of its text, outside code and links. Writing `#idea` creates the tag and links it to the note, erasing it removes it from the note. Renaming or deleting a tag fixes the text of all its notes. A tag removed from the text of its last note disappears, and so does one whose last note is erased from the trash (emptied, deleted for good or purged after the delay). A tag still carried by a note in the trash stays.
 
 A tag contains letters, digits, `_` or `-`, with at least one letter: `#go-lang` is a tag, `#123` and `C#` are not.
 
