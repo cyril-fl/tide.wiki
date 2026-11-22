@@ -2,6 +2,10 @@
 
 The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
 
+## v1.25.2: snippet shortcut label (22 Nov 2026)
+
+- Settings > Content names the shortcut of a new note from a snippet **Option T**, the key the app answers to.
+
 ## v1.25.0: move from the right-click menu (22 Nov 2026)
 
 - The right-click menu of a note or folder moves it to a folder picked in a searchable list; **⌘Z** brings it back.

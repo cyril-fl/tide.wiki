@@ -2,7 +2,7 @@
 
 Markdown note-taking, a bit like Obsidian: notes filed in folders, linked together by their `#tags`.
 
-Current version: **v1.25.0**.
+Current version: **v1.25.2**.
 
 ## The parts
 
