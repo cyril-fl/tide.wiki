@@ -14,15 +14,15 @@ agent discovers the tools it is given and calls them. Here, the tools are the no
 |---|---|
 | Search | In the title and the content, with the matching line; recent notes; the notes of a tag |
 | Read | A note's content, its path, its tags; a folder's content; the list of tags; a note's version history; its links, backlinks and notes with the same tags, and the account's broken links; images (which it sees) and attachments |
-| Write | Create a note in markdown (its first heading becomes the title, its `#tags` its tags), rewrite a note, attach a file, import markdown files |
-| File | Create a folder, rename it, move a note or a folder, rename or delete a tag, export to markdown |
+| Write | Create notes in markdown (its first heading becomes the title, its `#tags` its tags), rewrite a note or only a passage, a section or its title, add or remove tags on many notes at once, replace a text in every note (Ultra), attach a file, import markdown files |
+| File | Create a folder, rename it, move a note or a folder, rename, merge or delete a tag, export to markdown; read and write the snippets and the smart folders (Advanced) |
 | Delete | Move a note or a folder to the trash, see the trash, take an item out of it |
 
 It goes through the same business code as the app and the CLI: a note it creates gets its title, its tags
 and its links exactly like a hand-written note, and it is encrypted the same way.
 
 What it cannot do: read the full graph (it sees its neighborhood note by note), touch
-settings and accounts, and empty the trash for good.
+the plan, the settings and the accounts, create a tag alone, and empty the trash for good.
 
 ## For which account
 
@@ -39,11 +39,12 @@ configuration file.
 Three things to know before using it:
 
 - **The agent has all the rights of the account**, including that of moving a whole folder to the
-  trash. There is no read-only mode yet, nor an account reserved for agents.
-- **Renaming or deleting a tag rewrites the text of the notes** that carry it, without going through their
-  history, as from the app.
-- **Nothing asks it for confirmation.** A client that has each action validated before running it
-  is the right way to start, and a backup before a big reorganization remains useful.
+  trash. Read-only exists only for the MCP over HTTP, with a read-only API token or OAuth connection: the
+  writing tools are then not offered. There is no account reserved for agents.
+- **Renaming or deleting a tag rewrites the text of the notes** that carry it, as from the app; each
+  changed note keeps its previous text in its history.
+- **The server asks no confirmation.** Each tool tells the client whether it only reads or deletes and
+  overwrites, so the client can ask before acting; one that has each action validated is the right way to start, and a backup before a big reorganization remains useful.
 
 Nothing is lost for all that: a deletion goes through the trash, and a rewritten note keeps its
 previous text in its history. But the trash empties itself once the account's retention period has passed.

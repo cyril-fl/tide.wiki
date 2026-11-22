@@ -6,12 +6,12 @@ The app asks you to log in with an account. An admin creates it (`tide-server us
 
 ## Account
 
-The avatar at the bottom of the sidebar (collapsed or not) opens a menu: **Account**, **Settings**, **Log out**. The Account page changes:
+The avatar at the top of the sidebar, beside the search (collapsed or not), opens a menu: **Account**, **Settings**, **Log out**. The Account page changes:
 
 - the **avatar**: a PNG, JPEG, GIF or WebP image, cropped to a square; without one, the initials;
 - the **name** used to log in;
 - the **password**, by giving the current one. The other devices are logged out, this one stays logged in;
-- the **API tokens**, for a script or an agent: you name the token, choose its duration (7, 30, 90 days, 1 year or unlimited), and it is shown only once, with a button to copy it. Each token shows its creation, its last use and its expiry, and is revoked after confirmation. A token acts on notes, folders, tags and files, but does not manage the account (neither tokens, nor password, nor settings).
+- the **API tokens**, for a script or an agent: you name the token, choose its duration (7, 30, 90 days, 1 year or unlimited) and whether it is **Read only** (it can then change nothing), and it is shown only once, with a button to copy it. Each token shows its creation, its last use and its expiry, and is revoked after confirmation. A token acts on notes, folders, tags and files, but does not manage the account (neither tokens, nor password, nor settings). The agents connected with OAuth (Claude, ChatGPT…) are listed there too, with the end of their connection: revoking one disconnects it.
 
 ![The Account page: the avatar, the name, the password and the API tokens](images/app-compte.png)
 
@@ -22,22 +22,21 @@ The avatar at the bottom of the sidebar (collapsed or not) opens a menu: **Accou
 - **⌘K** (or `/`, or the **Search** button) opens the palette: recent notes, search in titles and text (notes whose title contains the text first, then those with a section heading containing it, then the most cited by backlinks, the most recently modified, and the path), actions (new note, new folder, import, graph, trash, and in the Ultra plan **Replace in every note**) and choice of light or dark mode.
 
 ![Command palette](images/app-palette.png)
-- **N** creates a note in the displayed folder, **T** a note that starts with a snippet, **⇧N** a folder, **⌘\\** collapses the sidebar. These keys do not react while typing, nor in an open menu (`/` menu, right-click).
+- **⌥N** creates a note in the displayed folder, **⌥T** a note that starts with a snippet, **⌥⇧N** a folder, **⌘\\** collapses the sidebar. These keys do not react while typing, nor in an open menu (`/` menu, right-click).
 
 ## Sidebar
 
 It is resized by dragging its edge (its width is kept from one visit to the next), collapsed with the button at the bottom right or ⌘\\, and becomes a drawer on a small screen. Collapsed, it stays visible as an icon bar: search, notes, graph, trash, settings, theme, and the button to expand it.
 
-Its lists, in their default order (each account can change it, see **Navigation** further down):
+At the top, the avatar (see [Account](#account)), the search and the **Graph**: the notes connected by their links and their shared tags. Then its lists, in their default order (each account can change it, see **Navigation** further down):
 
-- **Graph**, under the search: the notes connected by their links and their shared tags.
+- **Favorites**: the folders marked as favorites.
 - **Pinned** and **Recent** (the last 5 modified, excluding notes already pinned). A locked note carries its padlock there too; the **Search** palette shows it the same way.
-- **Notes**: the root. The folders are displayed as a tree below.
-- **Favorites**: the folders marked as favorites, at the top.
+- **Notes**: the root, with a **+** for a new folder. The folders are displayed as a tree below.
 - **Smart folders** (advanced mode): under the folders, each with its icon; they are reordered by drag and drop. A smart folder is a search replayed at each opening: tags (any or all), included or excluded folders, creation and modification dates, a text. It is created from **Smart folder** in the root's creation menu, and edited or deleted in Settings > Smart folders.
 - Settings > Appearance > **Navigation** chooses whether or not to show the **Favorites**, **Pinned**, **Recent**, **Folders**, **Smart folders** and **Tags** lists; in the Advanced plan, they are reordered by drag and drop (handle to the left of each row), and hiding the folders requires the Ultra plan. This choice follows the account from one device to another.
-- **Tags**: at the bottom, as pills. A click opens the tag's page; a right-click offers to rename or delete it (after confirmation, since the tag is also erased from the text of its notes).
-- **Trash**, **Settings**, **Light / dark mode** and **New folder**, at the very bottom. In system mode, there is no light / dark button: the system decides.
+- **Tags**: at the bottom, as pills. A click filters the tag pages (see [Tag pages](#tag-pages)); a right-click offers to rename or delete it (after confirmation, since the tag is also erased from the text of its notes).
+- At the very bottom, **Trash**, **Light / dark mode** and the button that collapses the sidebar. In system mode, there is no light / dark button: the system decides. **Settings** are in the avatar's menu.
 
 The browser tab shows "Tide - " followed by the title of the open note, folder or tag.
 
@@ -89,10 +88,6 @@ The browser tab shows "Tide - " followed by the title of the open note, folder o
 
 ![A note in source mode: its markdown as plain text](images/app-pro-source.png)
 
-## Tags
-
-A tag's page shows the number of notes and the list (or grid) of those notes. You can rename the tag or delete it there: the text of all its notes is fixed.
-
 ## Graph
 
 - Each note is a dot, and so is each tag, bigger the more notes it carries. A line connects a note to its tags, a thicker line two notes linked by a `[[link]]`. A rare tag pulls its notes harder than a tag everyone carries.
@@ -109,7 +104,7 @@ A tag's page shows the number of notes and the list (or grid) of those notes. Yo
 
 ## Tag pages
 
-The sidebar's tags filter a tag page: a click includes a tag, a second excludes it, a third leaves it (the filter is in the address). The header has a menu (export its notes, create a smart folder from its tags, rename or delete a single tag) and a **+** opening a new note with the included tags. Note tiles show the start of their text; the Appearance setting that turns this off is an Ultra feature.
+A tag's page lists (or shows as a grid) the notes that carry it. The sidebar's tags filter it: a click includes a tag, a second excludes it, a third leaves it (the filter is in the address). The header has a menu (export its notes, create a smart folder from its tags in Advanced, rename or delete a single tag: the text of all its notes is fixed) and a **+** opening a new note with the included tags.
 
 ## Tabs and split view
 
@@ -121,7 +116,7 @@ Deleted notes and folders stay there for the time chosen in Settings > Data (30 
 
 ## Settings
 
-The avatar menu at the bottom of the sidebar (or "Settings" in the palette) opens the settings page. They are stored on the account (`PATCH /api/me`): they follow it from one device to another.
+The avatar menu at the top of the sidebar (or "Settings" in the palette) opens the settings page. They are stored on the account (`PATCH /api/me`): they follow it from one device to another.
 
 They are split into sections:
 
@@ -133,7 +128,7 @@ They are split into sections:
   - **Note previews** (Ultra): in the grid view, a note shows the start of its text instead of its icon (on by default).
 - **Editor**: **After a merge**, what becomes of a copy once merged into its original note: **Ask every time** (the default), **Move the copy to the trash** or **Keep the copy**.
 - **Content**:
-  - the **snippets**, named markdown, added, modified or deleted here. Its content can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**T**, or "New note from a snippet" in the palette); this note is only created once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files (one snippet each, named after the file) or a zip of them. A name already taken is reported: **Replace** or **Keep both**. In Ultra, the list is sorted like a folder (name, dates).
+  - the **snippets**, named markdown, added, modified or deleted here. Its content can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**⌥T**, or "New note from a snippet" in the palette); this note is only created once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files (one snippet each, named after the file) or a zip of them. A name already taken is reported: **Replace** or **Keep both**. In Ultra, the list is sorted like a folder (name, dates).
   - the **Links** (Advanced): the pending and ambiguous links, a `[[Note#Heading]]` whose target note does not have that heading, and the cited files the server no longer has, for all the account's notes.
 - **Data**:
   - **Export** downloads all the notes as a zip: one directory per folder, one `<title>.md` file per note, the images in `_files/`. Links become `[[Title]]` again. A folder or a selection is exported alone the same way, from its right-click.
@@ -161,7 +156,7 @@ They are split into sections:
 
 ## Advanced mode
 
-The account's **Advanced** plan (Settings > General, Standard by default; **Ultra** adds replacing in every note and hiding the sidebar's folders) adds tools for advanced use. It is stored on the account: it follows it from one device to another. Syntax-highlighted code blocks and tables or callouts already written stay readable and editable in Standard; only inserting them remains reserved for Advanced.
+The account's **Advanced** plan (Settings > General, Standard by default; **Ultra** adds [tabs and split view](#tabs-and-split-view), replacing in every note, hiding the sidebar's folders, sorting the snippets and the note previews of the grid view) adds tools for advanced use. It is stored on the account: it follows it from one device to another. Syntax-highlighted code blocks and tables or callouts already written stay readable and editable in Standard; only inserting them remains reserved for Advanced.
 
 - **Context panel**: on a large screen (1024 px and up), a panel to the right of the note shows:
   - its **outline**, the note's headings; a click on one leads to it;
