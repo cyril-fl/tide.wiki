@@ -13,9 +13,9 @@ Each account chooses its theme and its mode in Settings > Appearance (since v0.1
 
 A theme is two palettes: an accent color (`primary`: buttons, links, active item) and a gray scale (`neutral`: backgrounds, texts, borders). The grays serve light mode around 50 and dark mode around 900.
 
-1. Declare its two palettes of 11 shades (50 to 950) in a `@theme static` block of `notes-app/app/assets/css/main.css`, for example `--color-nord-500` and `--color-nord-gray-50`.
-2. Add it to the list in `notes-app/app/utils/themes.ts`: `{ id: 'nord', primary: 'nord', neutral: 'nord-gray' }`.
-3. Repeat its id in `domain.Themes` (`notes-go/app/shared/domain/users.go`): the API refuses themes it does not know, and a test checks that the two lists match.
+1. Declare its two palettes of 11 shades (50 to 950) in a `@theme static` block of `web/app/assets/css/main.css`, for example `--color-nord-500` and `--color-nord-gray-50`.
+2. Add it to the list in `web/app/utils/themes.ts`: `{ id: 'nord', primary: 'nord', neutral: 'nord-gray' }`.
+3. Repeat its id in `domain.Themes` (`core/domain/users.go`): the API refuses themes it does not know, and a test checks that the two lists match.
 4. Give it a name in the app's messages, `settings.themes` in French and in English.
 5. Check it in light and in dark.
 

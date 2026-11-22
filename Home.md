@@ -1,4 +1,4 @@
-# Notes
+# Tide
 
 Markdown note-taking, a bit like Obsidian: notes filed in folders, linked together by their `#tags`.
 
@@ -8,10 +8,11 @@ Current version: **v1.25.0**.
 
 | Part | Role | Doc |
 |---|---|---|
-| `notes-go` | CLI, HTTP API and MCP server in Go, on PostgreSQL (Bun ORM) | [README](https://github.com/cyril-fl/notes/blob/develop/notes-go/README.md) |
-| `notes-app` | Web app in Nuxt and Nuxt UI, serverless: the browser calls the API | [README](https://github.com/cyril-fl/notes/blob/develop/notes-app/README.md) |
+| `tide-server` | The HTTP API and the admin's commands, in Go, on PostgreSQL (Bun ORM); files in Silo (S3) | [README](https://github.com/cyril-fl/tide/blob/develop/README.md), [reference](https://github.com/cyril-fl/tide/blob/develop/docs/reference.md) |
+| `tide` | The CLI and the MCP server for agents, clients of the API | [README](https://github.com/cyril-fl/tide/blob/develop/README.md), [MCP](https://github.com/cyril-fl/tide/blob/develop/MCP.md) |
+| `web/` | Web app in Nuxt and Nuxt UI, serverless: the browser calls the API | [README](https://github.com/cyril-fl/tide/blob/develop/web/README.md) |
 
-The CLI, the API and the MCP server share the same business code: a rule (title, tags, trash...) applies the same way on all three sides.
+The CLI and the MCP server go through the API, which holds the business code: a rule (title, tags, trash...) applies the same way on every side.
 
 The whole stack starts from the root of the repo with `make up` and stops with `make down`.
 

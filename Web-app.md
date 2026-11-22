@@ -1,6 +1,6 @@
 # Web app
 
-The app asks you to log in with an account. An admin creates it (`notes user add <name>`, or from Settings > Users), or **Create an account** on the login page: on an admin's invitation (a single-use link, valid for 7 days, received from them) or freely if the server allows it, by choosing your own name and password. The session lasts 30 days, extended at each use. After several wrong passwords in a row, the login makes you wait longer and longer (30 s, then 1 min, 5 min, 15 min, up to 1 h).
+The app asks you to log in with an account. An admin creates it (`tide-server user add <name>`, or from Settings > Users), or **Create an account** on the login page: on an admin's invitation (a single-use link, valid for 7 days, received from them) or freely if the server allows it, by choosing your own name and password. The session lasts 30 days, extended at each use. After several wrong passwords in a row, the login makes you wait longer and longer (30 s, then 1 min, 5 min, 15 min, up to 1 h).
 
 ![Login page](images/app-connexion.png)
 
@@ -39,7 +39,7 @@ Its lists, in their default order (each account can change it, see **Navigation*
 - **Tags**: at the bottom, as pills. A click opens the tag's page; a right-click offers to rename or delete it (after confirmation, since the tag is also erased from the text of its notes).
 - **Trash**, **Settings**, **Light / dark mode** and **New folder**, at the very bottom. In system mode, there is no light / dark button: the system decides.
 
-The browser tab shows "Notes - " followed by the title of the open note, folder or tag.
+The browser tab shows "Tide - " followed by the title of the open note, folder or tag.
 
 ## Folders
 
@@ -81,7 +81,7 @@ The browser tab shows "Notes - " followed by the title of the open note, folder 
 
 ![A folder as a grid: the locked note carries a padlock on its card](images/app-note-verrouillee.png)
 - **⌘F** searches in the text of the open note (rich editor): each occurrence is highlighted, a counter ("3/12") locates it, and you replace one occurrence or all. Source mode has the search of its own editor.
-- Under the note: its **Links**, its **Backlinks** (the notes that cite it) and the notes with the **Same tags** (Settings > Appearance > **Notes with the same tags**: 20, 50 by default, 100 or all; the others are counted, with links to their tags). In advanced mode, on a large screen, they move to the context panel.
+- Under the note: its **Links**, its **Backlinks** (the notes that cite it) and the notes with the **Same tags** (Settings > Appearance > **Notes with the same tags**; the others are counted, with links to their tags). In advanced mode, on a large screen, they move to the context panel.
 
 ![An open note, with a link and its tags](images/app-note.png)
 
@@ -126,8 +126,15 @@ The avatar menu at the bottom of the sidebar (or "Settings" in the palette) open
 They are split into sections:
 
 - **General**: in Standard, the logged-in account, with a link to the Account page (in Advanced, the settings menu has its own); the language (French or English), the plan (see [Advanced mode](#advanced-mode)), and for an admin the server version.
-- **Appearance**: the theme, chosen with a click on its thumbnail (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest), and the mode (system, light, dark). See [Theme](Theme).
-- **Editor**: the **snippets**, named markdown, added, modified or deleted here. Its content can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**T**, or "New note from a snippet" in the palette); this note is only created once you type in it. A `#tag` of the snippet becomes a tag of the note.
+- **Appearance**:
+  - the **theme**, chosen with a click on its thumbnail (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest, Tokyo Night, Vue), and the **mode** (system, light, dark). See [Theme](Theme).
+  - **Navigation**: the sidebar's lists (favorites, pinned notes, recent notes, folders, smart folders, tags), each shown or hidden, the same on every device. From Advanced they are reordered by dragging; hiding the folders is an Ultra feature.
+  - **Notes with the same tags**: how many show around a note, in its related notes and its graph (20, 50 by default, 100 or all).
+  - **Note previews** (Ultra): in the grid view, a note shows the start of its text instead of its icon (on by default).
+- **Editor**: **After a merge**, what becomes of a copy once merged into its original note: **Ask every time** (the default), **Move the copy to the trash** or **Keep the copy**.
+- **Content**:
+  - the **snippets**, named markdown, added, modified or deleted here. Its content can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**T**, or "New note from a snippet" in the palette); this note is only created once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files (one snippet each, named after the file) or a zip of them. A name already taken is reported: **Replace** or **Keep both**. In Ultra, the list is sorted like a folder (name, dates).
+  - the **Links** (Advanced): the pending and ambiguous links, a `[[Note#Heading]]` whose target note does not have that heading, and the cited files the server no longer has, for all the account's notes.
 - **Data**:
   - **Export** downloads all the notes as a zip: one directory per folder, one `<title>.md` file per note, the images in `_files/`. Links become `[[Title]]` again. A folder or a selection is exported alone the same way, from its right-click.
   - **Import** opens a window: **Import into** chooses the destination folder (the root by default), then you drop or choose a zip (an export, an Obsidian vault...), `.md` files and their images, or a whole folder, dropped in the area or chosen with **Pick a folder** (its subfolders become folders; only the `.md`, the images and the attachments are sent, not the zips it contains). A zip is imported alone, with no other files next to it; its hidden files (`.obsidian`, the `__MACOSX` of a Finder zip) are ignored. Two files with the same name added one by one are reported and block the import: remove one, or import their folders. It is all or nothing: if a folder already exists at that spot, nothing is imported.
@@ -138,8 +145,7 @@ They are split into sections:
   - **Storage**: the space used on the server and the number of files, by type (images, documents, sounds, videos), with the number of notes and their size, visible to everyone; the detailed list, in pages of 20, is reserved for advanced mode.
   - **Trash**: the time before permanent erasure (7, 30, 90, 365 days, or never).
   - **Danger zone**: permanently deletes all the account's notes, folders, tags and images, trash included, after confirmation. The account and its settings stay.
-- **Smart folders** (advanced mode): the list of smart folders, each editable or deletable.
-- **Links**: the pending and ambiguous links, a `[[Note#Heading]]` whose target note does not have that heading, and the cited files the server no longer has, for all the account's notes.
+- **Smart folders** (Advanced): the list of smart folders (virtual folders replaying tags, dates and included or excluded folders), each editable or deletable.
 - The account's **plan**, Standard, Advanced or Ultra, is chosen in General, in tabs, with a table comparing them feature by feature, grouped into Display, Editing, Navigation and Data; the "Current" badge marks the account's plan.
 
 ![The comparison table of the Standard, Advanced and Ultra plans](images/app-formules.png)
@@ -150,6 +156,8 @@ They are split into sections:
 ![The settings, Dracula theme in dark mode](images/app-reglages-dracula.png)
 
 ![The snippets, the trash, the data and the danger zone](images/app-reglages-snippets.png)
+
+![Settings > Appearance: the eight themes and the sidebar's lists, shown, hidden or dragged into another order](images/app-reglages-apparence.png)
 
 ## Advanced mode
 

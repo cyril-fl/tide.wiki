@@ -5,7 +5,7 @@ assistant like Claude, which searches, reads, writes and files the notes on dema
 "Find my note about taxes", "file my November meeting notes in
 Work/Meetings", "summarize my notes tagged `#recipe`".
 
-It is the CLI's `notes mcp` command that makes this possible. MCP is the protocol through which an
+It is the CLI's `tide mcp` command that makes this possible. MCP is the protocol through which an
 agent discovers the tools it is given and calls them. Here, the tools are the notes.
 
 ## What an agent can do
@@ -27,11 +27,11 @@ settings and accounts, and empty the trash for good.
 ## For which account
 
 The agent has no account and no password: it acts for the **account logged in on the machine where it
-runs**, the one from `notes login`. Log in once, and the agent inherits it.
+runs**, the one from `tide login`. Log in once, and the agent inherits it.
 
 An agent that cannot log in where it runs (a container, a hosted agent) receives a token
-through the `NOTES_SESSION` variable instead. `notes login --print-token`, run on a machine where
-you can log in, creates a separate session and prints its token; `notes logout` with the same
+through the `TIDE_SESSION` variable instead. `tide login --print-token`, run on a machine where
+you can log in, creates a separate session and prints its token; `tide logout` with the same
 variable cuts it off, without touching the machine's own. This token opens the whole account: keep it
 like a password, in the secrets of the agent's platform, never in a shared or versioned
 configuration file.
@@ -51,21 +51,21 @@ previous text in its history. But the trash empties itself once the account's re
 ## Setting up
 
 The agent does not run in the app: it is an MCP client (Claude Code, Claude Desktop...) that launches
-`notes mcp` on a machine that reaches the database — in practice the server, or the computer from which the
-CLI is already used.
+`tide mcp` on a machine that reaches the server — in practice the computer from which the CLI is already used: it is a
+client of the API, like the CLI.
 
-The setup, the declaration with the client and the detail of the twenty-two tools are in
-[MCP.md](https://github.com/cyril-fl/notes/blob/develop/notes-go/MCP.md), kept up to date with the code.
+The setup, the declaration with the client and the detail of the twenty-four tools are in
+[MCP.md](https://github.com/cyril-fl/tide/blob/develop/MCP.md), kept up to date with the code.
 
 ## Reaching it from Claude on the web
 
-For a client that cannot launch `notes mcp` itself (Claude on the web or phone), the server exposes the MCP
+For a client that cannot launch `tide mcp` itself (Claude on the web or phone), the server exposes the MCP
 over HTTPS through a tunnel. Tested with Claude on 2026-11-15:
 
 - **Tailscale Funnel must be on port 443.** Claude does not reach another port (8443 was tried and fails).
 - **To try it, run the funnel in the foreground** (without `--bg`): it closes with `Ctrl+C`, so nothing stays
   open to the internet after the test.
-- **If port 8081 is already taken** on the machine, the MCP container does not start (`address already in
-  use`). Set `NOTES_MCP_LISTEN` in `.env` to another local address and point the tunnel at it.
+- **If port 8081 is already taken** on the machine, the server container does not start (`address already in
+  use`). Set `TIDE_MCP_LISTEN` in `.env` to another local address and point the tunnel at it.
 
-The exact commands are in [MCP.md](https://github.com/cyril-fl/notes/blob/develop/notes-go/MCP.md).
+The exact commands are in [MCP.md](https://github.com/cyril-fl/tide/blob/develop/MCP.md).
