@@ -146,7 +146,7 @@ They are split into sections:
 ![The comparison table of the Standard, Advanced and Ultra plans](images/app-formules.png)
 - **Users** (admin account only): the server's accounts (search, deletion after confirmation) and the pending invitations, each with its link to copy and an expiry date; **Invite** creates a new one, valid for 7 days, single-use. For a forgotten password, **Reset the password** creates a new password, shown only once (to pass on to the person), and logs out all their devices.
 
-![Settings > Users: the server's accounts and a pending invitation](images/app-utilisateurs.png)
+![Settings > Users: the server's accounts, searchable, with the reset-password and delete buttons, and Invite](images/app-utilisateurs.png)
 
 ![The settings, Dracula theme in dark mode](images/app-reglages-dracula.png)
 
