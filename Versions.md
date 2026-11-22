@@ -2,6 +2,10 @@
 
 The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
 
+## v1.25.3: no tag from a wiki link (22 Nov 2026)
+
+- A `#word` inside a `[[link]]`, such as `[[#Heading]]`, no longer tags the note. A note already tagged this way loses that tag at its next save.
+
 ## v1.25.2: snippet shortcut label (22 Nov 2026)
 
 - Settings > Content names the shortcut of a new note from a snippet **Option T**, the key the app answers to.

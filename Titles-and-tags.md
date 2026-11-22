@@ -24,7 +24,7 @@ A note's path (`/Projects/Ideas`), used to target it in the CLI, follows its tit
 
 ## Tags
 
-A note's tags are the `#words` of its text, outside code and links. Writing `#idea` creates the tag and links it to the note, erasing it removes it from the note. Renaming or deleting a tag fixes the text of all its notes. A tag removed from the text of its last note disappears, and so does one whose last note is erased from the trash (emptied, deleted for good or purged after the delay). A tag still carried by a note in the trash stays.
+A note's tags are the `#words` of its text, outside code, links (`[[…]]` included) and web addresses. Writing `#idea` creates the tag and links it to the note, erasing it removes it from the note. Renaming or deleting a tag fixes the text of all its notes. A tag removed from the text of its last note disappears, and so does one whose last note is erased from the trash (emptied, deleted for good or purged after the delay). A tag still carried by a note in the trash stays.
 
 A tag contains letters, digits, `_` or `-`, with at least one letter: `#go-lang` is a tag, `#123` and `C#` are not.
 
@@ -36,16 +36,16 @@ A link has two forms in the text:
 
 | Form | When | Effect |
 |---|---|---|
-| `[[Groceries]]` | as long as no note, or several, are called "Groceries" | **pending**: shown in dotted gray, linked as soon as a single note has that title |
+| `[[Groceries]]` | as long as no note, or several, are called "Groceries" | **pending**: shown in gray with a dashed underline (in blue, dotted, when several notes have that title), linked as soon as a single note has that title |
 | `[Groceries](note:3f2a…)` | as soon as a single note is called "Groceries" | **linked by id**: follows that note even if another takes its title; the text between brackets follows its title |
 
 - On save, a `[[Title]]` that designates a single note becomes the by-id form. Picking a note in the `[[` menu gives that form directly.
 - To tell apart two notes with the same title, write the path: `[[/Projects/Ideas]]`.
-- `[[Note#Heading]]` links a specific heading of another note, and opens it at that spot; `[[#Heading]]` links a heading of the note itself and scrolls to it. Typing `#` after a note's name in the `[[` menu suggests its headings. The link follows that heading even if it is renamed, and the export writes it again in this form.
+- `[[Note#Heading]]` links a specific heading of another note, and opens it at that spot; `[[#Heading]]` links a heading of the note itself and scrolls to it. Typing `#` after a note's name in the `[[` menu suggests its headings. The link follows its note even if the note is renamed, but not a renamed heading: it is then listed among the broken links. The export writes it again in this form.
 - Under each note, the app lists its **links** and its **backlinks** (the notes that cite it, with the line where), and the notes with the same tags. The graph connects linked notes with a solid line.
-- Settings > Links lists, for all notes, the pending links, the ambiguous links (several notes with the same title), a `[[Note#Heading]]` whose target note does not have that heading, and the cited files the server no longer has.
+- Settings > Content > Links (Advanced plan) lists, for all notes, the pending links, the ambiguous links (several notes with the same title), a `[[Note#Heading]]` whose target note does not have that heading, and the cited files the server no longer has.
 
 ## Including a note, attaching a file
 
-- `![[Note]]` shows that note read-only, under the link that designates it; `![[Note#Heading]]` shows only that section. Tables, callouts and Mermaid diagrams of the included note are drawn. Typing `![[` suggests the notes to include; an inclusion in the middle of a sentence is shown as a link, on the background of a code block.
+- `![[Note]]` shows that note read-only, under the link that designates it; `![[Note#Heading]]` shows only that section. Tables, callouts and Mermaid diagrams of the included note are drawn. Typing `![[` suggests the notes to include; the included note is drawn on the background of a code block; an inclusion in the middle of a sentence is shown as a plain link, like `[[Note]]`.
 - A PDF, a zip, a sound or a video cited in a note becomes an **attachment**, as a link that downloads it. Importing a folder or a zip turns the files its notes cite this way into attachments, and the export keeps them.
