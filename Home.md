@@ -1,28 +1,57 @@
 # Tide
 
-Markdown note-taking, a bit like Obsidian: notes filed in folders, linked together by their `#tags`.
+Tide is a self-hosted markdown note-taking app, a bit like Obsidian. Notes live in folders and connect through their `[[links]]` and `#tags`. A Go server on PostgreSQL keeps them, encrypted, and serves three ways to use them: a web app, a command-line tool and an MCP server for AI agents.
 
-Current version: **v1.25.3**.
+Current version: **v1.45.2**.
 
-## The parts
+![A note in the Tide web app](images/app-note.png)
 
-| Part | Role | Doc |
-|---|---|---|
-| `tide-server` | The HTTP API and the admin's commands, in Go, on PostgreSQL (Bun ORM); files in Silo (S3) | [README](https://github.com/cyril-fl/tide/blob/develop/README.md), [reference](https://github.com/cyril-fl/tide/blob/develop/docs/reference.md) |
-| `tide` | The CLI and the MCP server for agents, clients of the API | [README](https://github.com/cyril-fl/tide/blob/develop/README.md), [MCP](https://github.com/cyril-fl/tide/blob/develop/MCP.md) |
-| `web/` | Web app in Nuxt and Nuxt UI, serverless: the browser calls the API | [README](https://github.com/cyril-fl/tide/blob/develop/web/README.md) |
+## Three ways in
 
-The CLI and the MCP server go through the API, which holds the business code: a rule (title, tags, trash...) applies the same way on every side.
+All three talk to the same API, which holds the business rules: a title, a tag or a trashed note behaves the same whichever you use.
 
-The whole stack starts from the root of the repo with `make up` and stops with `make down`.
+| | What it is | Use it to | Start with |
+|---|---|---|---|
+| **Web app** | A Nuxt app in the browser, made to work on a phone and a tablet too | Write, organize, browse the graph, manage the account | [Web app](Web-app), [Editor](Editor) |
+| **CLI** (`tide`) | A terminal client of the API, with every reading command in `--json` | Script, batch-edit, import and export, browse in the terminal | [CLI](CLI) |
+| **MCP** (`tide mcp`) | A server that gives an agent (Claude, Codex…) 24 tools on your notes | Let an assistant search, read, tag and file your notes | [Agents](Agents) |
 
-## Pages
+## Where to start
 
-- [Web app](Web-app): what the app does and how to use it
-- [Titles and tags](Titles-and-tags): how a note gets its title, its tags and its links
-- [Agents](Agents): entrusting your notes to an agent, what it can do and for which account
-- [Theme](Theme): choosing a theme, adding one, the fonts
+| You want to | Read |
+|---|---|
+| Try it on your machine, or host it | [Installation](Installation) |
+| Understand how a note gets its title, tags and links | [Titles and tags](Titles-and-tags) |
+| Use the editor to its full extent | [Editor](Editor) |
+| Go back to an old text, or merge a copy of a note | [History and merge](History-and-merge) |
+| Know what each plan unlocks | [Plans](Plans) |
+| Run a server for several accounts | [Administration](Administration) |
+| Call the API or work on the code | [API](API), [Architecture](Architecture), [Contributing](Contributing) |
+
+## All the pages
+
+**Using Tide**
+
+- [Web app](Web-app): sidebar, palette, folders, tags, tabs, trash, phone
+- [Editor](Editor): markdown, links, images, diagrams, formulas, snippets, source mode
+- [History and merge](History-and-merge): versions, restoring, copies, merging, conflicts
+- [Graph](Graph): the map of notes and tags
+- [Titles and tags](Titles-and-tags): the rules that turn a text into a title, tags and links
+- [Settings](Settings): appearance, content, import and export, storage
+- [Plans](Plans): Light, Normal and Advanced
+- [Theme](Theme): the themes, and how to add one
+
+**Terminal and agents**
+
+- [CLI](CLI): install, log in, the commands
+- [Agents](Agents): the MCP server, for which account, how to connect a client
+
+**Hosting and development**
+
+- [Installation](Installation): local and production
+- [Administration](Administration): accounts, invitations, encryption, backup
+- [API](API): sessions, tokens, routes
+- [Architecture](Architecture): how the code is laid out
+- [Contributing](Contributing): run, test, and add a command, a setting or a theme
 - [Data](Data): the database tables
 - [Versions](Versions): what each version brought
-
-Installation, the CLI commands, the API routes and the MCP server setup are in the READMEs, kept up to date with the code.

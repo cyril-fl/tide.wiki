@@ -170,20 +170,21 @@ erDiagram
 
 | Table | Role |
 |---|---|
-| `users` | The accounts and their settings (v0.17.0; language in v0.18.0, other settings in v0.19.0, avatar in v0.22.0, snippets in v0.24.0, encryption key in v0.25.0, Advanced mode in v0.31.0, plan and admin in v0.59.0/v0.79.0; since then the folder sort, the smart folders, the sidebar's lists, the notes with the same tags, the note previews and what follows a merge). `updated_at` refuses a settings change made over an older read. |
+| `users` | The accounts and their settings: language, theme and mode, view, sort, plan, the sidebar's lists, the notes with the same tags, the previews, what follows a merge, the snippets, the avatar and the encryption key. `updated_at` refuses a settings change made over an older read. |
+| `device_codes` | The code `tide login` shows, between the CLI asking and the account allowing it from the web app: short-lived and single-use. |
 | `sessions` | One login per device. The client keeps the token, the database only its fingerprint. |
 | `api_tokens` | The API tokens of a script or an agent, read-only or not, and the connections of OAuth clients (the MCP over HTTP). The database keeps only fingerprints. |
 | `oauth_codes` | An OAuth client's authorization code, between the consent and the token: single-use, valid for a minute. |
 | `throttles` | The wrong tries in a row (a password from an address...), kept in the database so a restart does not forget them. |
-| `invites` | An admin's invitations (v0.79.0): a single-use link, valid for 7 days. |
+| `invites` | An admin's invitations a single-use link, valid for 7 days. |
 | `items` | Notes and folders in a single tree, by `parent_id`. A deletion fills `deleted_at`: the item is in the trash. |
 | `metadata_notes` | A note's content, encrypted, its lock and its pinning. The title is in `items` and is read from the content. The search index (`grams`, `headings`, `heading_names`) holds only fingerprints. A copy made from a version remembers its original (`fork_of`) and the text to merge from. |
 | `metadata_folders` | A folder's favorite flag. |
 | `tags` | An account's tags, drawn from the `#words` of the notes. |
 | `notes_on_tags` | Which note carries which tag. |
 | `notes_on_links` | The resolved `[[links]]`: the note `source_id` points to the note `target_id`. |
-| `files` | An account's images (v0.21.0), and since v0.66.0 the PDFs, zips, sounds and videos attached to a note. The file itself is in Silo, under `<user_id>/<id>`; the app reads it through `GET /api/files/{id}`. |
-| `note_versions` | A note's old texts (v0.51.0): one version per writing session, at least one per hour, with no limit on the number since v0.59.0, encrypted like the content. Deleted with the note. |
+| `files` | An account's images, and the PDFs, zips, sounds and videos attached to a note. The file itself is in Silo, under `<user_id>/<id>`; the app reads it through `GET /api/files/{id}`. |
+| `note_versions` | A note's old texts one version per writing session, at least one per hour, with no limit on the number, encrypted like the content. Deleted with the note. |
 | `notes_on_files` | Which note cites which file. A file that no note cites anymore gets `orphaned_at`, and goes after the account's trash delay. |
 | `graph_layouts` | The layout of an account's whole graph, computed by the server and shared by its devices, encrypted. |
 

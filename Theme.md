@@ -5,7 +5,7 @@
 Each account chooses its theme and its mode in Settings > Appearance (since v0.19.0). Both are stored on the account (`theme` and `color_mode` in `PATCH /api/me`) and follow it from one device to another.
 
 - **Themes**: Notes (default), Dracula, Catppuccin, Nord, Gruvbox, Everforest, Tokyo Night, Vue, chosen with a click on their thumbnail.
-- **Mode**: system (default), light or dark. Once light or dark is chosen, a button at the bottom of the sidebar switches between them. The ⌘K palette changes the theme.
+- **Mode**: system (default), light or dark. Once light or dark is chosen, a button at the bottom of the sidebar switches between them. In the ⌘K palette (Normal plan), moving over a theme shows it on the whole app; **Enter** keeps it and **Escape** puts the account's back.
 
 ![Choosing the theme in the settings](images/app-reglages-dracula.png)
 

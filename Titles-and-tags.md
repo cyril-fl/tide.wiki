@@ -30,7 +30,7 @@ A tag contains letters, digits, `_` or `-`, with at least one letter: `#go-lang`
 
 ## Links
 
-Write `[[Title]]` to link a note to the note with that title (any case, outside code). In the app, typing `[[` suggests notes, those sharing the most tags with the open note first in advanced mode.
+Write `[[Title]]` to link a note to the note with that title (any case, outside code). In the app, typing `[[` suggests notes, those sharing the most tags with the open note first in the Normal and Advanced plans.
 
 A link has two forms in the text:
 

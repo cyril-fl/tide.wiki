@@ -1,6 +1,110 @@
 # Versions
 
+The plans were named Standard, Advanced and Ultra until v1.45.0; they are now Light, Normal and Advanced ([Plans](Plans)). Entries below keep the names of their time.
+
 The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
+
+## v1.45.2: formatted tile previews (30 Nov 2026)
+
+- A note's tile shows its start formatted, title included, as in Apple Notes: headings, lists, tasks, marks and `[[links]]`.
+
+## v1.45.1: links on touch screens (30 Nov 2026)
+
+- A `[[Note#Heading]]` opened beside scrolls its panel to the heading.
+- A long press on a `[[link]]` on iPhone and iPad opens its menu, not Safari's text selection and link preview.
+
+## v1.45.0: plans by use, theme preview (30 Nov 2026)
+
+- Hovering or arrowing over a theme in the ⌘K palette shows it on the whole app; **Enter** keeps it, **Escape** puts the account's theme back.
+- The plans follow the use and are named **Light**, **Normal** and **Advanced** (ids `base`, `pro`, `ultra` unchanged): the `/` menu, tables, callouts and right-click are in Light; tabs, hidden folders and tile previews in Normal; list preview, broken links, stored files and panels in Advanced. See [Plans](Plans).
+- A merge or a rebase mentions the history only on plans that show it.
+- `tide` alone in a terminal welcomes with the account, its last changed notes and the commands to start with; the CLI help is shorter and colored in a terminal.
+
+## v1.44.4, v1.44.3: the Notes theme (29 Nov 2026)
+
+- The Notes theme's greys are warm, from the silent black `#33332f` as the dark background, no longer tinted blue; its dark error red is lightened to keep WCAG AA on them.
+- Its dark accent is the citrusy olive `#d2e3b5`, greener than the yellowish olive it replaces.
+
+## v1.44.2, v1.44.1: selection beside the preview (29 Nov 2026)
+
+- The lasso keeps the rows it covered once they scroll out of sight, and follows the list when it scrolls while dragging.
+- In a list beside the preview, a plain click on a note empties the selection, the note shown is not lit while a selection is made, and a ⇧-click range starts from the note shown.
+
+## v1.44.0: live changes (29 Nov 2026)
+
+- What an agent (MCP), the CLI or another device changes shows at once in the open web app. A stream of the account's changes (`GET /api/events`, server-sent events) makes the lists, the sidebar and the search read again; the open note follows when nothing typed waits, or a banner offers to merge. The reverse proxy must not buffer that route.
+- A lost session, a login or a signup empties the browser's caches; deleting the data or an import refreshes an open preview.
+
+## v1.43.2, v1.43.1, v1.43.0: foldable blocks, the MCP pins and locks (29 Nov 2026)
+
+- A foldable block (Apple Notes style) and Obsidian's foldable callouts, offered by `[!` at the start of a line; the `/` menu offers headings down to level 6. Callouts read as in Obsidian (listed by their name, chevron in the margin, a foldable callout without a title folds to its label alone).
+- Task lists (`- [ ]`, `- [x]`) show in the read-only preview beside a list and in embedded notes.
+- The MCP pins, locks and restores like the CLI: `create_item` takes `pin` and `lock`, `edit_note` takes `pin`, `lock` and `restore_version`.
+- `tide show tag` takes `--prefix` and `--min-notes` for `--list` and `--similar`, `--limit` and `--offset` for a tag's notes; `tide search` takes `--offset`.
+- The `--json` outputs of the CLI are a contract held by a test: fields are only added, a list stays an array.
+- A pinned note shows a pin on its card and row; the menu of a note locks or unlocks it.
+- Fix: an open note shows its text as a tag deleted or renamed left it, instead of writing the old one back at the next edit.
+
+## v1.42.0, v1.41.0: the graph as squares (29 Nov 2026)
+
+- The graph is a grid of shaded squares with a legend and zoom steps; its lines on hover are chosen in Settings > Appearance, an Advanced feature. See [Graph](Graph).
+- The squares are easier to hover and tap: the pointer reaches the nearest square from the space around it (10 px with a mouse, 16 px with a finger), and the hovered square holds against a near neighbor.
+- On a phone, the list preview and the editor's panels stack cleanly; a file inserted while an image is selected goes after it instead of replacing it.
+
+## v1.40.0, v1.39.0: Content and Applications sections (29 Nov 2026)
+
+- The settings' Editor, Content and Smart folders sections become one **Content** section; the API tokens and the agents connected by OAuth move to their own **Applications** section.
+- The account's name is edited in place, from a pencil, with save and cancel beside the field. On the settings and account pages, the avatar menu links back to the notes.
+
+## v1.38.0, v1.37.0: one page frame and one list (29 Nov 2026)
+
+- Folders, tags, searches and smart folders share one page frame and one list: each pane has its own bar and footer, the same rows, selection, move and shortcuts; the preview on a phone sits above the list.
+- One menu in a folder's footer sorts and filters: each sort shows its way and its rank, a Type row goes to the next type at each click, Reset clears both.
+
+## v1.36.0, v1.35.2, v1.35.1: offline and slow networks (29 Nov 2026)
+
+- A service worker keeps the app's shell and the `/api/files` images, so the app opens offline.
+- API calls time out after 10 s, a `GET` is tried once more, and an offline or slow-network badge replaces the toasts while offline.
+- A failed save of a note is sent again when the network comes back or the page is visible again.
+
+## v1.35.0, v1.34.0, v1.33.1, v1.33.0: list preview (25 to 26 Nov 2026)
+
+- A folder, a tag, a search or a smart folder (Advanced, screens from 1024 px) gets a preview button: its notes in rows beside a read-only pane. A click shows the note there with its `#tags` (a `[[link]]` in it shows its note in turn), its padlock unlocks it to edit in place, a double click opens it in the editor, and the grid stays available beside the preview. The choice is kept on the device.
+- The folder list has sortable column headers (name, created, modified); the list beside the preview resizes, its date columns hiding when it gets narrow.
+- A right-click on a web link card or an image already selected opens its size menu again.
+
+## v1.32.3, v1.32.2, v1.32.1, v1.32.0: panels (25 Nov 2026)
+
+- The editor in panels (Advanced): up to four notes side by side, each panel with its own tabs: two below 1700 px (stacked on a phone or a tablet held upright), three up to 2500 px, four beyond. Drag a tab to another panel's bar to move it, or onto a panel's edge to open a new panel there; a panel goes with its last tab. Panels resize by their handles, their widths kept; a narrower window folds the panels that no longer fit into the last one.
+- A smart folder dragged onto a group goes inside it, at the end. A smart folder that needs one tag and one of several others (`a AND (b OR c)`) keeps that rule when it is opened and saved again.
+- Fix: the folders, tags, searches, graph, trash, account and settings pages show their title and buttons again.
+
+## v1.31.0: smart folder tags (24 Nov 2026)
+
+- A smart folder picks its tags in one input: each tag is flipped between with and without by a click, and a choice between all of the tags and at least one appears from two tags.
+
+## v1.30.0: the CLI does everything the MCP does (24 Nov 2026)
+
+- `tide show note` reads several notes in one request, `--max-chars` keeps the start of each; `tide show folder` shows the root, pages with `--limit` and `--offset` and adds each note's tags, length and preview; `tide show links <note>` lists its links, backlinks and the notes sharing its tags.
+- `tide add/show file`, `add/show/remove snippet`, `add/show/edit/remove search` for the saved searches.
+- `tide edit search` and the MCP's `save_search` keep a deleted tag's id instead of refusing it.
+
+## v1.29.1, v1.29.0: the CLI catches up with the API (23 Nov 2026)
+
+- `tide show note` gives tags, dates, the lock, and `--json`, `--history` and `--version`; `tide edit note --restore-version` brings a version back; `tide add note` takes `--pin` and `--lock`.
+- `tide show links` lists broken links; `tide replace` replaces a text in every note with `--dry-run` and `--summary`; `--json` on every command that reads.
+
+## v1.28.0: smart folder groups (23 Nov 2026)
+
+- Smart folders can be grouped in the sidebar (a **+** menu adds a smart folder or a group, groups open and close). **Delete** or **Backspace** removes the selected notes in a folder and on a tag page. A big import no longer slows down while uploading.
+
+## v1.27.0: the MCP works in batches (23 Nov 2026)
+
+- `delete_item`, `move_item` and `restore_item` take several notes or folders, `delete_tag` and `rename_tag` several tags, in one call; `PATCH /api/tags` renames several tags to one name in a single transaction.
+
+## v1.26.0: selecting with a square (22 Nov 2026)
+
+- Select items with a dragged square on the empty space of a folder or a tag page; the notes of a tag page can be selected with ⌘-click or ⇧-click and exported or deleted from the footer.
 
 ## v1.25.3: no tag from a wiki link (22 Nov 2026)
 

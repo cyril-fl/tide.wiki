@@ -1,0 +1,122 @@
+# Editor
+
+A note is a markdown text edited in place: what you see is rendered markdown, and the **source mode** shows the markdown itself. There is no title field: the title, the tags and the links all come from the text ([Titles and tags](Titles-and-tags)).
+
+![An open note, with a link and its tags](images/app-note.png)
+
+## Writing
+
+- A toolbar offers headings, lists, checkboxes, links, a code block and an image or file button (the camera on a phone).
+- **Saving is automatic**, about a second and a half after the last keystroke, and when you leave the page. Each change of text also keeps the old one as a version ([History and merge](History-and-merge)).
+- **⌘F** searches in the open note: each occurrence is highlighted, a counter ("3/12") locates it, and you replace one or all.
+- A note emptied of its text goes to the trash when you leave it.
+- **Comments** `%%text%%` or `<!--text-->` are hidden in the editor and kept as written in the markdown; the source mode shows them.
+
+## Tags and links
+
+- Writing `#idea` creates the tag and links it to the note. Typing `#` suggests the existing tags.
+- Typing `[[` suggests notes: choosing one inserts a `[[Title]]` link, and a click on a link opens the note. In Normal and Advanced, the notes sharing the most tags with the open note come first.
+- `[[Note#Heading]]` links a heading of another note and opens it there; `[[#Heading]]` scrolls to a heading of the note itself.
+- `![[Note]]` **includes** that note read-only under its link, `![[Note#Heading]]` only a section. Tables, callouts and diagrams of the included note are drawn.
+- Under the note, **Related notes** lists its **Links**, its **Backlinks** (the notes that cite it, with the line), the **Unlinked mentions** (notes that name it without a link), the **Forks** and the notes with the **Same tags**.
+
+The rules are in [Titles and tags](Titles-and-tags).
+
+## Images, files and link cards
+
+- **Pasting or dragging an image** (PNG, JPEG, GIF or WebP, 20 MB at most) inserts it at that spot. A click opens it in a new tab; a right-click (or a long press) offers its size: **Original size** (default), **Small**, **Medium** or **Large** (the full width). The size is written as the image's title in the markdown: `![photo.png](/api/files/… "small")`.
+- A PDF, a zip, a sound or a video becomes an **attachment**, shown as a link that downloads it.
+- A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes (right-click to choose; a new link is a mini card). In the markdown, the size is the link's title: `[Text](https://… "mini")`.
+- An image follows its note into the trash.
+
+![A selected image and its size menu](images/app-note-image-taille.png)
+
+## Diagrams and formulas
+
+- A `` ```mermaid `` code block is drawn as a diagram.
+- A LaTeX formula, `$inline$` or `$$block$$`, is drawn with KaTeX. `$5 and $10` stays text.
+- The code stays visible while the cursor is in it; a click on the drawing reopens it, and an error shows in red. A menu above a code block chooses its language and turns a LaTeX block into a formula.
+- Both are loaded on demand, and are drawn in an included note too.
+
+![A Mermaid diagram and a LaTeX formula drawn in a note](images/app-diagramme-formule.png)
+
+## Snippets
+
+Typing `;;` suggests your **snippets**, reusable markdown you write in [Settings](Settings#content). The chosen one is inserted at the cursor, and its `#tags` are added to the note. **⌥T** starts a new note from a snippet.
+
+![An image in a note, and the snippets suggested after ;;](images/app-note-image.png)
+
+## Source mode
+
+The **Source mode** button at the bottom of the note shows its markdown as plain text in a CodeMirror editor, saved as you type. It has multiple cursors (**Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shift+G** on all of them, **⌥-click** adds one where you click) and its own search and replace (**⌘F**). Pressing the button again goes back to the editor, which restarts from that text.
+
+![A note in source mode](images/app-pro-source.png)
+
+## Locking a note
+
+The **padlock** at the bottom of the note locks it read-only: neither the editor nor the source mode can change the text, the toolbar disappears, and the API refuses a write. A second click unlocks it. It keeps a clumsy tap on a phone from altering a reference note. A locked note carries a small padlock in its folder, in **Pinned**, in **Recent** and in the search palette.
+
+![A folder as a grid: the locked note carries a padlock on its card](images/app-note-verrouillee.png)
+
+## Pinning
+
+**Pin** in a note's menu (right-click, or the **…** of the palette) pins it at the top of its folder and in **Pinned**, without changing its modification date.
+
+## Menus, tables and callouts
+
+### The `/` menu and the right-click menu
+
+Typing `/` at the start of a word opens a menu under the cursor to turn the line into text, a quote, a code block, a separator, a table, a formula or a diagram, with submenus for **Headings** (1 to 6), **Lists** (bulleted, numbered, tasks) and **Callouts**. Move with the mouse, the arrows or the first letter of an entry. **Backspace** erases the `/` and closes the menu, a second `/` writes `//`, **Esc** leaves the `/` in the text. In a code block, `/` stays text. A right-click in a note opens the same menu on the clicked line (not on a touch screen, nor in a locked note).
+
+![The / menu open under the line, and its Callouts submenu](images/app-pro-menu-slash.png)
+
+### Tables
+
+"Table" in the `/` menu inserts a table with its header row; **Tab** moves to the next cell. A bar above the table adds a row or a column, or deletes the row, the column or the table. It is saved as a Markdown table.
+
+![A table in a note, and the bar to add or delete rows and columns](images/app-pro-tableau.png)
+
+### Callouts
+
+A quote that starts with `[!type]` (`> [!note]`, the Obsidian and GitHub syntax) becomes a colored callout: note in blue, tip and `success` in green, warning and `important` in orange, danger, `caution` and `error` in red, other types in blue. A title on the same line (`> [!tip] Luggage`) is kept, and the type label follows the account's language.
+
+Typing `[!` at the start of a line offers the callouts by name, and a **foldable block** like Apple Notes'. A callout followed by `+` or `-` (`> [!warning]+`) is foldable as in Obsidian, with its chevron in the margin; a foldable callout without a title folds to its label alone.
+
+![Note, tip, warning and danger callouts in a note](images/app-pro-encadres.png)
+
+### Code
+
+Code blocks are syntax-highlighted. A menu above a block chooses its language.
+
+![A syntax-highlighted Go code block](images/app-pro-code.png)
+
+## More in Normal and Advanced
+
+Some tools are kept for the larger plans ([Plans](Plans)). **Normal** adds the context panel, the focus mode and the word counter below, the version history ([History and merge](History-and-merge)), `[[` suggestions sorted by shared tags, and the **Move to…**, **Rename** and **Change theme** actions of the ⌘K palette.
+
+### Context panel
+
+On a screen of 1024 px and up, a panel to the right of the note shows:
+
+- its **outline**: a click on a heading leads to it;
+- its **related notes**: links, backlinks and same tags;
+- its **history** ([History and merge](History-and-merge));
+- the **graph** of the note and its neighbors.
+
+On a phone, with no panel, the related notes and the history are under the text.
+
+![A note with the context panel](images/app-pro-panneau.png)
+
+### Focus mode
+
+The button at the bottom right of the note, or **⌘.**, leaves only the note on screen. The same key, or changing page, turns it off.
+
+![The same note in focus mode](images/app-pro-focus.png)
+
+### Word counter
+
+The foot of the note shows its word count, updated as you type; punctuation and emoji do not count.
+
+## On a touch screen
+
+The toolbar gains **Undo**, **Redo**, **Select all** and **Clear the note** (after confirmation), and scrolls on its own without scrolling the note. A long press in the text opens the phone's native copy-paste menu; on a link, a card or an image it opens their menu.
