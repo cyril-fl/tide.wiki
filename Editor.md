@@ -4,6 +4,71 @@ A note is a markdown text edited in place: what you see is rendered markdown, an
 
 ![An open note, with a link and its tags](images/app-note.png)
 
+## Cheat sheet
+
+Use **Ctrl** instead of **⌘** outside macOS. The plan in the last column is the one that has the feature ([Plans](Plans)); empty means Light.
+
+### Typing triggers
+
+| Type | Gives | Plan |
+|---|---|---|
+| `;;` | The list of your **snippets**; the chosen one is inserted and its `#tags` join the note | |
+| `[[` | Suggests notes to link; then `#` suggests a note's headings (`[[Note#Heading]]`) | sorted by shared tags: Normal |
+| `[[#` | Suggests the headings of the note itself | |
+| `![[` | Suggests notes to **include** read-only (`![[Note]]`, `![[Note#Heading]]`) | |
+| `#` + word | Creates a tag and suggests existing ones | |
+| `/` at the start of a word | The **block menu**: text, headings 1 to 6, lists, quote, code block, separator, table, formula, diagram, callouts | |
+| `[!` at the start of a line | Callouts by name, and the foldable block | |
+| `> [!tip]` | A colored callout (`note`, `tip`, `success`, `warning`, `important`, `danger`, `caution`, `error`); `+` or `-` after it makes it foldable | |
+| `` ```mermaid `` | A diagram, drawn when the cursor leaves it | |
+| `$x$`, `$$x$$` | A LaTeX formula, inline or block | |
+| `%%text%%`, `<!--text-->` | A comment, hidden in the editor and kept in the markdown | |
+
+### Keys
+
+| Key | Does | Plan |
+|---|---|---|
+| **⌘F** | Search and replace in the open note (source mode has its own) | |
+| **⌥T** | New note that starts with a snippet | |
+| **⌥N**, **⌥⇧N** | New note, new folder (outside the text field) | |
+| **⌘Z**, **⌘⇧Z** | Undo, redo while typing | |
+| **⌘.** | Focus mode on and off | Normal |
+| **⌘B**, **⌘I**, **⌘⇧S**, **⌘E** | Bold, italic, strikethrough, inline code | |
+| **⌘⌥1**, **⌘⌥2**, **⌘⌥3** | Heading 1, 2, 3 | |
+| **⌘⇧7**, **⌘⇧8**, **⌘⇧9** | Numbered list, bulleted list, task list | |
+| **⌘⇧B** | Quote | |
+| **⌘⌥C** | Code block | |
+| **Tab** | Next cell, in a table | |
+| **Esc** | Closes a menu and leaves the `/` in the text | |
+| **Backspace** | In the `/` menu: erases the `/` and closes it | |
+
+In **source mode**: **Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shift+G** on all of them, **⌥-click** adds one where you click, **⌘F** searches.
+
+### Markdown typed as you go
+
+| Type | Becomes |
+|---|---|
+| `# `, `## `, `### ` at the start of a line | A heading |
+| `- ` or `* ` | A bulleted list |
+| `1. ` | A numbered list |
+| `[ ] ` | A task list |
+| `> ` | A quote |
+| ` ``` ` | A code block |
+| `**text**`, `*text*`, `~~text~~`, `` `text` `` | Bold, italic, strikethrough, inline code |
+
+### Mouse and touch
+
+| Gesture | Does |
+|---|---|
+| Click on a `[[link]]` | Opens the note; **⌘-click** opens it beside (Advanced) |
+| Right-click in the text | The block menu on the clicked line (not on a touch screen) |
+| Right-click or long press on an image | Size: original, small, medium, large |
+| Right-click or long press on a web link | Hyperlink, mini card, large card |
+| Click on a formula or a diagram | Reopens its code |
+| Long press in the text, on a touch screen | The phone's copy-paste menu (on a link, card or image: their menu) |
+| Paste or drop an image or a file | Inserts it at that spot |
+| Padlock at the bottom of the note | Locks it read-only |
+
 ## Writing
 
 - A toolbar offers headings, lists, checkboxes, links, a code block and an image or file button (the camera on a phone).
