@@ -22,6 +22,8 @@ You need [Go](https://go.dev/), [Bun](https://bun.sh/) and Docker ([Colima](http
 
 The CLI by hand, from the repo: `go run ./cmd/tide <args>` (and `./cmd/tide-server` for the server's), with the `.env` loaded and `CONFIG_FILE=$PWD/config/config.yaml`.
 
+To use the CLI of the repo on that stack: `go build -o "$(go env GOPATH)/bin/tide" ./cmd/tide && make connect TO=local`.
+
 Port 5432 on the host belongs to the stack's Postgres: if a tunnel to another database holds it, run the Go tests in the `note-app` container instead.
 
 ## Test
@@ -35,6 +37,7 @@ Port 5432 on the host belongs to the stack's Postgres: if a tunnel to another da
 - **Commits**: one per change, prefixed `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:` or `style:`, checked by a lefthook `commit-msg` hook (`make setup`). Commit messages are in English.
 - **Releases**: an annotated tag per version (`v1.45.2`).
 - **CI** runs on every push and pull request: Go format, vet and tests; lint, Prettier, unit tests, typecheck and build of the app; `swagger.yaml` and `api.d.ts` up to date; the e2e on the Docker stack; the server image built.
+- The lefthook hooks run gofmt, Prettier and actionlint, and check the commit prefix.
 - Rules a machine can check live in `scripts/rules.sh`, run by lefthook and CI.
 
 ## Add a command

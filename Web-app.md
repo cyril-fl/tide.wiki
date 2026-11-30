@@ -44,17 +44,17 @@ These keys do not react while typing, nor in an open menu. Use Ctrl instead of �
 
 ## The sidebar
 
-It is resized by dragging its edge, collapsed with its button or **⌘\\**, and becomes a drawer on a small screen. Collapsed, it stays as an icon bar. From top to bottom:
+It is resized by dragging its edge (its width is kept from one visit to the next), collapsed with the button at the bottom right or **⌘\\**, and becomes a drawer on a small screen. Collapsed, it stays visible as an icon bar: search, notes, graph, trash, settings, theme, and the button to expand it. From top to bottom, in their default order (each account can change it):
 
-- the avatar, the search and the **Graph**;
+- the avatar (see [The account](#the-account)), the search and the **Graph**: the notes connected by their links and their shared tags ([Graph](Graph));
 - **Favorites**: the folders marked as favorites;
 - **Pinned** and **Recent** (the last 5 modified, excluding pinned notes). A locked note carries its padlock there;
 - **Notes**: the root, with a **+** for a new folder, then the folders as a tree;
-- **Smart folders** (Normal): saved searches replayed at each opening, which can be grouped in folders of their own (see [Smart folders](#smart-folders));
+- **Smart folders** (Normal): under the folders, each with its icon, reordered by drag and drop; saved searches replayed at each opening, which can be grouped in folders of their own (see [Smart folders](#smart-folders));
 - **Tags**, at the bottom, as pills: a click filters the tag pages, a right-click renames or deletes a tag (after confirmation, since the tag is erased from the text of its notes);
 - **Trash**, **Light / dark mode** and the collapse button. In system mode there is no light / dark button: the system decides.
 
-Settings > Appearance > **Navigation** shows or hides each list, and from Normal reorders them by dragging. The browser tab shows "Tide - " followed by the title of what is open.
+Settings > Appearance > **Navigation** shows or hides each list (the same on every device), and from Normal reorders them by dragging (a handle to the left of each row); hiding the folders is a Normal feature too. The browser tab shows "Tide - " followed by the title of what is open.
 
 ## Folders
 
@@ -62,16 +62,17 @@ A folder lists its items as a **list** (with sortable column headers: name, crea
 
 - **Moving**: drag an item onto a folder, in the view or in the sidebar; or **Move to…** from the right-click menu, which searches the folders by path.
 - **Selecting**: ⌘-click adds or removes an item, ⇧-click selects a range, **⌘A** selects all, and a **dragged square** on the empty space selects what it covers. The selection's actions (**Move to…**, **Delete**) sit in the footer, **Delete** or **Backspace** removes the selection, and dragging a selected item takes the whole selection along. **Esc** cancels.
-- **Sorting and filtering**: one menu in the footer sorts by name, date created, date modified or pinned, and filters folders or notes. Sorts add up, the first turned on deciding first, each showing its way and its rank; **Reset** clears them. Stored on the account.
+- **Sorting and filtering**: one menu in the footer sorts by name, date created, date modified or pinned (pinned notes and favorite folders), pinned first or last, and filters folders or notes. A click on a sort goes ascending, a second descending, a third turns it off. Sorts add up, the first turned on deciding first, each showing its way and its rank; **Reset** clears them. Folders always come before notes. Stored on the account, the same on all devices.
 - **Undo**: **⌘Z** takes back the last move or deletion, **⌘Y** does it again, outside a field or the editor.
-- **Right-click**: on a folder, new note, new folder, favorite, rename, delete and **Export** (this folder alone, as a zip with its subfolders and images); on a note, pin, lock, delete, share, export.
+- **Right-click**: on a folder, new note, new folder, add to favorites, rename, delete and **Export** (this folder alone, as a zip with its subfolders and its images); on a note, pin, lock, delete, share, export. A selection is exported the same way. In Advanced, a folder is also renamed from the ⌘K palette. A note found in the palette has the same menu from its **…** button, a right-click or **→**.
 - **Preview** (Advanced, from 1024 px): the preview button of a folder, a tag or a search shows a read-only pane beside its list. A click on a note shows it there with its tags (a `[[link]]` in it shows its note in turn); its padlock unlocks it for editing in place, and a double click opens it in the editor.
+- An empty folder directly offers to create a note or a folder.
 - Two folders in the same folder cannot share a name, in any case (`Projects` and `projects` clash). Notes can.
 - A pinned note shows a pin on its card and row.
 
 ## Tag pages
 
-A tag's page lists the notes that carry it. The sidebar's tags filter it: a click includes a tag, a second excludes it, a third leaves it (the filter is in the address). The header has a menu (export its notes, create a smart folder from its tags, rename or delete a single tag) and a **+** that opens a new note with the included tags. Its notes can be selected, exported and deleted like a folder's.
+A tag's page lists (or shows as a grid) the notes that carry it. The sidebar's tags filter it: a click includes a tag, a second excludes it, a third leaves it (the filter is in the address). The header has a menu (export its notes, create a smart folder from its tags, rename or delete a single tag) and a **+** that opens a new note with the included tags. Its notes can be selected, exported and deleted like a folder's.
 
 ## Smart folders
 

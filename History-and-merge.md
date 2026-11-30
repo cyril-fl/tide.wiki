@@ -16,11 +16,11 @@ Versions follow the note into the trash and go with it when it is erased for goo
 
 Open the history from the **context panel** (Normal and Advanced, on a screen of 1024 px and up), or from the clock at the bottom of the note on a phone.
 
-- The most recent version is the current text, dated from its last save. A note never modified, such as an imported one, therefore already has one.
-- A click on a version shows it.
-- **Compare** shows the lines of that version struck through and those of the current text underlined.
+- The most recent version is the current text, dated from its last save: a note never modified, an imported note for example, therefore already has one. The following ones are the old texts.
+- A click on a version shows it. The history is collapsible like the related notes.
+- **Compare**, **Restore this version** and **New note from this version** are icons with a tooltip. **Compare** shows the lines of that version struck through and those of the current text underlined.
 - **Restore this version** puts the text back in the note, like a keystroke: it is saved, and **⌘Z** undoes it.
-- **New note from this version** creates a note with that text and its tags.
+- **New note from this version** creates a note with that text and its tags. On the current text, it is the only one active.
 
 ### From the CLI
 

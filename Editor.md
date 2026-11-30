@@ -83,7 +83,7 @@ In **source mode**: **Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shif
 - Typing `[[` suggests notes: choosing one inserts a `[[Title]]` link, and a click on a link opens the note. In Normal and Advanced, the notes sharing the most tags with the open note come first.
 - `[[Note#Heading]]` links a heading of another note and opens it there; `[[#Heading]]` scrolls to a heading of the note itself.
 - `![[Note]]` **includes** that note read-only under its link, `![[Note#Heading]]` only a section. Tables, callouts and diagrams of the included note are drawn.
-- Under the note, **Related notes** lists its **Links**, its **Backlinks** (the notes that cite it, with the line), the **Unlinked mentions** (notes that name it without a link), the **Forks** and the notes with the **Same tags**.
+- Under the note, **Related notes** lists its **Links**, its **Backlinks** (the notes that cite it, with the line where), the **Unlinked mentions** (notes that name it without a link), for a copy the note it was **Forked from** and for an original its **Forks** ([History and merge](History-and-merge)), and the notes with the **Same tags**. How many of those show is **Notes with the same tags** in Settings > Appearance (the others are counted, with links to their tags). In the Normal plan, on a large screen, these lists move to the context panel.
 
 The rules are in [Titles and tags](Titles-and-tags).
 
@@ -91,8 +91,8 @@ The rules are in [Titles and tags](Titles-and-tags).
 
 - **Pasting or dragging an image** (PNG, JPEG, GIF or WebP, 20 MB at most) inserts it at that spot. A click opens it in a new tab; a right-click (or a long press) offers its size: **Original size** (default), **Small**, **Medium** or **Large** (the full width). The size is written as the image's title in the markdown: `![photo.png](/api/files/… "small")`.
 - A PDF, a zip, a sound or a video becomes an **attachment**, shown as a link that downloads it.
-- A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes (right-click to choose; a new link is a mini card). In the markdown, the size is the link's title: `[Text](https://… "mini")`.
-- An image follows its note into the trash.
+- A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes. A click opens the link; a right-click (or a long press) offers the three sizes, **Hyperlink**, **Mini** and **Large**. A new link, pasted or added, is a mini card; an email address becomes a `mailto:` link. The card shows the text, the domain and the site's icon, which the browser fetches from the site itself (the server is not involved). In the markdown, the size is the link's title: `[Text](https://… "mini")`.
+- An image follows its note into the trash. Removed from the text, it stays as long as a version of the note cites it, otherwise for the duration of the trash, in case you undo. The size menu stays visible while you scroll the note, even along a large image.
 
 ![A selected image and its size menu](images/app-note-image-taille.png)
 
@@ -100,7 +100,7 @@ The rules are in [Titles and tags](Titles-and-tags).
 
 - A `` ```mermaid `` code block is drawn as a diagram.
 - A LaTeX formula, `$inline$` or `$$block$$`, is drawn with KaTeX. `$5 and $10` stays text.
-- The code stays visible while the cursor is in it; a click on the drawing reopens it, and an error shows in red. A menu above a code block chooses its language and turns a LaTeX block into a formula.
+- The code stays visible while the cursor is in it; a click on the drawing reopens it to edit. While editing, the code is above the drawing in the same box, and an error shows there in red. A formula can span several lines (**⌘↵** confirms it). A menu above a code block chooses its language, Mermaid included, and turns a LaTeX block into a formula.
 - Both are loaded on demand, and are drawn in an included note too.
 
 ![A Mermaid diagram and a LaTeX formula drawn in a note](images/app-diagramme-formule.png)
@@ -113,13 +113,13 @@ Typing `;;` suggests your **snippets**, reusable markdown you write in [Settings
 
 ## Source mode
 
-The **Source mode** button at the bottom of the note shows its markdown as plain text in a CodeMirror editor, saved as you type. It has multiple cursors (**Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shift+G** on all of them, **⌥-click** adds one where you click) and its own search and replace (**⌘F**). Pressing the button again goes back to the editor, which restarts from that text.
+The **Source mode** button at the bottom of the note shows its markdown as plain text in a CodeMirror editor, saved as you type. It has multiple cursors (**Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shift+G** on all of them, **⌥-click** adds one where you click) and its own search and replace (**⌘F**). What you type there is saved as in the editor. Pressing the button again goes back to the editor, which restarts from that text. The panel's outline and the word counter are not shown in source mode.
 
 ![A note in source mode](images/app-pro-source.png)
 
 ## Locking a note
 
-The **padlock** at the bottom of the note locks it read-only: neither the editor nor the source mode can change the text, the toolbar disappears, and the API refuses a write. A second click unlocks it. It keeps a clumsy tap on a phone from altering a reference note. A locked note carries a small padlock in its folder, in **Pinned**, in **Recent** and in the search palette.
+The **padlock** at the bottom of the note locks it read-only: neither the editor nor the source mode can change the text, the toolbar disappears, and the API refuses a write. A second click unlocks it. It keeps a clumsy tap on a phone from altering a reference note. **Rename** in the palette is refused on a locked note too. A locked note carries a small padlock in its folder, in **Pinned**, in **Recent** and in the search palette.
 
 ![A folder as a grid: the locked note carries a padlock on its card](images/app-note-verrouillee.png)
 
@@ -157,16 +157,16 @@ Code blocks are syntax-highlighted. A menu above a block chooses its language.
 
 ## More in Normal and Advanced
 
-Some tools are kept for the larger plans ([Plans](Plans)). **Normal** adds the context panel, the focus mode and the word counter below, the version history ([History and merge](History-and-merge)), `[[` suggestions sorted by shared tags, and the **Move to…**, **Rename** and **Change theme** actions of the ⌘K palette.
+Some tools are kept for the larger plans ([Plans](Plans)). **Normal** adds the context panel, the focus mode and the word counter below, the version history ([History and merge](History-and-merge)), `[[` suggestions sorted by shared tags, and these actions of the ⌘K palette: **Move to…** for the displayed note or folder (the destination folder is searched by its path), **Rename** for the displayed note, folder or tag (a note's new name is written in its first heading, or in a heading added at the top if it has none; the editor and the source mode show it right away) and **Change theme**, the current theme checked.
 
 ### Context panel
 
 On a screen of 1024 px and up, a panel to the right of the note shows:
 
-- its **outline**: a click on a heading leads to it;
-- its **related notes**: links, backlinks and same tags;
-- its **history** ([History and merge](History-and-merge));
-- the **graph** of the note and its neighbors.
+- its **outline**, the note's headings: a click on one leads to it;
+- its **related notes**: links, backlinks (with the line carrying the link) and same tags, which then leave the foot of the note;
+- its **history**, collapsible like the related notes ([History and merge](History-and-merge));
+- the **graph** of the note and its neighbors (the notes that share a `[[link]]` or a tag with it). Each note is an icon there; hovering it opens its card, as on the Graph page. A link added or removed, or a renamed note, shows there without reloading.
 
 On a phone, with no panel, the related notes and the history are under the text.
 
@@ -174,7 +174,7 @@ On a phone, with no panel, the related notes and the history are under the text.
 
 ### Focus mode
 
-The button at the bottom right of the note, or **⌘.**, leaves only the note on screen. The same key, or changing page, turns it off.
+The button at the bottom right of the note, or **⌘.**, leaves only the note on screen. The button or the same key turns it off, and so does changing page.
 
 ![The same note in focus mode](images/app-pro-focus.png)
 

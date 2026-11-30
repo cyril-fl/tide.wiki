@@ -6,7 +6,7 @@ Open them from the avatar menu at the top of the sidebar, or **Settings** in the
 
 ## General
 
-The logged-in account with a link to the Account page, the **language** of the interface (French or English), the **plan** (see [Plans](Plans)) and, for an admin, the server version.
+In Light, the logged-in account with a link to the Account page (from Normal, the settings menu has its own); the **language** of the interface (French or English), the **plan** (see [Plans](Plans)) and, for an admin, the server version.
 
 ## Appearance
 
@@ -21,7 +21,7 @@ The logged-in account with a link to the Account page, the **language** of the i
 ## Content
 
 - **After a merge**: what becomes of a copy once merged into its original note: **Ask every time** (the default), **Move the copy to the trash** or **Keep the copy**. See [History and merge](History-and-merge#copies-and-merging-back).
-- **Snippets**: named markdown, added, modified or deleted here. A snippet can start from the text of an existing note (**From a note…**). It is inserted into a note with `;;`, or gives the starting text of a new note (**⌥T**, or "New note from a snippet" in the palette), created only once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files or a zip of them, and a name already taken offers **Replace** or **Keep both**. In Advanced, the list is sorted like a folder.
+- **Snippets**: named markdown, added, modified or deleted here. A snippet can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**⌥T**, or "New note from a snippet" in the palette), created only once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files (one snippet each, named after the file) or a zip of them, and a name already taken is reported, offering **Replace** or **Keep both**. In Advanced, the list is sorted like a folder.
 - **Smart folders** (Normal): the list, each editable or deletable. See [Web app](Web-app#smart-folders).
 - **Links** (Advanced): for all notes, the pending links, the ambiguous ones (several notes with the same title), a `[[Note#Heading]]` whose note has no such heading, and the cited files the server no longer has. See [Titles and tags](Titles-and-tags#links).
 
@@ -39,9 +39,9 @@ A token acts on notes, folders, tags and files, but does not manage the account 
 ## Data
 
 - **Export** downloads all the notes as a zip: one directory per folder, one `<title>.md` per note, the images in `_files/`. Links become `[[Title]]` again. A folder, a tag's notes, a smart folder or a selection is exported alone the same way, from its menu.
-- **Import** opens a window: **Import into** chooses the destination folder (the root by default), then you drop or choose a zip (an export, an Obsidian vault…), `.md` files and their images, or a whole folder (**Pick a folder**, its subfolders become folders).
-  - A zip is imported alone, with no other files next to it; its hidden files (`.obsidian`, `__MACOSX`) are ignored. The size is limited to 200 MB, 400 MB once unpacked.
-  - Two files with the same name added one by one are reported and block the import.
+- **Import** opens a window: **Import into** chooses the destination folder (the root by default), then you drop or choose a zip (an export, an Obsidian vault…), `.md` files and their images, or a whole folder, dropped in the area or chosen with **Pick a folder** (its subfolders become folders; only the `.md`, the images and the attachments are sent, not the zips it contains).
+  - A zip is imported alone, with no other files next to it; its hidden files (`.obsidian`, the `__MACOSX` of a Finder zip) are ignored. The size is limited to 200 MB, 400 MB once unpacked.
+  - Two files with the same name added one by one are reported and block the import: remove one, or import their folders.
   - It is all or nothing: if a folder already exists at that spot, nothing is imported.
   - A text without a title takes the name of its file. An image cited by a relative path, or Obsidian's `![[image.png]]`, becomes an image of the note, found by its name wherever it is in the vault. Its width `![[image.png|300]]` becomes a size: small up to 300 px, medium up to 600 px, original beyond. Files a note cites as a link or an inclusion become attachments.
 - **Storage**: the space used on the server and the number of files, by type (images, documents, sounds, videos), with the number of notes and their size. The detailed list of files, in pages of 20, is an Advanced feature.

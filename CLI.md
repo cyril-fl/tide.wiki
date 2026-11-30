@@ -64,7 +64,7 @@ tide show note /Inbox/A /Inbox/B --max-chars 300 --json   # several notes in one
 tide show folder /Inbox --tags --length --preview 80 --limit 100 --json   # a page of a folder, the root without one
 tide search recipe --limit 50 --offset 50 --json | jq -r '.[].id'
 tide search --tag idea --any-tag cooking --not draft   # tags, --folder, --untagged, --empty-sections, --max-length, --updated-before
-tide search --duplicates                               # notes sharing a title, grouped
+tide search --duplicates                               # notes sharing a title, grouped (--same-path: sharing a path), --json
 tide recent                                            # the last changed notes
 ```
 
@@ -83,9 +83,9 @@ See [History and merge](History-and-merge).
 ```sh
 tide tag notes --folder /Archives --add old --remove todo --dry-run   # notes by path or the filters of search; --summary: counts only
 tide show tag --similar                  # tags a typo, case, accent or plural apart, grouped with their note counts
-tide show tag --list --prefix cui --min-notes 3
+tide show tag --list --prefix cui --min-notes 3   # some tags (also for --similar); show tag <tag> --limit --offset pages its notes
 tide edit tag draft wip --merge --dry-run --summary   # how many notes the merge rewrites
-tide remove tag inbox --dry-run --keep-empty
+tide remove tag inbox --dry-run --keep-empty   # the notes it changes; --keep-empty trashes none, --summary lists none
 tide show links                          # the broken links: [[links]] to no note, trashed notes, missing files
 tide show links /Projects/Plan --json   # a note's links, backlinks and the notes sharing its tags
 tide replace teh the --folder /Projects --dry-run   # every note's occurrences, then without --dry-run replaces them all (Advanced plan)
@@ -97,7 +97,7 @@ tide replace teh the --folder /Projects --dry-run   # every note's occurrences, 
 
 ```sh
 tide add snippet Recipe --content -      # also show snippet, remove snippet
-tide add search Cooking --tag idea --folder /Recipes   # smart folders (Normal plan): show search, edit search, remove search
+tide add search Cooking --tag idea --folder /Recipes   # saved searches, the smart folders (Normal plan): show search [<name>], edit search, remove search
 ```
 
 ### Screens in the terminal
