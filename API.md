@@ -21,14 +21,14 @@ go run ./cmd/tide-server serve --origin http://localhost:3000    # or directly o
 
 ## Authentication
 
-Everything but `POST /login`, `GET /add-user` and `POST /signup` requires a session, otherwise 401.
+Everything but `POST /login`, `GET /add-user`, `POST /signup` and the CLI's `POST /device/code` and `POST /device/token` requires a session, otherwise 401.
 
 - **Session cookie.** Login sets a `tide_session` cookie (`HttpOnly`, `Secure`, `SameSite=Strict`), which lasts 30 days extended at each request. This is the web app's.
-- **Bearer token.** A script sends `Authorization: Bearer <token>`. A **CLI token** comes from `tide login`; an **API token** (`notes_…`) from `tide add token` or Settings > Applications.
+- **Bearer token.** A script sends `Authorization: Bearer <token>`. A **CLI token** (`tide_cli_…`) comes from `tide login`; an **API token** (`notes_…`) from `tide add token` or Settings > Applications.
 
 ### Tokens
 
-An API token does everything the account does on notes, folders, tags and files, but does not manage the account: its tokens, its password, its settings, the purge, the logout and the admin routes answer 403. A `--read-only` token reads and changes nothing. The database only keeps the token's fingerprint (SHA-256). An expired token is refused (401), then purged by the hourly cleanup.
+An API token does everything the account does on notes, folders, tags and files, but does not manage the account: its tokens, its password, its settings, the purge, the logout and the admin routes answer 403. A `--read-only` token reads and changes nothing. The database only keeps the token's fingerprint (SHA-256). A **CLI token** acts as the account, but its password and the admin's routes (`/me/password`, `/users`, `/invites`) answer 403. Both kinds show their `kind` (`api` or `cli`) in the token list. An expired token is refused (401), then purged by the hourly cleanup.
 
 ## Routes
 
@@ -38,6 +38,7 @@ The prefix is `/api`.
 |---|---|
 | Accounts (admin) | `GET`, `DELETE /users/{id}`, `GET`, `POST /invites`, `DELETE /invites/{id}` |
 | Account creation | `GET /add-user[?invite=<token>]`, `POST /signup` |
+| CLI login | `POST /device/code`, `POST /device/token` (public, the CLI's), `POST /device/approve` (the web app's, with a session) |
 | Account | `POST /login`, `POST /logout`, `GET`, `PATCH /me`, `PATCH /me/password`, `DELETE /me/data` |
 | Notes | `POST /notes`, `GET`, `PATCH`, `DELETE /notes/{id}`, `GET /notes/{id}/neighbors`, `GET /pinned` |
 | Versions | `GET`, `POST /notes/{id}/versions`, `GET /notes/{id}/versions/{version}` |

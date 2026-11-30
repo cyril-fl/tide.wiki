@@ -18,8 +18,8 @@ tide login https://notes.example.ts.net
 
 `tide login` works like `gh auth login`: it prints a code and the page of the web app where your account allows it (opened in the browser when there is one), waits for your answer, then keeps the server and a token in `~/.config/tide/session.json`, readable by you only. Every other command then acts for that account.
 
-- The address is the one of the web app (the server's `WEB_ORIGIN`), or `http://127.0.0.1:8080` on the server itself. Without an address, `tide login` logs in again to the last server.
-- The token lasts one year and is listed with the API tokens in Settings > Account, where you can revoke it.
+- The address is the one of the web app (the server's `WEB_ORIGIN`), or `http://127.0.0.1:8080` on the server itself. Without an address, `tide login` logs in again to the last server, which `tide logout` keeps. The code is typed on the `/device` page of the web app, in eight boxes.
+- The token lasts as long as the server's `TIDE_CLI_TOKEN_LIFETIME` says (90 days by default; [Installation](Installation#configuration)) and is listed, marked "CLI", with the API tokens in Settings > Applications, where you can revoke it. It acts as your account, but cannot change the password nor manage the accounts: that stays in the web app.
 - `tide whoami` shows the account and the server. `tide logout` revokes the token and removes it from the file.
 - `TIDE_URL` and `TIDE_SESSION`, when set, win over the file: this is how a script or an agent that cannot log in where it runs works, with an API token made in the web app's settings. Such a token opens the whole account; keep it like a password, out of any versioned file.
 

@@ -61,6 +61,7 @@ erDiagram
         text name "encrypted"
         text token_hash "unique"
         bool read_only
+        text kind "api | cli"
         bool oauth "an OAuth client's connection"
         text client_id
         text refresh_hash

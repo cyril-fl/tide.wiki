@@ -2,7 +2,7 @@
 
 Tide is a self-hosted markdown note-taking app, a bit like Obsidian. Notes live in folders and connect through their `[[links]]` and `#tags`. A Go server on PostgreSQL keeps them, encrypted, and serves three ways to use them: a web app, a command-line tool and an MCP server for AI agents.
 
-Current version: **v1.45.2**.
+Current version: **v1.46.0**.
 
 ![A note in the Tide web app](images/app-note.png)
 

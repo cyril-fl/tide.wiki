@@ -31,7 +31,7 @@ In Light, the logged-in account with a link to the Account page (from Normal, th
 
 What reaches your notes from outside the web app:
 
-- **API tokens**, for a script, the CLI or an agent. You name the token, choose its duration (7, 30, 90 days, 1 year or unlimited) and whether it is **Read only**; it is shown once, with a button to copy it. Each token shows its creation, its last use and its expiry, and is revoked after confirmation. The tokens made by `tide login` are listed there too.
+- **API tokens**, for a script, the CLI or an agent. You name the token, choose its duration (7, 30, 90 days, 1 year or unlimited) and whether it is **Read only**; it is shown once, with a button to copy it. Each token shows its creation, its last use and its expiry, and is revoked after confirmation. The tokens made by `tide login` are listed there too, marked **CLI**.
 - **Agents connected by OAuth** (Claude, ChatGPT…), with the end of their connection. Revoking one disconnects it.
 
 A token acts on notes, folders, tags and files, but does not manage the account (neither tokens, nor password, nor settings). See [API](API#tokens) and [Agents](Agents).

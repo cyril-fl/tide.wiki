@@ -4,6 +4,15 @@ The plans were named Standard, Advanced and Ultra until v1.45.0; they are now Li
 
 The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
 
+## v1.46.0: tide login through the web app (30 Nov 2026)
+
+- `tide login` works like `gh auth login`: it prints a code and the page where your account allows it (`/device` of the web app, opened in the browser when there is one), then keeps a token. **Breaking for the CLI**: it no longer asks a password, and `--print-token` is gone; an agent that cannot log in where it runs takes an **API token** made in the web app's settings, through `TIDE_SESSION`. Update the server before the CLI.
+- The `/device` page takes the code in eight boxes (`XXXX-XXXX`); a pasted code fills them all. Wrong codes in a row make the next try wait longer.
+- Two kinds of token: the **API token** of a script or an agent (`notes_…`) and the **CLI token** of a `tide login` (`tide_cli_…`), marked "CLI" in Settings > Applications. The CLI token acts as the account, but cannot change the password nor reach the admin's panel.
+- New server variable `TIDE_CLI_TOKEN_LIFETIME` (`tide-server serve --cli-token-lifetime`): `7d`, `30d`, `90d`, `1y` or `never`, `90d` by default.
+- `tide logout` keeps the server: `tide login` alone logs in again to it.
+- The graph labels only the tags of the hovered square or the open note; in Advanced, the main tags stay labeled at rest, with a switch **Show all tags** in Settings > Appearance.
+
 ## v1.45.2: formatted tile previews (30 Nov 2026)
 
 - A note's tile shows its start formatted, title included, as in Apple Notes: headings, lists, tasks, marks and `[[links]]`.

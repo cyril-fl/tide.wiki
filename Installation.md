@@ -75,6 +75,7 @@ The variables of `tide-server` (the CLI needs none: its session comes from `tide
 | `S3_SECURE` | `true` to talk to Silo over HTTPS | no |
 | `TIDE_SECRET` | Encryption key of the notes, 32 bytes in base64 | none: required to write |
 | `TIDE_ADD_USER_MODE` | Who creates an account: `invitation` or `public` | `invitation` |
+| `TIDE_CLI_TOKEN_LIFETIME` | How long the token of a `tide login` works: `7d`, `30d`, `90d`, `1y` or `never` | `90d` |
 | `TIDE_HOST_NAME`, `TIDE_HOST_PASSWORD` | Create the first account at startup, then empty them | |
 | `WEB_ORIGIN` | Origin of the web app | none |
 | `TIDE_LISTEN`, `TIDE_MCP_LISTEN` | Where the API and its MCP listen (production) | `127.0.0.1:8080`, `127.0.0.1:8081` |
