@@ -1,6 +1,6 @@
 # Data
 
-The database is PostgreSQL, the schema is created by `tide-server` at startup (models in `core/domain/`): missing tables, indexes and columns are added, the rest goes through one-time migrations. This page follows v1.25.0.
+The database is PostgreSQL, the schema is created by `tide-server` at startup (models in `core/domain/`): missing tables, indexes and columns are added, the rest goes through one-time migrations. This page follows v2.5.0.
 
 ```mermaid
 erDiagram
@@ -11,6 +11,7 @@ erDiagram
     users ||--o{ items : "owns"
     users ||--o{ tags : "owns"
     users ||--o{ files : "owns"
+    users ||--o{ activities : "journal"
     users ||--o| graph_layouts : "graph"
     items ||--o{ items : "parent_id"
     items ||--o| metadata_notes : "note"
@@ -40,12 +41,19 @@ erDiagram
         int neighbors_limit "notes with the same tags, 0 = all"
         text after_merge "ask | delete | keep"
         bool note_previews "grid tiles show the text"
+        bool graph_links "graph lines on hover"
+        bool graph_note_links "lines of the [[links]]"
+        bool graph_tag_links "lines to the tags"
+        bool graph_tags "main tags labeled at rest"
+        bool disabled "refused at login"
         uuid avatar "id of a file, NULL = initials"
         jsonb snippets "encrypted"
+        jsonb skills "agent skills, encrypted"
         jsonb saved_searches "smart folders, encrypted"
         jsonb sidebar_sections "order and visibility of the lists"
         timestamp created_at
         timestamp updated_at "version of the settings"
+        timestamp last_seen_at "last use of a purged session"
         bigint items_version "bumped when a path changes"
     }
     sessions {
@@ -54,6 +62,7 @@ erDiagram
         text token_hash "unique"
         timestamp created_at
         timestamp expires_at
+        timestamp last_seen_at "to the minute"
     }
     api_tokens {
         uuid id PK
@@ -161,6 +170,31 @@ erDiagram
         bool conflict "a text refused by a 409, kept"
         timestamp created_at
     }
+    activities {
+        uuid id PK
+        uuid user_id FK
+        text kind "create, edit, delete, login..."
+        uuid item_id "no foreign key"
+        text title "encrypted"
+        int count "notes of a batch"
+        text source "app | cli | mcp | api"
+        timestamp at
+    }
+    server_settings {
+        bool id PK "a single row"
+        bool mcp_enabled
+        bool web_enabled
+        text add_user_mode
+        text cli_token_lifetime
+        text inactive_accounts
+    }
+    server_status {
+        bool id PK "a single row"
+        text version
+        timestamp heartbeat_at
+        jsonb errors "the last failures"
+        timestamp cleaned_at
+    }
     graph_layouts {
         uuid user_id PK
         bytea data "the graph's layout, encrypted"
@@ -171,7 +205,7 @@ erDiagram
 
 | Table | Role |
 |---|---|
-| `users` | The accounts and their settings: language, theme and mode, view, sort, plan, the sidebar's lists, the notes with the same tags, the previews, what follows a merge, the snippets, the avatar and the encryption key. `updated_at` refuses a settings change made over an older read. |
+| `users` | The accounts and their settings: language, theme and mode, view, sort, plan, the sidebar's lists, the notes with the same tags, the previews, what follows a merge, the graph's display, the snippets, the skills, the avatar and the encryption key. `updated_at` refuses a settings change made over an older read. |
 | `device_codes` | The code `tide login` shows, between the CLI asking and the account allowing it from the web app: short-lived and single-use. |
 | `sessions` | One login per device. The client keeps the token, the database only its fingerprint. |
 | `api_tokens` | The API tokens of a script or an agent, read-only or not, and the connections of OAuth clients (the MCP over HTTP). The database keeps only fingerprints. |
@@ -188,6 +222,9 @@ erDiagram
 | `note_versions` | A note's old texts one version per writing session, at least one per hour, with no limit on the number, encrypted like the content. Deleted with the note. |
 | `notes_on_files` | Which note cites which file. A file that no note cites anymore gets `orphaned_at`, and goes after the account's trash delay. |
 | `graph_layouts` | The layout of an account's whole graph, computed by the server and shared by its devices, encrypted. |
+| `activities` | The journal of what each account did, read by the server's admin. Kept as long as the account. |
+| `server_settings` | The settings an admin changes on a running server. |
+| `server_status` | What the running server says of itself (addresses, heartbeat, last errors), for the admin's commands. |
 
 ## Rules enforced by the database
 
@@ -198,6 +235,6 @@ erDiagram
 
 ## Encryption
 
-Since v0.25.0, the notes' text (`metadata_notes.content`) and the snippets (`users.snippets`) are encrypted in AES-256-GCM, with a key specific to each account. This key is stored in `users.data_key`, itself encrypted by the server secret `TIDE_SECRET`. Since v0.26.0, the titles (`items.title`, which also carry folder names), the tags (`tags.value`) and the images in Silo are too; since v0.28.0 the file names (`files.name`), and since then the smart folders, the API token names, the copies' merge texts and the graph layout.
+Since v0.25.0, the notes' text (`metadata_notes.content`) and the snippets (`users.snippets`) are encrypted in AES-256-GCM, with a key specific to each account. This key is stored in `users.data_key`, itself encrypted by the server secret `TIDE_SECRET`. Since v0.26.0, the titles (`items.title`, which also carry folder names), the tags (`tags.value`) and the images in Silo are too; since v0.28.0 the file names (`files.name`), and since then the smart folders, the skills, the activity titles, the API token names, the copies' merge texts and the graph layout.
 
 An encrypted name cannot be compared in SQL. The database therefore keeps an HMAC fingerprint of the lowercase name (`items.title_hash`, `tags.value_hash`), computed with a key derived from the account's. The unique indexes on tags and folder names are on it, and it is how a tag or the note of a `[[link]]` is found. Paths and sorting are done in the API, after decryption. The search index of the notes (`grams`, `headings`) holds such fingerprints too, so a search never reads the text in clear from the database. Still in clear: the dates and the tree structure.

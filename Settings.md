@@ -11,7 +11,7 @@ In Light, the logged-in account with a link to the Account page (from Normal, th
 ## Appearance
 
 - **Theme**, chosen with a click on its thumbnail (Notes, Dracula, Catppuccin, Nord, Gruvbox, Everforest, Tokyo Night, Vue), and **mode** (system, light, dark). See [Theme](Theme).
-- **Navigation**: show or hide each list of the sidebar (favorites, pinned, recent, folders, smart folders, tags). From Normal they are reordered by dragging, and hiding the folders is a Normal feature too.
+- **Navigation**: show or hide each list of the sidebar (open notes, favorites, pinned, recent, folders, smart folders, tags). From Normal they are reordered by dragging, and hiding the folders is a Normal feature too.
 - **Notes with the same tags**: how many notes show around a note, in its related notes and its graph (20, 50 by default, 100 or all).
 - **Note previews** (Normal): in the grid view, a note's tile shows the start of its text, formatted as in Apple Notes, instead of its icon. On by default.
 - **Graph** (Advanced): the lines drawn when hovering a square, and whether the main tags stay labeled at rest.
@@ -20,12 +20,16 @@ In Light, the logged-in account with a link to the Account page (from Normal, th
 
 ## Content
 
+Snippets, skills and smart folders are each a paged list with its own add button.
+
 - **After a merge**: what becomes of a copy once merged into its original note: **Ask every time** (the default), **Move the copy to the trash** or **Keep the copy**. See [History and merge](History-and-merge#copies-and-merging-back).
-- **Snippets**: named markdown, added, modified or deleted here. A snippet can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**⌥T**, or "New note from a snippet" in the palette), created only once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files (one snippet each, named after the file) or a zip of them, and a name already taken is reported, offering **Replace** or **Keep both**. In Advanced, the list is sorted like a folder.
+- **Snippets**: named markdown, added, modified or deleted here. A snippet can start from the text of an existing note (**From a note…** in the snippet window, without the note's title, which becomes the name if it is empty). It is inserted into a note with `;;`, or gives the starting text of a new note (**⌥T**, or "New note from a snippet" in the palette), created only once you type in it. A `#tag` of the snippet becomes a tag of the note. **Import or export**: a snippet is exported alone as a `.md` file named after it, or all of them in `snippets.zip`; the import takes `.md` files (one snippet each, named after the `name` of its frontmatter, else after the file) or a zip of them, and a name already taken is reported, offering **Replace** or **Keep both**. In Advanced, the list is sorted like a folder.
+- **Skills** (Advanced): your own instructions for AI agents, served by Tide's MCP ([Agents](Agents#skills)). Each has a name (lowercase letters, digits and hyphens, 64 characters at most), a description that tells the agent when to use it (1,024 characters at most) and its markdown. They are exported and imported as `SKILL.md` files, their name and description read from the frontmatter.
+- Snippets and skills are written in the same window: name, description and text under one toolbar, full screen if you like; its source mode shows the whole file.
 - **Smart folders** (Normal): the list, each editable or deletable. See [Web app](Web-app#smart-folders).
 - **Links** (Advanced): for all notes, the pending links, the ambiguous ones (several notes with the same title), a `[[Note#Heading]]` whose note has no such heading, and the cited files the server no longer has. See [Titles and tags](Titles-and-tags#links).
 
-![The Content section: the snippets](images/app-reglages-snippets.png)
+![The Content section: snippets, skills and smart folders](images/app-reglages-snippets.png)
 
 ## Applications
 
@@ -46,7 +50,8 @@ A token acts on notes, folders, tags and files, but does not manage the account 
   - A text without a title takes the name of its file. An image cited by a relative path, or Obsidian's `![[image.png]]`, becomes an image of the note, found by its name wherever it is in the vault. Its width `![[image.png|300]]` becomes a size: small up to 300 px, medium up to 600 px, original beyond. Files a note cites as a link or an inclusion become attachments.
 - **Storage**: the space used on the server and the number of files, by type (images, documents, sounds, videos), with the number of notes and their size. The detailed list of files, in pages of 20, is an Advanced feature.
 - **Trash**: the time before permanent erasure (7, 30, 90, 365 days, or never).
-- **Danger zone**: permanently deletes all the account's notes, folders, tags and images, trash included, after confirmation. The account and its settings stay.
+- **Offline notes**: how many recent notes, besides the pinned ones, this device loads ahead to read without a network (off, 50, 100 by default, 200). The setting belongs to the device, not the account.
+- **Danger zone**: permanently deletes all the account's notes, folders, tags and images, trash included, after confirmation. The account and its settings stay; deleting the account itself is on the [Account page](Web-app#the-account).
 
 ![The import window](images/app-import.png)
 

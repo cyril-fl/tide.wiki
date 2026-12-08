@@ -14,7 +14,7 @@ Versions follow the note into the trash and go with it when it is erased for goo
 
 ### In the web app
 
-Open the history from the **context panel** (Normal and Advanced, on a screen of 1024 px and up), or from the clock at the bottom of the note on a phone.
+Open the history from the **context panel** (Normal and Advanced, on a screen of 1024 px and up), or, without the panel (a phone or a small screen), from the **Versions** menu at the bottom of the note.
 
 - The most recent version is the current text, dated from its last save: a note never modified, an imported note for example, therefore already has one. The following ones are the old texts.
 - A click on a version shows it. The history is collapsible like the related notes.
@@ -34,14 +34,16 @@ tide edit note /Projects/Ideas --restore-version <uuid>
 
 **New note from this version** makes a **copy** that remembers its original. The copy is a free place to rework a text: the original is untouched.
 
-When you are done, the toolbar of the original lists its copies. **Merge into the original note** brings the copy's changes back, **line by line from the text the copy departed from**, in the manner of a merge request:
+The **Versions** menu at the bottom of a note gathers these actions: a new copy of the note, its copies to merge, **Undo the last merge** and, on a copy, **Update from the original**, which takes in what changed in the original.
+
+When you are done, pick the copy in the original's menu. The merge brings the copy's changes back, **line by line from the text the copy departed from**, in the manner of a merge request:
 
 - changes in different places merge on their own;
 - if the copy and the original changed the same spot, the **Conflicts** window lets you choose, for each, **Keep the copy**, **Keep the original** or **Both**, or **Keep the original everywhere**;
 - nothing is saved if you cancel, and the original's old text stays in its history;
 - the merge is refused if the original is deleted or locked.
 
-What becomes of the copy afterwards is a setting, **After a merge** in Settings > Editor: **Ask every time** (the default), **Move the copy to the trash** or **Keep the copy**. **Undo the last merge** gives the note its previous text and the copy back from the trash, until the note is edited again.
+What becomes of the copy afterwards is a setting, **After a merge** in Settings > Content: **Ask every time** (the default), **Move the copy to the trash** or **Keep the copy**. **Undo the last merge** gives the note its previous text and the copy back from the trash, until the note is edited again.
 
 Under a note, **Forked from** names the original of a copy, and **Forks** lists the copies of an original.
 

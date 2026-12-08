@@ -9,6 +9,7 @@ The graph is a grid of shaded squares. Each square holds the notes that sit clos
 - **Hovering** a square shows a card with the notes it holds, and lights the tags they carry. In Advanced, lines join it to the squares its notes link to by `[[links]]` or share a tag with; Settings > Appearance chooses which lines.
 - Tags are labeled for the hovered square, or for the open note. In Advanced, the main tags stay labeled at rest, and a switch in Appearance turns that off.
 - A click on a note opens it.
+- On a touch screen, a long press on a square shows its card and lines.
 
 ## Moving around
 

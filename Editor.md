@@ -33,6 +33,7 @@ Use **Ctrl** instead of **⌘** outside macOS. The plan in the last column is th
 | **⌥N**, **⌥⇧N** | New note, new folder (outside the text field) | |
 | **⌘Z**, **⌘⇧Z** | Undo, redo while typing | |
 | **⌘.** | Focus mode on and off | Normal |
+| **⌘⇧E** | Switch between the editor and the source mode, even while typing | |
 | **⌘B**, **⌘I**, **⌘⇧S**, **⌘E** | Bold, italic, strikethrough, inline code | |
 | **⌘⌥1**, **⌘⌥2**, **⌘⌥3** | Heading 1, 2, 3 | |
 | **⌘⇧7**, **⌘⇧8**, **⌘⇧9** | Numbered list, bulleted list, task list | |
@@ -60,7 +61,7 @@ In **source mode**: **Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shif
 
 | Gesture | Does |
 |---|---|
-| Click on a `[[link]]` | Opens the note; **⌘-click** opens it beside (Advanced) |
+| Click on a `[[link]]` | Opens the note; **⌘-click** opens it on the right, below on a phone (Advanced) |
 | Right-click in the text | The block menu on the clicked line (not on a touch screen) |
 | Right-click or long press on an image | Size: original, small, medium, large |
 | Right-click or long press on a web link | Hyperlink, mini card, large card |
@@ -71,7 +72,8 @@ In **source mode**: **Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shif
 
 ## Writing
 
-- A toolbar offers headings, lists, checkboxes, links, a code block and an image or file button (the camera on a phone).
+- A toolbar offers headings, lists, checkboxes, links, a code block, a table and an image or file button (the camera on a phone). The tools that do not fit its width go into a **⋯** menu.
+- Markdown pasted as plain text is read as markdown.
 - **Saving is automatic**, about a second and a half after the last keystroke, and when you leave the page. Each change of text also keeps the old one as a version ([History and merge](History-and-merge)).
 - **⌘F** searches in the open note: each occurrence is highlighted, a counter ("3/12") locates it, and you replace one or all.
 - A note emptied of its text goes to the trash when you leave it.
@@ -90,7 +92,8 @@ The rules are in [Titles and tags](Titles-and-tags).
 ## Images, files and link cards
 
 - **Pasting or dragging an image** (PNG, JPEG, GIF or WebP, 20 MB at most) inserts it at that spot. A click opens it in a new tab; a right-click (or a long press) offers its size: **Original size** (default), **Small**, **Medium** or **Large** (the full width). The size is written as the image's title in the markdown: `![photo.png](/api/files/… "small")`.
-- A PDF, a zip, a sound or a video becomes an **attachment**, shown as a link that downloads it.
+- A PDF, a zip, a sound or a video becomes an **attachment**, shown as a link that downloads it. A PDF cited as an image shows as that link where the browser cannot draw it.
+- A note's tile in the grid view shows its images, shrunk by the server.
 - A **web link** or an **email address** is shown as a hyperlink, a **mini** card or a **large** card, as in Apple Notes. A click opens the link; a right-click (or a long press) offers the three sizes, **Hyperlink**, **Mini** and **Large**. A new link, pasted or added, is a mini card; an email address becomes a `mailto:` link. The card shows the text, the domain and the site's icon, which the browser fetches from the site itself (the server is not involved). In the markdown, the size is the link's title: `[Text](https://… "mini")`.
 - An image follows its note into the trash. Removed from the text, it stays as long as a version of the note cites it, otherwise for the duration of the trash, in case you undo. The size menu stays visible while you scroll the note, even along a large image.
 
@@ -113,7 +116,7 @@ Typing `;;` suggests your **snippets**, reusable markdown you write in [Settings
 
 ## Source mode
 
-The **Source mode** button at the bottom of the note shows its markdown as plain text in a CodeMirror editor, saved as you type. It has multiple cursors (**Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shift+G** on all of them, **⌥-click** adds one where you click) and its own search and replace (**⌘F**). What you type there is saved as in the editor. Pressing the button again goes back to the editor, which restarts from that text. The panel's outline and the word counter are not shown in source mode.
+The **Source mode** button at the bottom of the note, or **⌘⇧E**, shows its markdown as plain text in a CodeMirror editor, saved as you type. It has multiple cursors (**Ctrl+G** adds a cursor on the next occurrence, **Ctrl+Shift+G** on all of them, **⌥-click** adds one where you click) and its own search and replace (**⌘F**). What you type there is saved as in the editor. Pressing the button again goes back to the editor, which restarts from that text. The panel's outline and the word counter are not shown in source mode.
 
 ![A note in source mode](images/app-pro-source.png)
 
@@ -125,7 +128,7 @@ The **padlock** at the bottom of the note locks it read-only: neither the editor
 
 ## Pinning
 
-**Pin** in a note's menu (right-click, or the **…** of the palette) pins it at the top of its folder and in **Pinned**, without changing its modification date.
+The **pin** button at the bottom of the note, or **Pin** in a note's menu (right-click, or the **…** of the palette), pins it at the top of its folder and in **Pinned**, without changing its modification date.
 
 ## Menus, tables and callouts
 
@@ -137,9 +140,9 @@ Typing `/` at the start of a word opens a menu under the cursor to turn the line
 
 ### Tables
 
-"Table" in the `/` menu inserts a table with its header row; **Tab** moves to the next cell. A bar above the table adds a row or a column, or deletes the row, the column or the table. It is saved as a Markdown table.
+"Table" in the `/` menu inserts a table with its header row, and the toolbar's table button picks its size on a grid; **Tab** moves to the next cell. While the cursor is in a table, each column and row has a **handle**: a click opens its menu (insert before or after, delete), a drag moves it elsewhere. The row that lands first becomes the header. The trash in the corner deletes the table. It is saved as a Markdown table.
 
-![A table in a note, and the bar to add or delete rows and columns](images/app-pro-tableau.png)
+![A table in a note, with the handles of its columns and rows](images/app-pro-tableau.png)
 
 ### Callouts
 
@@ -168,7 +171,7 @@ On a screen of 1024 px and up, a panel to the right of the note shows:
 - its **history**, collapsible like the related notes ([History and merge](History-and-merge));
 - the **graph** of the note and its neighbors (the notes that share a `[[link]]` or a tag with it). Each note is an icon there; hovering it opens its card, as on the Graph page. A link added or removed, or a renamed note, shows there without reloading.
 
-On a phone, with no panel, the related notes and the history are under the text.
+On a phone, with no panel, the related notes are under the text and the history is in the **Versions** menu of the footer.
 
 ![A note with the context panel](images/app-pro-panneau.png)
 
@@ -184,4 +187,4 @@ The foot of the note shows its word count, updated as you type; punctuation and 
 
 ## On a touch screen
 
-The toolbar gains **Undo**, **Redo**, **Select all** and **Clear the note** (after confirmation), and scrolls on its own without scrolling the note. A long press in the text opens the phone's native copy-paste menu; on a link, a card or an image it opens their menu.
+The toolbar gains **Undo**, **Redo**, **Select all** and **Clear the note** (after confirmation). A long press in the text opens the phone's native copy-paste menu; on a link, a card or an image it opens their menu.

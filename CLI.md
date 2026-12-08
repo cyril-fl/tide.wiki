@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-go install github.com/cyril-fl/tide/cmd/tide@latest
+go install github.com/cyril-fl/tide/v2/cmd/tide@latest
 ```
 
 This puts `tide` in `$(go env GOPATH)/bin`. You need [Go](https://go.dev/) and a Tide server you can reach ([Installation](Installation)).
@@ -31,10 +31,10 @@ A command is a **verb** and, mostly, a **noun**: `tide add note`, `tide show fol
 
 | Verb | Does | Nouns |
 |---|---|---|
-| `add` | Creates | `note`, `folder`, `tag`, `file`, `snippet`, `search`, `token` |
-| `show` | Reads | `note`, `folder`, `tag`, `file`, `snippet`, `search`, `token`, `links` |
+| `add` | Creates | `note`, `folder`, `tag`, `file`, `snippet`, `skill`, `search`, `token` |
+| `show` | Reads | `note`, `folder`, `tag`, `file`, `snippet`, `skill`, `search`, `token`, `links`, `duplicates` |
 | `edit` | Changes only what a flag asks for | `note`, `folder`, `tag`, `search` |
-| `remove` | Deletes (to the trash for notes and folders) | `note`, `folder`, `tag`, `snippet`, `search`, `token` |
+| `remove` | Deletes (to the trash for notes and folders) | `note`, `folder`, `tag`, `snippet`, `skill`, `search`, `token` |
 
 Also: `move`, `search`, `replace`, `tag notes`, `recent`, `trash`, `restore`, `export`, `import`, `finder`, `graph`, `account purge`, `mcp`.
 
@@ -42,7 +42,8 @@ Also: `move`, `search`, `replace`, `tag notes`, `recent`, `trash`, `restore`, `e
 - **A missing value opens a form.** `tide add note` alone asks for what it needs. Without a terminal (cron, CI), pass everything through flags.
 - **`--content -` reads the standard input.**
 - **Edit commands change only what you ask:** `tide edit note … --pin` does not rewrite the text.
-- **Output is plain text by default**, `--json` for scripts. The JSON is a contract: fields are added, never renamed or removed, and a list stays an array.
+- **Lists give 50 items by default** (`show folder`, `show tag`, `recent`, `trash`, `search`): page with `--limit` and `--offset`.
+- **Output is plain text by default**, colored like the web app's Notes theme in a terminal. `--json` is for scripts, on the reading commands and the writing ones alike (a write prints what the API answered). The JSON is a contract: fields are added, never renamed or removed, and a list stays an array.
 
 ## A tour
 
@@ -60,11 +61,11 @@ tide add file photo.jpg                  # prints the markdown that cites it; sh
 
 ```sh
 tide show note /Projects/Ideas --json                     # by path or by UUID; tags, dates and lock
-tide show note /Inbox/A /Inbox/B --max-chars 300 --json   # several notes in one request, only the start of each
+tide show note /Inbox/A /Inbox/B --truncate 300 --json   # several notes in one request, only the start of each
 tide show folder /Inbox --tags --length --preview 80 --limit 100 --json   # a page of a folder, the root without one
 tide search recipe --limit 50 --offset 50 --json | jq -r '.[].id'
-tide search --tag idea --any-tag cooking --not draft   # tags, --folder, --untagged, --empty-sections, --max-length, --updated-before
-tide search --duplicates                               # notes sharing a title, grouped (--same-path: sharing a path), --json
+tide search --tag idea --tag-any cooking --tag-not draft   # --folder, --folder-not (several), --text-not, --untagged, --empty-sections, --max-length, --edited-before
+tide show duplicates                                       # notes sharing a title, grouped (--same-path: sharing a path)
 tide recent                                            # the last changed notes
 ```
 
@@ -83,7 +84,7 @@ See [History and merge](History-and-merge).
 ```sh
 tide tag notes --folder /Archives --add old --remove todo --dry-run   # notes by path or the filters of search; --summary: counts only
 tide show tag --similar                  # tags a typo, case, accent or plural apart, grouped with their note counts
-tide show tag --list --prefix cui --min-notes 3   # some tags (also for --similar); show tag <tag> --limit --offset pages its notes
+tide show tag --prefix cui --min-notes 3          # the tags, all without a filter; show tag <tag> lists its notes
 tide edit tag draft wip --merge --dry-run --summary   # how many notes the merge rewrites
 tide remove tag inbox --dry-run --keep-empty   # the notes it changes; --keep-empty trashes none, --summary lists none
 tide show links                          # the broken links: [[links]] to no note, trashed notes, missing files
@@ -93,10 +94,11 @@ tide replace teh the --folder /Projects --dry-run   # every note's occurrences, 
 
 `--dry-run` shows what a batch would change without writing. Renaming or deleting a tag rewrites the text of its notes, each keeping its previous text in its history ([Titles and tags](Titles-and-tags)).
 
-### Snippets and saved searches
+### Snippets, skills and saved searches
 
 ```sh
 tide add snippet Recipe --content -      # also show snippet, remove snippet
+tide add skill recipes --description "Format my recipes" --content -   # agent skills (Advanced plan): show skill, remove skill
 tide add search Cooking --tag idea --folder /Recipes   # saved searches, the smart folders (Normal plan): show search [<name>], edit search, remove search
 ```
 
@@ -113,6 +115,7 @@ tide graph                # walk between notes that share tags
 tide export ~/notes-md    # every note as markdown, into a new or empty folder
 tide import ~/Obsidian/vault
 tide trash && tide restore <uuid>
+tide trash empty [<uuid>]  # delete the trash for good, or one removal of it; asks first, --yes for a script
 ```
 
 The rules of import and export are in [Settings](Settings#data).
@@ -125,7 +128,7 @@ tide add token "backup script" --expires 30d    # an API token for a script; --r
 
 ## From a script or an agent
 
-- Every reading command takes `--json`: pipe it into `jq`.
+- Every command takes `--json` for its answer: pipe it into `jq`.
 - Pass every value by flag so no form opens.
 - Prefer one batched call to a loop: `tide show note` takes several notes, `tide tag notes` a whole group, and `--dry-run --summary` counts before writing.
 - An agent that can run a shell is better served by the CLI than by the [MCP server](Agents): the CLI does everything the MCP does, and a loop over hundreds of notes costs one script instead of hundreds of tool calls.

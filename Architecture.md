@@ -1,6 +1,6 @@
 # Architecture
 
-Tide is one Go module (`github.com/cyril-fl/tide`) and a Nuxt web app (`web/`), on PostgreSQL and an S3 store. This page is the map for someone who reads or changes the code.
+Tide is one Go module (`github.com/cyril-fl/tide/v2`) and a Nuxt web app (`web/`), on PostgreSQL and an S3 store. This page is the map for someone who reads or changes the code.
 
 ## The shape
 
@@ -23,7 +23,7 @@ Every client goes through the API, which holds the business code. A rule (a titl
 
 | Binary | Folder | Role |
 |---|---|---|
-| `tide-server` | `cmd/tide-server/`, `core/server/` | The only one on the database and Silo. `serve` runs the API (and the web app, and the MCP over HTTP when asked); it also holds the admin's commands (`user add`, `user reset-password`, `rotate-secret`). |
+| `tide-server` | `cmd/tide-server/`, `core/server/` | The only one on the database and Silo. `serve` runs the API (and the web app, and the MCP over HTTP when asked); it also holds the admin's commands (`user …`, `settings`, `status`, `restart`, `cleanup`, `activity`, `rotate-secret`) and their screen, `admin`. |
 | `tide` | `cmd/tide/`, `cli/` | The CLI and `tide mcp`. A client of the API only (Cobra, plus Huh forms and Bubble Tea screens). |
 
 ## Folders
@@ -38,7 +38,7 @@ Every client goes through the API, which holds the business code. A rule (a titl
 | `core/domain/` | The models (Bun structs), their JSON tags are the API's JSON |
 | `core/services/` | The rest: encryption (`secret`), Silo (`silo`), titles (`notetitle`), links (`wikilink`), the graph layout (`forcelayout`), line diffs (`linediff`), the schema… |
 | `cli/` | One folder per command (`cli/cmd-<verb>-<noun>/`), the MCP (`cli/cmd-mcp/`), the API client (`cli/services/apiclient/`, generated from the OpenAPI) |
-| `web/` | The Nuxt web app |
+| `web/` | The Nuxt web app; the graph, the history and the smart folders are Nuxt layers (`web/layers/`) |
 | `docs/` | The OpenAPI contract (generated) and the reference |
 
 ## Processes
@@ -76,4 +76,4 @@ What one can do on the notes, the other can: a change to a tool, an argument or 
 
 ## Background work
 
-`tide-server serve` runs a cleanup at startup and every hour: it purges the notes and folders past the trash's retention, the files no note cites, the expired invitations and sessions.
+`tide-server serve` runs a cleanup at startup and every hour: it purges the notes and folders past the trash's retention, the files no note cites, the expired invitations and sessions, and the inactive accounts when asked. A running server also publishes its state in the database every 30 s and listens there for the admin's orders (settings, restarts).

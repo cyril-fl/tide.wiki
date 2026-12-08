@@ -19,6 +19,7 @@ Everything needed to write and link notes:
 - folders, favorites, pins, the trash, search and the ⌘K palette;
 - the editor: markdown, the `/` menu, tables, callouts, code highlighting, Mermaid diagrams and LaTeX formulas, the source mode, the padlock, snippets, images, attachments and link cards ([Editor](Editor));
 - `[[links]]`, `![[inclusions]]`, backlinks and `#tag` suggestions ([Titles and tags](Titles-and-tags));
+- **copies** of a note and merging them back, from its **Versions** menu ([History and merge](History-and-merge#copies-and-merging-back));
 - the [graph](Graph);
 - themes, import and export, and the usage bar of the storage.
 
@@ -26,8 +27,9 @@ Everything needed to write and link notes:
 
 Adds what an everyday use wants:
 
+- a **New note** button in the sidebar;
 - **tabs**, the **focus mode**, the **context panel** (outline, related notes, history, mini-graph) and the **word counter**;
-- the **version history**: compare, restore, copy and merge ([History and merge](History-and-merge));
+- the **version history**: compare and restore ([History and merge](History-and-merge));
 - **smart folders**;
 - `[[` suggestions sorted by shared tags, and the palette's **Move to…**, **Rename** and **Change theme**;
 - the settings as a sidebar, one page per section;
@@ -38,7 +40,8 @@ Adds what an everyday use wants:
 
 Adds the tools for a large vault:
 
-- **panels**: up to four notes side by side;
+- **panels**: up to four notes side by side, listed in the sidebar's **Open** section;
+- your own **agent skills** ([Agents](Agents#skills));
 - the **list preview** beside a folder, a tag or a search;
 - **replace in every note** (`tide replace`);
 - the list of **broken links** and the list of **stored files**;

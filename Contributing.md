@@ -13,6 +13,7 @@ You need [Go](https://go.dev/), [Bun](https://bun.sh/) and Docker ([Colima](http
 | `make dev BRANCH=<branch>` | The same stack from another branch's worktree; `make dev` comes back |
 | `make test` | The Go tests (`ARGS=./core/...` to narrow) |
 | `make e2e` | The browser tests (Playwright) against the running stack |
+| `make admin` | The server's admin screen on the stack |
 | `make perf` | Measures the API and the pages on 50,000 generated notes |
 | `make openapi` | Regenerates `docs/swagger.yaml` (then `bun run types` in `web/`) |
 | `make backup` / `make purge` | See [Installation](Installation#back-up-and-restore) |
@@ -28,16 +29,16 @@ Port 5432 on the host belongs to the stack's Postgres: if a tunnel to another da
 
 ## Test
 
-- **Go**: each test runs in a rolled-back transaction of its own database, where it creates the schema. `make test` gives each run its own database and its own Silo bucket, removed afterwards, so several runs can go at once. A process test passes the transaction and `silo.NewMemory()`.
-- **Web**: `bun run test` (unit tests), `bun run typecheck`, `bun run lint`, `bun run format`, `bun run e2e` (Playwright in Chrome, against `make up`).
+- **Go**: each test runs in a rolled-back transaction of its own database, where it creates the schema. `make test` gives each run its own database and its own Silo bucket, removed afterwards, so several runs can go at once; a plain `go test` on a database package is refused. A process test passes the transaction and `silo.NewMemory()`.
+- **Web**: `bun run test` (unit tests), `bun run typecheck`, `bun run lint`, `bun run format`, `bun run e2e` (Playwright in Chrome, against `make up`; each run makes its own account and deletes it).
 - A new or changed e2e test passes `--repeat-each 10`, not once, and waits for what the app shows rather than for a fixed time.
 
 ## Conventions
 
-- **Commits**: one per change, prefixed `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:` or `style:`, checked by a lefthook `commit-msg` hook (`make setup`). Commit messages are in English.
+- **Commits**: one per change, prefixed `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:` or `style:`, checked by a lefthook `commit-msg` hook (`make setup`). Commit messages are in English. A commit that weakens tests (a removed test or assertion, a new skip) must say why.
 - **Releases**: an annotated tag per version (`v1.45.2`).
 - **CI** runs on every push and pull request: Go format, vet and tests; lint, Prettier, unit tests, typecheck and build of the app; `swagger.yaml` and `api.d.ts` up to date; the e2e on the Docker stack; the server image built.
-- The lefthook hooks run gofmt, Prettier and actionlint, and check the commit prefix.
+- The lefthook hooks run gofmt, golangci-lint, Prettier, ESLint, jscpd (copied code), actionlint and the rules below, and check the commit message.
 - Rules a machine can check live in `scripts/rules.sh`, run by lefthook and CI.
 
 ## Add a command

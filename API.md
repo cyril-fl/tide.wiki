@@ -14,9 +14,10 @@ go run ./cmd/tide-server serve --origin http://localhost:3000    # or directly o
 | `--addr` | Listening address, `127.0.0.1:8080` by default |
 | `--origin` | The allowed origin of the web app |
 | `--web` | A folder of the generated app, served at the same address as the API |
-| `--add-user-mode` | Who creates an account: `invitation` (default) or `public` |
+| `--add-user-mode` | Initial value of who creates an account: `invitation` (default) or `public` ([server settings](Administration#server-settings)) |
+| `--cli-token-lifetime` | Initial value of how long a `tide login` token works, `90d` by default |
 | `--published` | In a container, the address published on the machine side (`TIDE_LISTEN`) |
-| `--mcp-addr` | Also serves the MCP tools over HTTP at `/mcp` on that address, with its OAuth |
+| `--mcp-addr` | The address of the MCP tools over HTTP at `/mcp`, with its OAuth; the `mcp_enabled` setting switches it live |
 | `--mcp-published` | The MCP's address on the machine side (`TIDE_MCP_LISTEN`) |
 
 ## Authentication
@@ -28,7 +29,7 @@ Everything but `POST /login`, `GET /add-user`, `POST /signup` and the CLI's `POS
 
 ### Tokens
 
-An API token does everything the account does on notes, folders, tags and files, but does not manage the account: its tokens, its password, its settings, the purge, the logout and the admin routes answer 403. A `--read-only` token reads and changes nothing. The database only keeps the token's fingerprint (SHA-256). A **CLI token** acts as the account, but its password and the admin's routes (`/me/password`, `/users`, `/invites`) answer 403. Both kinds show their `kind` (`api` or `cli`) in the token list. An expired token is refused (401), then purged by the hourly cleanup.
+An API token does everything the account does on notes, folders, tags and files, but does not manage the account: its tokens, its password, its settings, its data export, the purge, the deletion of the account, the logout and the admin routes answer 403. A `--read-only` token reads and changes nothing. The database only keeps the token's fingerprint (SHA-256). A **CLI token** acts as the account, but its password and the admin's routes (`/me/password`, `/users`, `/invites`) answer 403. Both kinds show their `kind` (`api` or `cli`) in the token list. An expired token is refused (401), then purged by the hourly cleanup.
 
 ## Routes
 
@@ -39,7 +40,7 @@ The prefix is `/api`.
 | Accounts (admin) | `GET`, `DELETE /users/{id}`, `GET`, `POST /invites`, `DELETE /invites/{id}` |
 | Account creation | `GET /add-user[?invite=<token>]`, `POST /signup` |
 | CLI login | `POST /device/code`, `POST /device/token` (public, the CLI's), `POST /device/approve` (the web app's, with a session) |
-| Account | `POST /login`, `POST /logout`, `GET`, `PATCH /me`, `PATCH /me/password`, `DELETE /me/data` |
+| Account | `POST /login`, `POST /logout`, `GET`, `PATCH /me`, `PATCH /me/password`, `DELETE /me/data`, `GET /me/export` (`account.json`), `DELETE /me` (asks the password) |
 | Notes | `POST /notes`, `GET`, `PATCH`, `DELETE /notes/{id}`, `GET /notes/{id}/neighbors`, `GET /pinned` |
 | Versions | `GET`, `POST /notes/{id}/versions`, `GET /notes/{id}/versions/{version}` |
 | Folders | `GET`, `POST /folders`, `GET`, `PATCH`, `DELETE /folders/{id}` |
@@ -50,7 +51,7 @@ The prefix is `/api`.
 | Links | `GET /links/broken` |
 | Trash | `GET`, `DELETE /trash`, `DELETE /trash/{id}`, `POST /restore` |
 | Export and import | `GET /export` (zip), `POST /import?parent=<uuid>` |
-| Images and attachments | `GET /files`, `POST /files?name=<name>`, `GET /files/{id}` |
+| Images and attachments | `GET /files`, `POST /files?name=<name>`, `GET /files/{id}` (`?w=256` for an image's thumbnail) |
 | Live changes | `GET /events` (server-sent events) |
 
 The exact bodies and answers are in the OpenAPI file.

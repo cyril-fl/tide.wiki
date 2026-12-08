@@ -4,6 +4,84 @@ The plans were named Standard, Advanced and Ultra until v1.45.0; they are now Li
 
 The upgrade commands mentioned below (`sync-tags`, `sync-titles`, `sync-links`, `sync-entities`) were removed after v0.17.0: every database had been migrated.
 
+## v2.5.0: skills as SKILL.md files (8 Dec 2026)
+
+- Skills are exported and imported as `SKILL.md` files, their name and description read from the frontmatter. An imported snippet takes the name of its frontmatter.
+- Snippets, skills and smart folders are each a paged list in Settings > Content, with one add button.
+- Tokens, invitation links and new passwords can be copied over plain HTTP too.
+- First published image since v2.3.0: it carries everything from v2.3.1 on.
+
+## v2.4.0: one footer on every page (8 Dec 2026)
+
+- Every page has the same footer: the path, one status tag in the middle (saved, saving, not saved, offline, slow network; an icon on a phone) and the page's tools. The offline badge no longer floats over the page.
+- A note's footer folds the buttons it cannot hold into a **⋯** menu. On a phone the path is one folder button, with the parents, back and forward.
+- On a phone the app stays clear of the notch, the rounded corners and the home bar. Icons show offline.
+- Snippets and skills are written in one window with three editors under one toolbar, full screen, with the whole `SKILL.md` in source mode.
+
+## v2.3.2, v2.3.1: toolbar overflow (8 Dec 2026)
+
+- The editor tools that do not fit go into a **⋯** menu instead of a scrolled toolbar.
+- The size menu of an image shows again, and the phone's sidebar drawer opens without an accessibility warning.
+
+## v2.3.0: selection with a finger, table handles (7 Dec 2026)
+
+- On a touch screen, a long press opens a row's menu, moving on drags the row into a folder, and holding longer enters a selection mode with checkboxes.
+- A right-click on a selected item moves, exports or deletes the whole selection; the footer keeps only the count.
+- Tables get a handle on each column and row (insert, delete, drag), a corner trash and a size grid in the toolbar.
+
+## v2.2.6, v2.2.5, v2.2.4: images on tiles, source mode shortcut (6 Dec 2026)
+
+- A note's tile shows its images, shrunk by the server (`/api/files/<id>?w=256`).
+- **⌘⇧E** switches between the editor and the source mode. The selection square also starts from the blank part of a row.
+- A PDF cited as an image shows as a link where the browser cannot draw it.
+- Developers: a plain `go test` on a database package is refused, use `make test`.
+
+## v2.2.3, v2.2.2, v2.2.1, v2.2.0: your data, your account (6 Dec 2026)
+
+- The Account page exports the account's data (`account.json`) and deletes the account, with its password.
+- New server setting `inactive_accounts` (`never` by default): deletes accounts unused for 90 days to 2 years.
+- Admin: `tide-server user delete`, `purge` and `sessions`, with the same actions on the account's sheet.
+- The sidebar's tags get a reset button.
+- Fixes: an account with agent skills can log in again.
+
+## v2.1.0: open notes in the sidebar (6 Dec 2026)
+
+- An **Open** section lists the tabs of the editor's panels (Advanced), first by default; a **New note** button sits under the graph (Normal).
+- The avatar menu leads from the notes to the settings' sections and back.
+- `tide trash empty [<uuid>]` deletes the trash for good. The CLI takes the colors of the Notes theme.
+- The admin's accounts list shows and sorts each account's storage.
+- Fixes: a right-click on a link opens its menu again; a long press on a graph square works on touch screens.
+
+## v2.0.7, v2.0.6, v2.0.5, v2.0.4, v2.0.3, v2.0.2: context menus (3 to 6 Dec 2026)
+
+- Each list view has one context menu: the item's under the pointer, else the view's. Long presses and right-clicks no longer stack menus or open the note under them.
+- The skills shipped with Tide are the help of its MCP tools.
+- A tile follows the text typed in the list preview.
+
+## v2.0.1, v2.0.0: agent skills and server administration (2 Dec 2026)
+
+- **Update the CLI**: `go install github.com/cyril-fl/tide/v2/cmd/tide@latest` (the module path now ends in `/v2`; v2.0.0 could not be installed this way).
+- **Breaking for scripts and agents**: the CLI prints JSON, never YAML, and every write takes `--json`; lists give 50 items by default; `--max-chars` is now `--truncate`; search filters are renamed (`--tag-any`, `--tag-not`, `--text-not`, `--folder-not`, `--edited-before`); `search --duplicates` is now `show duplicates`; `show tag` alone lists the tags. The MCP and the API name the filters alike.
+- Agent skills: Tide serves its own over MCP, and an Advanced account keeps its own, from the settings, the CLI or the MCP.
+- Server administration: `tide-server admin`, `status`, `settings`, `restart`, `cleanup`, `activity`, `user list`/`plan`/`disable`/`enable`/`revoke`, and an activity journal. `TIDE_ADD_USER_MODE` and `TIDE_CLI_TOKEN_LIFETIME` are now initial values: the server settings in the database decide.
+- Offline: what you read stays readable, pinned and recent notes are loaded ahead, and a text not sent survives a reload.
+
+## v1.48.1, v1.48.0: the note's footer (2 Dec 2026)
+
+- The footer gathers the copy actions in a **Versions** menu (with the history on a phone) and gains a pin button.
+- A `tide-server` command run while the server is busy no longer fails on a deadlock.
+
+## v1.47.4, v1.47.3, v1.47.2, v1.47.1, v1.47.0: where a note opens (1 and 2 Dec 2026)
+
+- A note's menu says where it opens: in the editor, on the left or on the right (top or bottom on a phone). "Open beside" is gone.
+- One right-click menu per note or folder, with a **Copy** submenu, and a menu on a folder's empty space.
+- Grid tiles draw tables, code, callouts and formulas, and hide comments.
+- Lists keep their scroll position when you come back; the sidebar drawer stays open while you pick tags.
+
+## v1.46.1: development fix (30 Nov 2026)
+
+- Developers: the development server no longer reloads the page the first time the source mode or a diagram is used.
+
 ## v1.46.0: tide login through the web app (30 Nov 2026)
 
 - `tide login` works like `gh auth login`: it prints a code and the page where your account allows it (`/device` of the web app, opened in the browser when there is one), then keeps a token. **Breaking for the CLI**: it no longer asks a password, and `--print-token` is gone; an agent that cannot log in where it runs takes an **API token** made in the web app's settings, through `TIDE_SESSION`. Update the server before the CLI.
